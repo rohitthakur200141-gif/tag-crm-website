@@ -4,7 +4,7 @@ export const plans = Object.freeze({
   calling: 999,
   team: 1199,
   yearly: Object.freeze({ calling: 799, team: 999 }),
-  trialDays: 7,
+  trialDays: 5,
   percentOff: 10,
   discountAt: 6,
   minUsers: 2,
