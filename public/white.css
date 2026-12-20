@@ -1,0 +1,431 @@
+/* Porcelain surfaces, sapphire and lagoon accents */
+html:root,
+html body,
+html #industryGate,
+html .industry :is(.benefits, .workflow, .close, footer),
+html dialog {
+  --base: white !important;
+  --panel: white !important;
+  --ink: #101d38 !important;
+  --muted: #475972 !important;
+  --spark: #2756c0 !important;
+  --accent: #2359cd !important;
+  --light: #192c50 !important;
+  --cream: #244daf !important;
+  --gold: #225bd7 !important;
+  --edge: #cad7eb !important;
+  --line: #dee6f2 !important;
+  --echo: #087d94 !important;
+  --glaze: white !important;
+  --metal: linear-gradient(125deg, #295fee, #1346b2) !important;
+  color-scheme: light;
+}
+html:root,
+html body,
+html #__next,
+.gate-colour,
+html body.industry,
+html header,
+html footer,
+html .close,
+html .menu-surface,
+html #industryMenu,
+html dialog,
+html #entryList,
+html .sample,
+html .journey,
+html .price-page {
+  background: #fff !important;
+  color: #101d38 !important;
+}
+html body * {
+  text-shadow: none !important;
+  border-color: #dbe3ef;
+}
+html
+  body
+  :is(
+    h1,
+    h2,
+    h3,
+    strong,
+    summary,
+    li,
+    button,
+    a,
+    label,
+    input,
+    select,
+    textarea,
+    b,
+    .entry-value,
+    .entry-signature,
+    .moment,
+    .sample-title,
+    #entryQuestion,
+    #entryList *,
+    #entryMotion,
+    .menu-close,
+    .entry-lang
+  ) {
+  color: #11213f !important;
+}
+html
+  body
+  :is(
+    p,
+    small,
+    footer,
+    #entryHelp,
+    .total-line,
+    .plan-context,
+    .plan-note,
+    .sample-title,
+    .plan-rate span
+  ) {
+  color: #485a74 !important;
+}
+html
+  body
+  :is(
+    h1 i,
+    h2 i,
+    #entryQuestion em,
+    .label,
+    .sector-name,
+    .plans-link,
+    .plan-note button,
+    .saving,
+    .included,
+    .language,
+    .chevron,
+    .jewel,
+    .tick
+  ) {
+  background: none !important;
+  color: #2056c4 !important;
+  -webkit-text-fill-color: currentColor !important;
+}
+html .theme-picker,
+.beam,
+.orb:before,
+.orb:after,
+.entry-actions:before,
+.crystal:before,
+.crystal:after,
+.plan-card:before,
+.motion-track .stage:before,
+.flight-shade,
+.journey:before,
+body:before,
+body:after {
+  display: none !important;
+}
+/* Keep the supplied artwork and the matching CRM finish colour-accurate. */
+html [data-brand] img {
+  filter: none !important;
+}
+html .entry-shadow {
+  background: radial-gradient(
+    ellipse,
+    #fff 27%,
+    #ffffffed 47%,
+    #ffffff00 71%
+  ) !important;
+  opacity: 1 !important;
+}
+html .entry-orbit,
+html .orbit-trace {
+  border-color: #2566c52b !important;
+  box-shadow: none !important;
+}
+html .orb,
+html #field {
+  mix-blend-mode: normal !important;
+  filter: none !important;
+  background: transparent !important;
+}
+html .crystal,
+html .entry-actions {
+  background: none !important;
+  box-shadow: none !important;
+}
+html
+  body
+  :is(
+    #entrySelect,
+    #entryMotion,
+    .entry-lang,
+    .back,
+    .chevron,
+    .jewel,
+    .industry-search,
+    .menu-close,
+    .controls button,
+    dialog input,
+    dialog textarea,
+    dialog select,
+    #close,
+    .seat-stepper,
+    #estimate,
+    .plan-action,
+    #pause
+  ) {
+  background: white !important;
+  border: 1px solid #d2deed !important;
+  box-shadow: 0 4px 14px #122f6710 !important;
+  filter: none !important;
+}
+html #industryGate #entrySelect,
+html .sample,
+html dialog,
+html .menu-surface {
+  border: 1px solid #c5d5ed !important;
+  box-shadow:
+    0 14px 46px #183e8514,
+    0 3px 6px #14377608 !important;
+}
+html #entryList button {
+  background: white !important;
+  border-color: #e0e7ef !important;
+}
+html #entryList button:is(:hover, :focus, [aria-checked="true"]),
+html .plan-action:hover {
+  background: #eff6ff !important;
+}
+html body :is(input, textarea)::placeholder {
+  color: #63728c !important;
+}
+html body :is(.gold, #entryGo, .team .plan-action) {
+  background: linear-gradient(150deg, #3476f4, #1844b5) !important;
+  color: white !important;
+  box-shadow:
+    inset 0 1px 1px #ffffff69,
+    0 7px 19px #2458c630 !important;
+  border: 1px solid #275bcc !important;
+  filter: none !important;
+}
+html #entryGo:disabled {
+  opacity: 0.77;
+}
+html dialog::backdrop {
+  background: #172d5140 !important;
+}
+html .progress b {
+  background: #d5dfed !important;
+}
+html .progress .lit,
+html .pulse {
+  background: #215ece !important;
+  box-shadow: none !important;
+}
+html :focus-visible {
+  outline: 2px solid #1d5bd2 !important;
+}
+html body #pricing {
+  position: relative;
+  z-index: 5;
+  background: white;
+  width: min(92%, 1060px);
+  margin: auto;
+  padding: 36px 0;
+  min-height: 0;
+}
+#pricing .price-intro {
+  text-align: center;
+  margin: 0 0 20px;
+}
+#pricing .price-intro :is(h1, h2) {
+  font-size: clamp(32px, 3.4vw, 48px);
+  line-height: 1.12;
+  margin: 6px 0;
+  letter-spacing: -0.045em;
+}
+.journey #pricing .sector-name {
+  display: none;
+}
+#pricing .plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+#pricing .plan-card {
+  display: flex;
+  background: #fff;
+  padding: 19px;
+  border: 1px solid #dae3f0;
+  border-radius: 19px;
+  box-shadow: 0 8px 28px #1b34660d;
+  min-height: 0;
+  gap: 0;
+  --tone: #245ccb;
+  --deep: #1749ba;
+  --tint: #add9ff;
+}
+#pricing .team {
+  border-color: #447cff;
+  box-shadow: 0 8px 28px #2968dc19;
+}
+#pricing .plan-top {
+  gap: 8px;
+  min-height: 25px;
+  margin: 0;
+}
+#pricing .plan-top h2 {
+  font-size: 20px;
+  margin: 0;
+  letter-spacing: -0.035em;
+}
+#pricing .plan-flag {
+  background: #edf4ff;
+  border: none;
+  color: #1949ad;
+  font-size: 11px;
+  padding: 5px 8px;
+}
+#pricing .plan-rate {
+  margin: 14px 0 0;
+  gap: 6px;
+}
+#pricing .plan-rate strong {
+  font-size: 34px;
+  line-height: 1.1;
+  letter-spacing: -0.05em;
+}
+#pricing .plan-rate span,
+#pricing .plan-context,
+#pricing .saving,
+#pricing .total-line {
+  font-size: 13px;
+  line-height: 1.4;
+}
+#pricing .plan-context {
+  margin: 4px 0 0;
+  min-height: 0;
+}
+#pricing .included {
+  margin: 13px 0 8px;
+  border-top: 1px solid #e0e7f0;
+  padding: 12px 0 0;
+  font-size: 14px;
+  line-height: 1.3;
+}
+#pricing ul {
+  margin: 0 0 12px;
+  gap: 6px;
+  padding: 0;
+  flex: none;
+}
+#pricing li {
+  font-size: 14px;
+  line-height: 1.36;
+  gap: 7px;
+}
+#pricing li svg {
+  background: #eaf5ff;
+  color: #2155bd;
+  stroke: currentColor;
+  width: 16px;
+  height: 16px;
+}
+#pricing .team-estimate {
+  margin: 0;
+  padding: 0 0 10px;
+  border: 0;
+  background: none;
+}
+#pricing .seat-stepper :is(button, input) {
+  height: 32px;
+  width: 32px;
+  min-width: 0;
+  padding: 0;
+  background: white;
+  font-size: 14px;
+  border-radius: 12px;
+}
+#pricing .saving {
+  margin: 4px 0 0;
+}
+#pricing .plan-action {
+  margin-top: auto;
+  padding: 10px;
+  height: auto;
+  min-height: 42px;
+  font-size: 14px;
+  border-radius: 12px;
+}
+#pricing .plan-note {
+  margin-top: 16px;
+  font-size: 13px;
+}
+@media (max-width: 900px) {
+  #pricing .plan-grid {
+    grid-template-columns: 1fr;
+    max-width: 410px;
+    margin: auto;
+  }
+  #pricing .plan-card {
+    padding: 17px;
+  }
+  #pricing .plan-rate strong {
+    font-size: 30px;
+  }
+}
+html:root,
+html body * {
+  scrollbar-color: #bbc9de white !important;
+}
+html .entry-sky,
+html .journey .hero,
+html .industry .chapter,
+html .chooser .entry-sky {
+  background: transparent !important;
+}
+html .industry header:before,
+html .entry-sky:before,
+html .entry-sky:after {
+  display: none !important;
+}
+html .chooser .entry-shadow {
+  box-shadow: none !important;
+  background: radial-gradient(
+    ellipse closest-side,
+    #fff 28%,
+    #ffffffed 63%,
+    #ffffff00 100%
+  ) !important;
+}
+html .entry-lang {
+  border: none !important;
+  box-shadow: none !important;
+}
+html .total-line span,
+html .entry-value small,
+html .entry-signature span {
+  color: #465a74 !important;
+}
+html #entryList button {
+  box-shadow: 0 2px 7px #184b9012 !important;
+}
+html #entryList button:is(:hover, :focus-visible) {
+  border-color: #4985ef !important;
+}
+html #pricing .plan-card li svg {
+  stroke: #1554bd;
+}
+html .team-estimate .seat-stepper button:hover {
+  background: #eaf3ff !important;
+}
+html .entry-group #entryQuestion {
+  filter: drop-shadow(0 0 8px white);
+}
+html .entry-group #entryHelp {
+  filter: drop-shadow(0 0 4px white);
+}
+html body #pricing {
+  box-shadow: 0 0 0 100vmax white;
+  clip-path: inset(0 -100vmax);
+}
+@media(max-width:800px){
+  html .journey .motion-track .stage::before{display:block!important;background:white!important}
+}

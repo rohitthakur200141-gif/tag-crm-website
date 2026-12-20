@@ -1,0 +1,95 @@
+.lockup {
+  --mark-width: clamp(109px, 9.3vw, 132px);
+  display: inline-flex;
+  align-items: center;
+  flex: none;
+  column-gap: calc(0.108 * var(--mark-width));
+  vertical-align: middle;
+  line-height: 1;
+}
+.lockup[data-brand="entry"] {
+  --mark-width: clamp(128px, min(11.2vw, 16.2svh), 178px);
+  padding-block: 12px;
+}
+.lockup[data-brand="industry"] {
+  --mark-width: clamp(112px, 9.5vw, 132px);
+}
+.lockup[data-brand="footer"] {
+  --mark-width: 145px;
+}
+.lockup .company,
+.lockup .letters {
+  display: block;
+  height: auto;
+  flex: none;
+  object-fit: contain;
+}
+.lockup .company {
+  width: var(--mark-width);
+}
+.lockup .letters {
+  width: calc(0.8 * var(--mark-width));
+}
+.divider {
+  display: block;
+  width: 1px;
+  height: calc(0.398 * var(--mark-width));
+  background: linear-gradient(
+    transparent,
+    #f0b533 44%,
+    transparent 45% 55%,
+    #f0b533 56%,
+    transparent
+  );
+  position: relative;
+}
+.divider::after {
+  content: "";
+  position: absolute;
+  width: calc(0.035 * var(--mark-width));
+  height: calc(0.035 * var(--mark-width));
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(45deg);
+  background: #f0b533;
+  box-shadow: 0 0 7px #f0b53366;
+}
+@media (max-width: 1050px) {
+  .lockup[data-brand="header"] {
+    --mark-width: clamp(86px, 10.7vw, 108px);
+  }
+}
+@media (max-width: 800px) {
+  .lockup[data-brand="industry"] {
+    --mark-width: 99px;
+  }
+  .lockup[data-brand="entry"] {
+    --mark-width: clamp(103px, 17vw, 125px);
+  }
+  .lockup[data-brand="header"] {
+    --mark-width: 97px;
+  }
+}
+@media (max-width: 540px) {
+  .lockup[data-brand="entry"] {
+    --mark-width: clamp(84px, 26vw, 111px);
+  }
+  .lockup[data-brand="industry"] {
+    --mark-width: clamp(81px, 24vw, 99px);
+  }
+  .lockup[data-brand="compare"] {
+    --mark-width: clamp(80px, 24vw, 102px);
+  }
+  .lockup[data-brand="header"] {
+    --mark-width: clamp(81px, 24vw, 97px);
+  }
+  .lockup[data-brand="footer"] {
+    --mark-width: clamp(117px, 35vw, 143px);
+  }
+}
+@media (max-height: 560px) {
+  .lockup[data-brand="entry"] {
+    --mark-width: 88px;
+    padding-block: 6px;
+  }
+}

@@ -1,0 +1,740 @@
+[
+  {
+    "key": "real-estate",
+    "name": "Real estate",
+    "english": "Real estate",
+    "path": "/real-estate-crm",
+    "icon": "M3 21V5L14 2V21M14 9H21V21M2 21H22M7 8H9M7 12H9M7 16H9",
+    "heading": "Real Estate CRM",
+    "opening": "The buyer came on Saturday.",
+    "emphasis": "You called on Monday.",
+    "summary": "TAG CRM gives each buyer an agent, a viewing time and a next call, so a weekend enquiry doesn’t sit untouched.",
+    "description": "TAG CRM gives each buyer an agent, a viewing time and a next call, so a weekend enquiry doesn’t sit untouched. Explore an example and request a demo.",
+    "example": "Site visit requested",
+    "steps": [
+      "Asked about a two-bedroom flat near the metro.",
+      "Chose Saturday for a site visit.",
+      "Send the location and confirm Saturday’s visit."
+    ],
+    "issues": [
+      [
+        "The first call comes too late.",
+        "Assign each property enquiry as it arrives. The agent can see who is still waiting and call while the buyer is comparing homes."
+      ],
+      [
+        "An agent waits at an empty property.",
+        "Save the viewing time and send the meeting point and a reminder. Buyers can flag a change before the agent travels."
+      ],
+      [
+        "The buyer hears the same pitch twice.",
+        "Record the unit they liked, their budget and the question they left with. The next call can start with an answer."
+      ]
+    ],
+    "preview": "See how a buyer enquiry becomes a booked viewing.",
+    "stages": [
+      "Enquiry",
+      "Viewing",
+      "Offer"
+    ],
+    "notes": "Keep the buyer’s budget, preferred area, move-in date and shortlisted units in one record. When two agents speak to the same buyer, both can see which property they ruled out and why.",
+    "follow": "After the viewing, log which unit the buyer liked and any concern about price. Set a time to call with the floor plan or revised offer. If a buyer cancels, reschedule the visit instead of losing the enquiry.",
+    "review": "Review uncalled enquiries, weekend viewings and overdue callbacks by agent. If a viewing hasn’t led to an offer, open the notes to find the unanswered question."
+  },
+  {
+    "key": "saas",
+    "name": "Software & SaaS",
+    "english": "Software & SaaS",
+    "path": "/saas-crm",
+    "icon": "M2 5H22V19H2ZM2 9H22M6 7H6.1M11 12L8 14L11 16M14 12L17 14L14 16",
+    "heading": "SaaS CRM",
+    "opening": "They started a trial.",
+    "emphasis": "Nobody booked the demo.",
+    "summary": "TAG CRM connects trial signups, demo notes and renewal dates so your team can follow up before access expires.",
+    "description": "TAG CRM connects trial signups, demo notes and renewal dates so your team can follow up before access expires. Explore an example and request a demo.",
+    "example": "Trial user needs a demo",
+    "steps": [
+      "Started a trial for a five-person team.",
+      "Wants a demo of team reports.",
+      "Send the demo link and call before the trial ends."
+    ],
+    "issues": [
+      [
+        "The signup sits in an inbox.",
+        "Give each new trial an owner and a first-call reminder. The right rep can ask what the team needs to test."
+      ],
+      [
+        "The demo misses the point.",
+        "Save the buyer’s use case alongside the meeting. The rep can show the report they need instead of repeating a product tour."
+      ],
+      [
+        "The trial ends in silence.",
+        "Schedule a review before the trial closes. Ask about unfinished tests while the buyer can still try the fix."
+      ]
+    ],
+    "preview": "Follow a trial signup through the demo and renewal.",
+    "stages": [
+      "Trial",
+      "Demo",
+      "Renewal"
+    ],
+    "notes": "Record company size, the feature the team wants to test and who will approve the subscription.",
+    "follow": "Book the demo around that feature and plan a check-in before trial access expires.",
+    "review": "Review trials ending this week and see which accounts still need a technical answer."
+  },
+  {
+    "key": "education",
+    "name": "Education",
+    "english": "Education",
+    "path": "/education-crm",
+    "icon": "M2 9L12 4L22 9L12 14ZM6 11V17Q12 21 18 17V11M22 9V16",
+    "heading": "Education CRM",
+    "opening": "Admissions closed.",
+    "emphasis": "Their question was still open.",
+    "summary": "TAG CRM keeps course enquiries, counselling calls and deadlines together so advisers know which applicants need a reply today.",
+    "description": "TAG CRM keeps course enquiries, counselling calls and deadlines together so advisers know which applicants need a reply today. See the interactive example.",
+    "example": "Counselling requested",
+    "steps": [
+      "Asked about the next weekend batch.",
+      "Requested a counselling session with a parent.",
+      "Share course fees and confirm the session."
+    ],
+    "issues": [
+      [
+        "A student waits through intake week.",
+        "Sort enquiries by course and intake. Give each student an adviser who can call before the application deadline."
+      ],
+      [
+        "A parent has to start over.",
+        "Save the fee question and the session time on the student’s record. A different adviser can pick up the conversation."
+      ],
+      [
+        "A missing document delays admission.",
+        "Record what is outstanding and agree on a callback. The student gets a clear next step while there is time to apply."
+      ]
+    ],
+    "preview": "Track course enquiries, counselling and admissions.",
+    "stages": [
+      "Enquiry",
+      "Counselling",
+      "Enrolment"
+    ],
+    "notes": "Keep the course, preferred class time, intake and fee questions with the applicant’s enquiry.",
+    "follow": "After counselling, schedule a call about pending documents before the application closes.",
+    "review": "Check which applicants are waiting for fee details or an adviser’s reply before the next intake."
+  },
+  {
+    "key": "insurance",
+    "name": "Insurance",
+    "english": "Insurance",
+    "path": "/insurance-crm",
+    "icon": "M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9",
+    "heading": "Insurance CRM",
+    "opening": "The policy expired.",
+    "emphasis": "The reminder came later.",
+    "summary": "TAG CRM keeps renewal dates, call permissions and quotes together so agents can reach clients while they still have time to decide.",
+    "description": "TAG CRM keeps renewal dates, call permissions and quotes together so agents can reach clients while they still have time to decide. Request a demo today.",
+    "example": "Renewal due",
+    "steps": [
+      "A policy renewal is due next month.",
+      "Requested a comparison of two quotes.",
+      "Send the quotes and call before the renewal date."
+    ],
+    "issues": [
+      [
+        "The expiry date hides in a spreadsheet.",
+        "Set reminders ahead of each renewal. Your team can start with the policies that need attention this week."
+      ],
+      [
+        "Two versions of the quote circulate.",
+        "Log the changes the client asked for and schedule a review of the revised quote. Both sides know which version to discuss."
+      ],
+      [
+        "A client gets another unwanted call.",
+        "Check consent and do-not-call flags before dialling. Each agent can see the contact preference left with a colleague."
+      ]
+    ],
+    "preview": "See which policyholders need a renewal call next.",
+    "stages": [
+      "Review",
+      "Quote",
+      "Renewal"
+    ],
+    "notes": "Note the renewal date, contact preferences and which options the client wants to compare.",
+    "follow": "Book a comparison call before the policy expires and record whether the client wants a second quote.",
+    "review": "Review upcoming renewals and check for any quote that still needs a reply."
+  },
+  {
+    "key": "loans-finance",
+    "name": "Loans & finance",
+    "english": "Loans & finance",
+    "path": "/loan-crm",
+    "icon": "M2 9L12 3L22 9ZM5 12V18M10 12V18M14 12V18M19 12V18M2 21H22",
+    "heading": "Loan CRM",
+    "opening": "One document was missing.",
+    "emphasis": "The whole file stalled.",
+    "summary": "TAG CRM gives loan teams a shared checklist, an owner and a review date for each application so borrowers know what comes next.",
+    "description": "TAG CRM gives loan teams a shared checklist, an owner and a review date for each application so borrowers know what comes next. Request a demo today.",
+    "example": "File review due",
+    "steps": [
+      "Asked about a home loan estimate.",
+      "Requested an EMI estimate and a list of documents.",
+      "Send the checklist and arrange a file review."
+    ],
+    "issues": [
+      [
+        "Two agents ask for the same file.",
+        "Mark checklist items as they arrive. The next caller can ask for only the outstanding documents."
+      ],
+      [
+        "A handover leaves nobody in charge.",
+        "Assign the file and record its current stage. A manager can see who owes the applicant an update."
+      ],
+      [
+        "A promised review never happens.",
+        "Schedule the next conversation after each check. The borrower gets a clear update even if the decision is still pending."
+      ]
+    ],
+    "preview": "Follow a loan enquiry through document review.",
+    "stages": [
+      "Enquiry",
+      "Checklist",
+      "Review"
+    ],
+    "notes": "Record the loan type, review date and which checklist items are outstanding. Keep identity documents in your approved document system.",
+    "follow": "Set a callback for the agreed document review and mark the next step after the call.",
+    "review": "Check which files are waiting on a customer and which need a team member to respond."
+  },
+  {
+    "key": "agency",
+    "name": "Agency services",
+    "english": "Agency services",
+    "path": "/agency-crm",
+    "icon": "M3 7H21V20H3ZM8 7V4H16V7M3 11L12 14L21 11M12 12V16",
+    "heading": "Agency CRM",
+    "opening": "Proposal sent.",
+    "emphasis": "Three weeks of silence.",
+    "summary": "TAG CRM ties each proposal to the brief, the decision maker and a review date so your team has a reason to call back.",
+    "description": "TAG CRM ties each proposal to the brief, the decision maker and a review date so your team has a reason to call back. See the interactive example.",
+    "example": "Proposal review",
+    "steps": [
+      "Requested a brand identity proposal.",
+      "Agreed on the project scope in a discovery call.",
+      "Send the revised quote before the proposal review."
+    ],
+    "issues": [
+      [
+        "The pitch solves the wrong problem.",
+        "Keep the discovery notes beside the quote. The person writing the proposal can check the agreed scope before sending it."
+      ],
+      [
+        "A proposal has no next meeting.",
+        "Book the review during the discovery call. Your team has a date to discuss objections instead of chasing a vague reply."
+      ],
+      [
+        "A revision goes to the wrong person.",
+        "Record who signs off and which changes they requested. The account lead can send the right version to the right person."
+      ]
+    ],
+    "preview": "Take a client brief through proposal and sign-off.",
+    "stages": [
+      "Brief",
+      "Proposal",
+      "Approval"
+    ],
+    "notes": "Note the scope, decision maker, expected delivery date and budget agreed on the discovery call.",
+    "follow": "Set a proposal review date and keep revision requests with the original brief.",
+    "review": "Find proposals that have no review call booked and assign a person to follow up."
+  },
+  {
+    "key": "healthcare",
+    "name": "Clinics",
+    "english": "Clinics",
+    "path": "/clinic-crm",
+    "icon": "M8.5 3H15.5V8.5H21V15.5H15.5V21H8.5V15.5H3V8.5H8.5Z",
+    "heading": "Clinic CRM",
+    "opening": "The phone rang twice.",
+    "emphasis": "The slot stayed empty.",
+    "summary": "TAG CRM helps reception teams organise appointment requests, confirmations and cancellations as staff change shifts.",
+    "description": "TAG CRM helps reception teams organise appointment requests, confirmations and cancellations as staff change shifts. See the interactive example.",
+    "example": "Appointment requested",
+    "steps": [
+      "A new appointment request arrived.",
+      "An afternoon slot works best.",
+      "Confirm the appointment and schedule a reminder."
+    ],
+    "issues": [
+      [
+        "A message gets lost at handover.",
+        "Assign each booking request to a receptionist and record a callback time. The next shift can see which calls are still due."
+      ],
+      [
+        "An appointment stays unconfirmed.",
+        "Use the patient’s preferred contact channel to confirm the time. Staff can follow up on unanswered requests before the visit."
+      ],
+      [
+        "A cancellation goes unnoticed.",
+        "Update the booking status and flag the opening for reception. Staff can offer that time to someone waiting for an earlier slot."
+      ]
+    ],
+    "preview": "See how reception handles a booking across shifts.",
+    "stages": [
+      "Request",
+      "Confirmation",
+      "Reschedule"
+    ],
+    "notes": "Keep the preferred slot, contact preference and booking status together so reception can pick up a request on the next shift.",
+    "follow": "Call to confirm the slot. If the caller cancels, mark the outcome and set a new time if requested.",
+    "review": "Review unconfirmed bookings and outstanding reception calls before handing over the desk."
+  },
+  {
+    "key": "doctors",
+    "name": "Doctors",
+    "english": "Doctors",
+    "path": "/doctor-crm",
+    "icon": "M4 4V9A5 5 0 0 0 14 9V4M4 4H6M12 4H14M9 14V16A5 5 0 0 0 19 16V12M19 8A2 2 0 1 0 19 12A2 2 0 1 0 19 8",
+    "heading": "CRM for Doctors",
+    "opening": "You were in consultation.",
+    "emphasis": "Their call went unanswered.",
+    "summary": "TAG CRM gives your practice a callback list for missed appointment enquiries so your staff can respond while you see patients.",
+    "description": "TAG CRM gives your practice a callback list for missed appointment enquiries so your staff can respond while you see patients. See the interactive example.",
+    "example": "Missed appointment call",
+    "steps": [
+      "A booking call came in during a consultation.",
+      "The caller can come on Tuesday morning.",
+      "Offer the available time and confirm the appointment."
+    ],
+    "issues": [
+      [
+        "A missed call has no owner.",
+        "Give a staff member the appointment request and a time to call back. You can stay focused on the consultation."
+      ],
+      [
+        "The patient calls again for a time.",
+        "Keep the requested hours and confirmed slot together. Reception can answer scheduling questions without interrupting you."
+      ],
+      [
+        "A return visit stays undecided.",
+        "When someone asks to book again, schedule a reminder for the agreed day. Staff can see which bookings still need confirmation."
+      ]
+    ],
+    "preview": "Turn missed booking calls into confirmed appointments.",
+    "stages": [
+      "Missed call",
+      "Callback",
+      "Booking"
+    ],
+    "notes": "Give each missed booking call to a receptionist. Record the caller’s preferred time and whether a slot was offered.",
+    "follow": "Set a callback after the consultation block and record which appointment the caller accepted.",
+    "review": "Check which callers still need a response before the practice closes."
+  },
+  {
+    "key": "dermatologists",
+    "name": "Dermatologists",
+    "english": "Dermatologists",
+    "path": "/dermatology-crm",
+    "icon": "M16 5A8 8 0 1 0 18 16M16 3V11M12 7H20M20 11V15M18 13H22M6 12H8M9 16H12",
+    "heading": "Dermatology CRM",
+    "opening": "They asked for a consultation.",
+    "emphasis": "The message got buried.",
+    "summary": "TAG CRM helps dermatology practices follow consultation enquiries from the first message to a confirmed appointment.",
+    "description": "TAG CRM helps dermatology practices follow consultation enquiries from the first message to a confirmed appointment. See the interactive example.",
+    "example": "Consultation request",
+    "steps": [
+      "An evening message asks for a first consultation.",
+      "The caller needs to change Friday’s appointment.",
+      "Offer Saturday morning and confirm the new time."
+    ],
+    "issues": [
+      [
+        "An evening enquiry gets overlooked.",
+        "Put new consultation requests in the next morning’s call list. Reception can start with the people still waiting for a reply."
+      ],
+      [
+        "A preferred time is forgotten.",
+        "Note the days and hours the caller can attend. Staff can suggest a suitable opening without repeating the entire conversation."
+      ],
+      [
+        "A reschedule leaves two times in play.",
+        "Update the booking and confirm the new time through the agreed channel. The caller and the front desk have the same date."
+      ]
+    ],
+    "preview": "Follow a consultation request to a confirmed slot.",
+    "stages": [
+      "Request",
+      "Slot offered",
+      "Confirmation"
+    ],
+    "notes": "Record the preferred day, morning or evening availability and which receptionist is handling the booking.",
+    "follow": "If a Friday consultation moves to Saturday, update the callback and confirm the new time rather than calling about the old slot.",
+    "review": "See which evening enquiries still need a reply when the clinic opens the next morning."
+  },
+  {
+    "key": "social-media-agency",
+    "name": "Social media agencies",
+    "english": "Social media agencies",
+    "path": "/social-media-agency-crm",
+    "icon": "M4 13H9L19 18V3L9 8H4Q2 8 2 10.5T4 13ZM5 13L7 20H11L9 13M9 8V13M22 9V12",
+    "heading": "Social Media Agency CRM",
+    "opening": "Your ads brought in leads.",
+    "emphasis": "Your team lost the thread.",
+    "summary": "TAG CRM puts campaign enquiries, package proposals and retainer renewals in one place so your own prospects get a reply.",
+    "description": "TAG CRM puts campaign enquiries, package proposals and retainer renewals in one place so your own prospects get a reply. See the interactive example.",
+    "example": "Package enquiry",
+    "steps": [
+      "Asked about monthly social media packages.",
+      "Requested a proposal for two brand accounts.",
+      "Share the package options and book a review call."
+    ],
+    "issues": [
+      [
+        "A new brand waits in your inbox.",
+        "Assign each form enquiry to an account lead and set a response reminder. The first call can happen while the brief is fresh."
+      ],
+      [
+        "The pitch promises the wrong package.",
+        "Keep the channels, posting schedule and deliverables beside the proposal. Your team can explain what each fee covers."
+      ],
+      [
+        "The retainer expires mid-campaign.",
+        "Set a review before renewal. The account lead can discuss next month’s scope before scheduling more work."
+      ]
+    ],
+    "preview": "Follow campaign enquiries from package to retainer.",
+    "stages": [
+      "Brief",
+      "Package",
+      "Retainer"
+    ],
+    "notes": "Save the platforms, number of accounts, campaign goal and monthly scope discussed with the prospect.",
+    "follow": "Send the agreed options and book a package review with the person who approves the retainer.",
+    "review": "Review proposals waiting on scope changes and retainers coming up for renewal."
+  },
+  {
+    "key": "tech-services",
+    "name": "IT services",
+    "english": "IT services",
+    "path": "/it-services-crm",
+    "icon": "M4 4H20V16H4ZM2 20H22M10 8L8 10L10 12M14 8L16 10L14 12",
+    "heading": "IT Services CRM",
+    "opening": "The requirements changed.",
+    "emphasis": "The quote didn’t.",
+    "summary": "TAG CRM keeps scope decisions, proposals and payment milestones together so your team can quote the work the client actually wants.",
+    "description": "TAG CRM keeps scope decisions, proposals and payment milestones together so your team can quote the work the client actually wants. Request a demo today.",
+    "example": "Project scope call",
+    "steps": [
+      "Requested a quote for a new client portal.",
+      "Confirmed the main requirements and launch date.",
+      "Share the proposal with payment milestones."
+    ],
+    "issues": [
+      [
+        "A key requirement stays on a call.",
+        "Save the requested change and who agreed to it. The estimator can check the latest brief before revising the price."
+      ],
+      [
+        "A technical question holds up approval.",
+        "Assign a follow-up to the right specialist. The client gets a date for an answer and the sales lead can track it."
+      ],
+      [
+        "A milestone passes without a review.",
+        "Link the agreed review date to the project. Your team can confirm acceptance before requesting the next payment."
+      ]
+    ],
+    "preview": "Track project scope, estimates and client decisions.",
+    "stages": [
+      "Discovery",
+      "Estimate",
+      "Sign-off"
+    ],
+    "notes": "Record the technical requirements, business owner, launch date and open dependencies.",
+    "follow": "Schedule an estimate review and record changes to scope or payment milestones.",
+    "review": "Review which estimates are waiting for client sign-off or a technical clarification."
+  },
+  {
+    "key": "fitness",
+    "name": "Gyms & fitness",
+    "english": "Gyms & fitness",
+    "path": "/fitness-crm",
+    "icon": "M2 10V14M5 7V17M8 5V19M8 12H16M16 5V19M19 7V17M22 10V14",
+    "heading": "Gym CRM",
+    "opening": "They loved the trial.",
+    "emphasis": "Nobody asked them to join.",
+    "summary": "TAG CRM connects walk-ins, trial sessions and membership renewals so the next shift knows who is waiting for a call.",
+    "description": "TAG CRM connects walk-ins, trial sessions and membership renewals so the next shift knows who is waiting for a call. See the interactive example.",
+    "example": "Trial session requested",
+    "steps": [
+      "Asked about an evening gym trial.",
+      "Chose a session after work.",
+      "Confirm the trial and call afterwards about membership."
+    ],
+    "issues": [
+      [
+        "A walk-in leaves without a booking.",
+        "Save their preferred class and agree on a trial time. The front desk can send a reminder before the session."
+      ],
+      [
+        "A trainer’s feedback goes nowhere.",
+        "Record which session the visitor enjoyed. The next caller can suggest a membership that fits their routine."
+      ],
+      [
+        "A membership lapses quietly.",
+        "Set a renewal reminder before the end date. Staff can discuss a new schedule while the member is still attending."
+      ]
+    ],
+    "preview": "Follow a gym trial through the membership decision.",
+    "stages": [
+      "Walk-in",
+      "Trial",
+      "Membership"
+    ],
+    "notes": "Keep the preferred session, trainer availability and membership questions with the trial enquiry.",
+    "follow": "After the trial, book a check-in about the right membership plan and log the decision.",
+    "review": "Check missed trials, unanswered membership questions and renewals due this week."
+  },
+  {
+    "key": "travel",
+    "name": "Travel & tours",
+    "english": "Travel & tours",
+    "path": "/travel-crm",
+    "icon": "M3 12A9 9 0 1 1 21 12A9 9 0 1 1 3 12M3 12H21M12 3Q3 12 12 21Q21 12 12 3",
+    "heading": "Travel Agency CRM",
+    "opening": "They wanted a quote by Friday.",
+    "emphasis": "You replied on Monday.",
+    "summary": "TAG CRM connects travel dates, itinerary changes and quote deadlines so agents can respond while an offer is still available.",
+    "description": "TAG CRM connects travel dates, itinerary changes and quote deadlines so agents can respond while an offer is still available. See the interactive example.",
+    "example": "Trip quote requested",
+    "steps": [
+      "Asked about a three-night beach holiday.",
+      "Confirmed travel dates and the number of guests.",
+      "Share the quote and arrange a call about the itinerary."
+    ],
+    "issues": [
+      [
+        "A fare expires before the callback.",
+        "Record the supplier’s deadline with the quote. Agents can prioritise travellers whose options are about to change."
+      ],
+      [
+        "The wrong itinerary goes out.",
+        "Keep the revised dates, room types and group size in one record. The next agent can check the details before sending the plan."
+      ],
+      [
+        "A deposit slips past its due date.",
+        "Set a reminder for the agreed instalment. Your team can follow up before the reservation deadline."
+      ]
+    ],
+    "preview": "Keep trip details and quote deadlines together.",
+    "stages": [
+      "Enquiry",
+      "Itinerary",
+      "Booking"
+    ],
+    "notes": "Keep dates, number of guests, room preferences and the latest itinerary revision together.",
+    "follow": "Arrange a call to review itinerary changes before the quoted fare expires.",
+    "review": "Find offers nearing expiry and flag trips where the traveller is still waiting on a revision."
+  },
+  {
+    "key": "automobile",
+    "name": "Automotive",
+    "english": "Automotive",
+    "path": "/automotive-crm",
+    "icon": "M3 18V12L6 5H18L21 12V18ZM3 12H21M6 15H8M16 15H18M5 18V20M19 18V20",
+    "heading": "Automotive CRM",
+    "opening": "The test drive went well.",
+    "emphasis": "The callback never came.",
+    "summary": "TAG CRM gives showroom teams one record for model preferences, test drives and quotes so a serious buyer gets a useful follow-up.",
+    "description": "TAG CRM gives showroom teams one record for model preferences, test drives and quotes so a serious buyer gets a useful follow-up. Request a demo today.",
+    "example": "Test drive requested",
+    "steps": [
+      "Asked about an electric SUV.",
+      "Chose a time for a test drive.",
+      "Confirm the test drive and prepare an EMI estimate."
+    ],
+    "issues": [
+      [
+        "The visitor leaves without a next step.",
+        "Record the model, trim and preferred test drive time. A sales rep can confirm the appointment before the buyer returns."
+      ],
+      [
+        "The next rep starts from scratch.",
+        "Save the buyer’s questions about features and trade-in options. A colleague can answer them without repeating the tour."
+      ],
+      [
+        "The written offer arrives too late.",
+        "Set a time to share the revised quote and call back. The buyer can compare the right offer while making a decision."
+      ]
+    ],
+    "preview": "Follow a model enquiry through test drive and quote.",
+    "stages": [
+      "Enquiry",
+      "Test drive",
+      "Quote"
+    ],
+    "notes": "Save the preferred model, variant, trade-in questions and test drive time.",
+    "follow": "After the drive, note what the buyer liked and agree on a time to review the on-road quote.",
+    "review": "Check which test drives still need a quote and which buyers asked for another visit."
+  },
+  {
+    "key": "interiors",
+    "name": "Interior design",
+    "english": "Interior design",
+    "path": "/interiors-crm",
+    "icon": "M5 11V6Q5 4 7 4H17Q19 4 19 6V11M6 14H18V12A2 2 0 0 1 22 12V19H2V12A2 2 0 0 1 6 12ZM5 19V21M19 19V21",
+    "heading": "Interior Design CRM",
+    "opening": "You measured the space.",
+    "emphasis": "Another studio sent the quote.",
+    "summary": "TAG CRM keeps design briefs, site visits and proposal revisions together so the next client decision has a clear owner.",
+    "description": "TAG CRM keeps design briefs, site visits and proposal revisions together so the next client decision has a clear owner. See the interactive example.",
+    "example": "Site measurement due",
+    "steps": [
+      "Requested a modular kitchen quote.",
+      "Agreed on a time for site measurements.",
+      "Confirm the visit and set a deadline for the quote."
+    ],
+    "issues": [
+      [
+        "A site visit ends without a deadline.",
+        "Save the room measurements and agree on a quote date. The designer can see which estimates are due first."
+      ],
+      [
+        "An old finish appears in a new quote.",
+        "Record the updated material choice beside the brief. The team can check the latest decision before pricing the revision."
+      ],
+      [
+        "A proposal sits without feedback.",
+        "Book a review and note the outstanding approvals. The designer can follow up on the exact choice holding up the project."
+      ]
+    ],
+    "preview": "Take a design brief from site visit to proposal.",
+    "stages": [
+      "Brief",
+      "Measurement",
+      "Proposal"
+    ],
+    "notes": "Keep room dimensions, material preferences, budget and decision makers with the project brief.",
+    "follow": "After the site visit, agree on a date for the first proposal and track each revision call.",
+    "review": "Check which site visits need measurements confirmed before the designer can finish the quote."
+  },
+  {
+    "key": "recruitment",
+    "name": "Recruitment",
+    "english": "Recruitment",
+    "path": "/recruitment-crm",
+    "icon": "M8 12A4 4 0 1 0 8 4A4 4 0 1 0 8 12M2 20Q2 15 8 15T14 20M16 5Q22 8 16 12M17 15Q22 16 22 20",
+    "heading": "Recruitment CRM",
+    "opening": "You waited for feedback.",
+    "emphasis": "They accepted another offer.",
+    "summary": "TAG CRM tracks candidate calls, interviews and employer feedback so recruiters can keep both sides informed between rounds.",
+    "description": "TAG CRM tracks candidate calls, interviews and employer feedback so recruiters can keep both sides informed between rounds. See the interactive example.",
+    "example": "Interview confirmation",
+    "steps": [
+      "A candidate asked about an open role.",
+      "Confirmed availability for an interview.",
+      "Send the interview details and set a reminder."
+    ],
+    "issues": [
+      [
+        "A shortlisted candidate waits too long.",
+        "Assign the next call to a recruiter and record availability. A colleague can see when to follow up if the recruiter is away."
+      ],
+      [
+        "Two people confirm different times.",
+        "Save the agreed interview slot and send the details from the same record. Changes are easier to communicate to both sides."
+      ],
+      [
+        "The hiring manager misses an update.",
+        "Set a feedback deadline after each round. The recruiter can chase a decision before the candidate has to call again."
+      ]
+    ],
+    "preview": "Follow candidates from screening to interview feedback.",
+    "stages": [
+      "Screening",
+      "Interview",
+      "Feedback"
+    ],
+    "notes": "Note the vacancy, preferred interview time and hiring manager responsible for feedback.",
+    "follow": "Confirm the interview and schedule a follow-up with the hiring manager after the meeting.",
+    "review": "Check which candidates are waiting for an update and which interviews still need a decision."
+  },
+  {
+    "key": "solar",
+    "name": "Solar energy",
+    "english": "Solar energy",
+    "path": "/solar-crm",
+    "icon": "M2 19L5 10H19L22 19ZM4 14H20M10 10L9 19M14 10L15 19M12 2V4M6 4L7 5M18 4L17 5M9 8A3 3 0 0 1 15 8",
+    "heading": "Solar CRM",
+    "opening": "They asked about solar.",
+    "emphasis": "The roof survey never happened.",
+    "summary": "TAG CRM connects rooftop enquiries, survey bookings and installation quotes so each homeowner knows the next step.",
+    "description": "TAG CRM connects rooftop enquiries, survey bookings and installation quotes so each homeowner knows the next step. See the interactive example.",
+    "example": "Rooftop survey requested",
+    "steps": [
+      "Asked about a rooftop solar system.",
+      "Confirmed access for a site survey.",
+      "Share the survey time and arrange a proposal call."
+    ],
+    "issues": [
+      [
+        "A roof enquiry gets a generic reply.",
+        "Save the homeowner’s goals and arrange a call about access. The survey team can prepare for the actual property."
+      ],
+      [
+        "The surveyor arrives to a locked gate.",
+        "Confirm the visit, address and access contact in advance. The installer has the right details before leaving."
+      ],
+      [
+        "The proposal raises unanswered questions.",
+        "Log the questions about the proposed package and agree on a review call. The next conversation can focus on the decision."
+      ]
+    ],
+    "preview": "Follow a rooftop enquiry through survey and quote.",
+    "stages": [
+      "Enquiry",
+      "Survey",
+      "Proposal"
+    ],
+    "notes": "Keep the property location, roof access, electricity usage estimate and preferred visit time together.",
+    "follow": "After the survey, note the proposed installation size and arrange a call to discuss the estimate.",
+    "review": "Identify which completed surveys still need a quote or a proposal review."
+  },
+  {
+    "key": "other",
+    "name": "Other sales teams",
+    "english": "Other sales teams",
+    "path": "/sales-calling-crm",
+    "icon": "M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z",
+    "heading": "Calling CRM",
+    "opening": "You paid for the lead.",
+    "emphasis": "Nobody called back.",
+    "summary": "TAG CRM puts enquiries, call notes and callback times in one queue so your sales team can see who needs a response today.",
+    "description": "TAG CRM puts enquiries, call notes and callback times in one queue so your sales team can see who needs a response today. See the interactive example.",
+    "example": "Quote requested",
+    "steps": [
+      "Requested product details through the website.",
+      "Asked for a quote and a callback.",
+      "Send the quote and schedule the next call."
+    ],
+    "issues": [
+      [
+        "A fresh enquiry goes to the bottom.",
+        "Assign the lead to one caller and set a first response reminder. Your team can spot untouched enquiries before the day ends."
+      ],
+      [
+        "Two people repeat the same pitch.",
+        "Check the call history and leave a short outcome. The next person knows what the customer already heard."
+      ],
+      [
+        "A promised callback slips by.",
+        "Agree on a time while you are on the phone. A reminder brings the conversation back when the customer expects it."
+      ]
+    ],
+    "preview": "See who needs a call, a quote or a reminder.",
+    "stages": [
+      "Enquiry",
+      "Quote",
+      "Decision"
+    ],
+    "notes": "Keep the request, budget, contact preference and promised reply time together.",
+    "follow": "After sending a quote, agree on a callback time and log the customer’s decision.",
+    "review": "Find unanswered enquiries and quotes that have no next call assigned."
+  }
+]

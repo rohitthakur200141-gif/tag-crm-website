@@ -1,0 +1,120 @@
+/* The two layouts use the same stage. A single colour layer blends the
+   original cherry background into the industry gradient behind the model. */
+.gate-layer,
+.gate-content,
+.gate-track {
+  display: contents;
+}
+html #industryGate.gate-exit {
+  width: var(--from-width, 100%);
+  pointer-events: none;
+  z-index: 6;
+}
+.gate-exit [data-brand],
+.gate-exit .theme-picker {
+  visibility: hidden;
+}
+html:not([data-flight="enter"]) #industryGate.gate-exit {
+  display: none;
+}
+.chooser .orbit-trace {
+  visibility: hidden;
+}
+.journey .gate-colour {
+  opacity: 0;
+  z-index: 0;
+  visibility: hidden;
+}
+html[data-flight] .gate-colour {
+  visibility: visible;
+}
+html[data-flight] .journey,
+html[data-flight] .motion-track .stage {
+  overflow: visible;
+}
+html[data-flight] .motion-track .stage {
+  pointer-events: none;
+}
+html[data-flight] .orb,
+html[data-flight] .entry-sky {
+  transition: none;
+}
+html[data-flight] #__next {
+  pointer-events: none;
+  user-select: none;
+}
+html[data-flight] {
+  scroll-behavior: auto;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+html[data-page="industry"] {
+  scrollbar-gutter: stable;
+}
+html[data-flight] body {
+  overflow-x: clip;
+}
+html[data-flight] .motion-track {
+  z-index: 1;
+}
+html[data-flight="back"][data-page="home"] body {
+  background-image: var(--from-surface);
+  background-size: 100% var(--from-height);
+  background-position: left var(--from-top);
+  background-repeat: no-repeat;
+}
+html[data-flight="enter"] .industry header::before {
+  animation: header-rise 0.66s 0.23s both;
+}
+html[data-flight="enter"] .industry header {
+  animation: rim-rise 0.66s 0.23s both;
+}
+html[data-flight="back"] .industry header {
+  border-bottom-color: transparent;
+  transition: border-color 0.16s;
+}
+html[data-flight="back"] .industry header::before {
+  opacity: 0;
+  transition: opacity 0.16s;
+}
+@keyframes header-rise {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes rim-rise {
+  from {
+    border-bottom-color: transparent;
+  }
+}
+.journey .headline h1:focus {
+  outline: 0;
+}
+.flight-shade {
+  display: none;
+}
+html[data-flight="enter"] .motion-track .flight-shade {
+  display: block;
+  position: absolute;
+  z-index: 1;
+  opacity: 0;
+  inset: 0 0 0 0;
+  pointer-events: none;
+  background: linear-gradient(
+    90deg,
+    color-mix(in srgb, var(--entry0) 70%, var(--middle0)) 0%,
+    color-mix(in srgb, var(--middle0) 78%, transparent) 32%,
+    transparent 55%
+  );
+}
+@media (max-width: 800px) {
+  html[data-flight="enter"] .motion-track .flight-shade {
+    inset: -100svh 0 0;
+    background: linear-gradient(
+      0deg,
+      transparent 13%,
+      color-mix(in srgb, var(--middle0) 80%, transparent) 24%,
+      color-mix(in srgb, var(--entry0) 75%, transparent)
+    );
+  }
+}

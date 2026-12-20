@@ -1,0 +1,931 @@
+/* The entry is the whole screen. Only the picker can have scrollable content. */
+html[data-page="home"],
+html[data-page="home"] body,
+html[data-page="home"] #__next,
+html[data-sector]:not([data-admitted]),
+html[data-sector]:not([data-admitted]) body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  scroll-padding: 0;
+}
+html[data-sector]:not([data-admitted]) #__next > :not(.chooser) {
+  display: none !important;
+}
+html #industryGate.chooser {
+  --entry-size: min(105svh, 98vw, 1250px);
+  --entry-ease: cubic-bezier(0.18, 0.8, 0.2, 1);
+  --entry-centre: 50%;
+  --gutter: max(5vw, env(safe-area-inset-left));
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  height: 100vh;
+  height: 100dvh;
+  width: 100%;
+  padding: env(safe-area-inset-top) var(--gutter) env(safe-area-inset-bottom);
+  background: transparent;
+}
+.gate-colour {
+  position: fixed;
+  inset: 0;
+  z-index: -3;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 61% 82% at 7% 9%,
+      color-mix(in srgb, var(--entry2) 58%, transparent),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 69% 94% at 103% 89%,
+      color-mix(in srgb, var(--middle2) 74%, transparent),
+      transparent 93%
+    ),
+    linear-gradient(
+      146deg,
+      var(--entry0),
+      color-mix(in srgb, var(--entry0) 74%, var(--middle0)) 58%,
+      var(--middle0)
+    );
+}
+.chooser .stage,
+.chooser .entry-sky {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  width: 100%;
+  z-index: -2;
+  pointer-events: none;
+  overflow: hidden;
+  transition:
+    transform 0.65s ease,
+    opacity 0.46s;
+}
+.chooser .orb {
+  width: var(--entry-size);
+  top: var(--entry-centre);
+}
+.chooser .entry-sky {
+  z-index: -1;
+}
+.entry-orbit,
+.entry-shadow {
+  position: absolute;
+  left: 50%;
+  top: var(--entry-centre);
+  transform: translate(-50%, -50%);
+}
+.chooser .entry-shadow {
+  width: min(96vw, 840px);
+  height: clamp(390px, 61svh, 680px);
+  top: 50%;
+}
+.chooser .entry-orbit {
+  width: calc(var(--entry-size) * 1.27);
+  height: calc(var(--entry-size) * 0.36);
+  border-radius: 50%;
+  border-style: solid;
+  border-width: 1px;
+  transform: translate(-50%, -50%) rotate(-19deg);
+}
+.chooser .entry-orbit.second {
+  opacity: 0.43;
+  width: calc(var(--entry-size) * 1.19);
+  height: calc(var(--entry-size) * 0.39);
+  transform: translate(-50%, -50%) rotate(-25deg);
+}
+.entry-orbit::before,
+.entry-orbit::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 5px;
+  height: 5px;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+}
+.entry-orbit::after {
+  left: 100%;
+}
+.entry-head,
+.entry-signature,
+.entry-head > div,
+.entry-lang,
+#entryMotion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.entry-head,
+.entry-signature {
+  min-height: clamp(74px, 12svh, 134px);
+}
+.entry-head {
+  justify-content: space-between;
+  padding-top: 8px;
+}
+.entry-head > div {
+  gap: clamp(15px, 2vw, 34px);
+}
+.entry-lang {
+  min-height: 44px;
+  gap: 8px;
+  font-size: 15px;
+}
+.entry-short {
+  display: none;
+}
+#entryMotion,
+.menu-close {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+}
+.entry-signature {
+  gap: 18px;
+  font-size: 11px;
+  letter-spacing: 0.29em;
+  font-weight: 500;
+  text-transform: uppercase;
+}
+.entry-signature::before,
+.entry-signature::after {
+  content: "";
+  width: clamp(34px, 6vw, 110px);
+  height: 1px;
+}
+.entry-signature::after {
+  transform: scaleX(-1);
+}
+.entry-centre {
+  align-self: center;
+  text-align: center;
+  perspective: 1200px;
+  min-width: 0;
+}
+.chooser #entryQuestion {
+  position: static;
+  transform: none;
+  white-space: normal;
+  font-size: clamp(44px, min(6.4vw, 9.3svh), 106px);
+  font-weight: 400;
+  letter-spacing: -0.059em;
+  line-height: 1.01;
+  pointer-events: auto;
+}
+#entryQuestion em {
+  font:
+    italic 1.09em/1 Georgia,
+    serif;
+  letter-spacing: -0.06em;
+  padding-inline: 0.02em 0.08em;
+}
+:lang(hi) .chooser #entryQuestion,
+:lang(hi) .chooser #entryQuestion em {
+  font-family: inherit;
+  font-size: clamp(32px, min(5.6vw, 8.4svh), 96px);
+  letter-spacing: normal;
+  font-style: normal;
+  line-height: 1.26;
+}
+.chooser #entryHelp {
+  margin: clamp(14px, 2.3svh, 28px) auto clamp(24px, 3.8svh, 46px);
+  font-size: clamp(16px, 1.32vw, 21px);
+  line-height: 1.46;
+  letter-spacing: -0.012em;
+  max-width: min(60ch, 96%);
+  text-wrap: balance;
+  min-height: 1.46em;
+}
+.entry-group,
+.entry-head,
+.entry-signature {
+  transition:
+    opacity 0.32s,
+    transform 0.47s var(--entry-ease);
+}
+/* A raised, articulated control. The glass, bevel, inset faces and icon
+   sit on separate Z planes above a dark metal back plate. */
+.entry-actions {
+  width: min(100%, clamp(440px, 35vw, 526px));
+  margin-inline: auto;
+  perspective: 1050px;
+  isolation: isolate;
+  --ease: cubic-bezier(0.2, 0.78, 0.2, 1);
+  --radius: 31px;
+  --rose: color-mix(in srgb, var(--entry5) 61%, var(--entry4));
+  --lilac: color-mix(in srgb, var(--middle5) 45%, var(--middle4));
+  --turn: 0deg;
+  --lift: 2deg;
+  --gleam: 30%;
+}
+.entry-actions:before {
+  content: "";
+  position: absolute;
+  inset: 70% 5% -16%;
+  border-radius: 60%;
+  background: radial-gradient(ellipse, #09000fc4, transparent 70%);
+  filter: blur(10px);
+  pointer-events: none;
+}
+.crystal {
+  position: relative;
+  display: grid;
+  gap: 15px;
+  padding: 15px 16px 19px;
+  border-radius: var(--radius);
+  transform-style: preserve-3d;
+  transform: rotateX(var(--lift)) rotateY(var(--turn));
+  transition: transform 0.4s var(--ease);
+}
+.crystal::before,
+.crystal::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.crystal::before {
+  transform: translateZ(-7px);
+  background: linear-gradient(
+    95deg,
+    var(--entry1),
+    #0c0212 32%,
+    #130415 76%,
+    var(--middle1)
+  );
+  box-shadow:
+    0 7px 0 -1px #140311,
+    0 9px 0 -2px #ffffff36,
+    0 31px 42px -12px #09000ed6,
+    0 8px 65px color-mix(in srgb, var(--middle3) 18%, transparent);
+}
+.crystal::after {
+  border: 1px solid transparent;
+  background:
+    radial-gradient(ellipse 32% 100% at var(--gleam) -41%, #fff4, transparent)
+      padding-box,
+    linear-gradient(125deg, #ffffff15, #ffffff03 35%, #10000b33 72%, #ffffff09)
+      padding-box,
+    linear-gradient(
+        125deg,
+        color-mix(in srgb, var(--entry1) 79%, #110414),
+        #180717 59%,
+        color-mix(in srgb, var(--middle1) 72%, #0c0614)
+      )
+      padding-box,
+    linear-gradient(
+        133deg,
+        var(--rose),
+        #ffeff13d 18%,
+        #ffffff14 47%,
+        #ffffff43 78%,
+        var(--lilac)
+      )
+      border-box;
+  box-shadow:
+    inset 0 2px 2px #fff2,
+    inset 0 -2px 3px #0007,
+    0 3px 0 #ffffff1a;
+}
+.chooser #entrySelect,
+.chooser #entryGo {
+  display: flex;
+  position: relative;
+  z-index: 1;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 15px;
+  min-width: 0;
+  width: 100%;
+  min-height: 74px;
+  padding: 10px 18px 10px 13px;
+  border-radius: 18px;
+  border: 1px solid transparent;
+  transform: translateZ(8px);
+  transform-style: preserve-3d;
+  font-size: 17px;
+  line-height: 1.25;
+  letter-spacing: -0.014em;
+  color: var(--ink);
+  text-align: left;
+  touch-action: manipulation;
+  transition:
+    transform 0.35s var(--ease),
+    box-shadow 0.35s,
+    filter 0.35s;
+}
+.chooser #entrySelect {
+  background:
+    radial-gradient(
+        ellipse 65% 150% at var(--gleam) -55%,
+        #ffebfb2b,
+        transparent 80%
+      )
+      padding-box,
+    linear-gradient(
+        114deg,
+        color-mix(in srgb, var(--entry1) 69%, #210812),
+        color-mix(in srgb, var(--entry0) 70%, #0e0716) 48%,
+        color-mix(in srgb, var(--middle1) 62%, var(--entry0))
+      )
+      padding-box,
+    linear-gradient(
+        115deg,
+        var(--rose),
+        var(--entry2) 32%,
+        #fff3 74%,
+        var(--lilac)
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 2px #fff2,
+    0 3px 0 #0f020e,
+    0 4px 0 #ffffff24,
+    0 5px 9px #05000572;
+}
+.chooser #entrySelect:is(:hover, [aria-expanded="true"]) {
+  transform: translateZ(14px) translateY(-2px);
+  box-shadow:
+    inset 0 1px 2px #fff4,
+    0 3px 0 #0f020e,
+    0 5px 0 #ffffff24,
+    0 7px 17px #05000594,
+    0 0 19px var(--edge);
+}
+.entry-value {
+  flex: 1;
+  min-width: 0;
+  transform: translateZ(6px);
+}
+.entry-value strong {
+  font-weight: 500;
+  text-wrap: balance;
+}
+.entry-value small {
+  display: block;
+  font-size: 11px;
+  line-height: 1.4;
+  color: var(--gold);
+  margin-bottom: 2px;
+  letter-spacing: 0.06em;
+}
+.chevron {
+  height: 32px;
+  width: 32px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: #ffffff0a;
+  border: 1px solid #ffffff29;
+  transform: translateZ(7px);
+}
+.chevron svg {
+  width: 17px;
+  color: var(--light);
+}
+.jewel {
+  flex: none;
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 47px;
+  aspect-ratio: 1;
+  transform: translateZ(11px);
+  transform-style: preserve-3d;
+  border-radius: 14px;
+  background:
+    linear-gradient(145deg, #fff5, #ffffff0c 45%, #16000f52),
+    linear-gradient(130deg, var(--entry2), var(--middle1));
+  box-shadow:
+    inset 0 1px 1px #ffefe3cc,
+    inset 0 -1px 1px #fbe6ed42,
+    0 3px #1a0718,
+    0 5px 9px #0c0108a8;
+  color: #ffe3aa;
+}
+.jewel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3px;
+  transform: translateZ(4px) rotateX(-12deg) rotateY(20deg) rotateZ(-10deg);
+}
+.jewel-grid i {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  background: linear-gradient(140deg, #fff5d8, #ffcd7c 53%, #d99743);
+  box-shadow:
+    -1px 1px 0 #c98237,
+    -2px 2px 0 #8a4021,
+    -3px 4px 5px #14020ca6;
+}
+.jewel-grid i:nth-child(2) {
+  transform: translate(1px, -2px);
+  background: linear-gradient(120deg, white, #ffedb2);
+}
+.jewel svg {
+  width: 25px;
+  height: 25px;
+  transform: translateZ(5px);
+  filter: drop-shadow(-1px 2px 1px #190010);
+}
+.chooser #entryGo {
+  min-height: 58px;
+  justify-content: center;
+  overflow: hidden;
+  padding: 12px;
+  gap: 17px;
+  font-size: 17px;
+  font-weight: 600;
+  color: white;
+  opacity: 1;
+  background:
+    radial-gradient(
+      ellipse 72% 95% at var(--gleam) -17%,
+      #ffffffe0,
+      transparent 54%
+    ),
+    linear-gradient(
+      172deg,
+      color-mix(in srgb, var(--entry4), var(--entry3)),
+      var(--entry3) 47%,
+      color-mix(in srgb, var(--entry2) 60%, var(--entry3))
+    );
+  border-color: color-mix(in srgb, var(--entry4) 82%, white);
+  text-shadow: 0 1px 3px #19020677;
+  box-shadow:
+    inset 0 2px 2px #ffffff5c,
+    inset 0 -3px 4px #10020d4d,
+    0 4px var(--entry2),
+    0 5px #0007,
+    0 9px 22px color-mix(in srgb, var(--entry3) 43%, transparent);
+}
+.chooser #entryGo:disabled {
+  cursor: default;
+  filter: saturate(0.68) brightness(0.87);
+}
+.chooser #entryGo:enabled {
+  transform: translateZ(14px);
+  cursor: pointer;
+}
+.chooser #entryGo:enabled:hover {
+  filter: brightness(1.1);
+  transform: translateZ(17px) translateY(-2px);
+}
+.chooser #entryGo:enabled:active,
+.chooser #entrySelect:active {
+  transform: translateZ(3px) translateY(3px);
+}
+.chooser #entryGo svg {
+  width: 22px;
+  height: 22px;
+  transition: transform 0.35s;
+}
+.chooser #entryGo:enabled:hover svg {
+  transform: translateX(5px);
+}
+.chooser #entryGo:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transform: translateX(-110%);
+  background: linear-gradient(
+    115deg,
+    transparent 30%,
+    #fff6 46%,
+    transparent 64%
+  );
+}
+.gate-content[data-picked="true"] #entryGo:before {
+  animation: sweep 0.94s var(--entry-ease);
+}
+.gate-content[data-picked="true"] #entrySelect .jewel {
+  animation: reveal 0.64s var(--entry-ease);
+}
+.gate-content[data-picked="true"] #entryHelp {
+  animation: softIn 0.45s var(--entry-ease);
+}
+@keyframes sweep {
+  to {
+    transform: translateX(110%);
+  }
+}
+@keyframes reveal {
+  from {
+    opacity: 0.35;
+    transform: translateZ(0) rotateY(-95deg);
+  }
+}
+@keyframes softIn {
+  from {
+    opacity: 0;
+    transform: translateY(5px);
+  }
+}
+@keyframes unfold {
+  from {
+    opacity: 0;
+    transform: perspective(960px) translateY(18px) rotateX(-11deg) scale(0.93);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(960px) translateY(0) rotateX(0deg) scale(1);
+  }
+}
+/* Separate sheet for the options. The document itself never scrolls. */
+#industryMenu {
+  margin: auto;
+  width: min(865px, 94vw);
+  max-width: 94vw;
+  padding: 0;
+  overflow: hidden;
+  max-height: 94dvh;
+  border: 1px solid #ffe1c266;
+  border-radius: 30px;
+  color: var(--ink);
+  background:
+    radial-gradient(ellipse at 0% 0%, var(--entry1), transparent 64%),
+    radial-gradient(ellipse at 100% 75%, var(--middle1), transparent 69%),
+    linear-gradient(134deg, var(--entry0), var(--middle0));
+  box-shadow:
+    inset 0 1px 2px #fff4,
+    0 4px #1a0317,
+    0 5px #ffffff3d,
+    0 28px 64px #04000abf;
+}
+#industryMenu[open] {
+  animation: unfold 0.4s var(--entry-ease);
+}
+#industryMenu::backdrop {
+  background: #09020eba;
+  backdrop-filter: blur(13px);
+}
+.menu-surface {
+  padding: 26px;
+  max-height: 92dvh;
+  display: flex;
+  flex-direction: column;
+  gap: 19px;
+}
+.menu-bar,
+.industry-search {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+.menu-bar {
+  justify-content: space-between;
+}
+.menu-bar h2 {
+  margin: 0;
+  font-size: clamp(23px, 3vw, 34px);
+  letter-spacing: -0.042em;
+  font-weight: 400;
+}
+.menu-bar h2:lang(hi) {
+  letter-spacing: normal;
+}
+.menu-close {
+  border: 1px solid #fff3;
+  background: #ffffff0c;
+  flex: none;
+}
+.industry-search {
+  padding: 0 15px;
+  border: 1px solid #fff3;
+  background: #07020c59;
+  border-radius: 15px;
+  box-shadow: inset 0 2px 7px #0300064d;
+  color: var(--gold);
+}
+.industry-search:focus-within {
+  border-color: var(--gold);
+}
+.industry-search input {
+  font: inherit;
+  background: none;
+  border: 0;
+  outline: none;
+  width: 100%;
+  padding: 13px 0;
+  min-width: 0;
+}
+.chooser #entryList {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: none;
+  box-shadow: none;
+  gap: 11px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  min-height: 0;
+  padding: 3px 5px 7px 3px;
+  scrollbar-width: thin;
+  scrollbar-color: var(--edge) transparent;
+}
+#entryList button {
+  min-height: 66px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 12px;
+  border-radius: 16px;
+  border: 1px solid #fff2;
+  border-top-color: #fff4;
+  background: linear-gradient(139deg, #ffffff10, #ffffff05);
+  box-shadow:
+    0 3px #08010a82,
+    inset 0 1px 0 #ffffff08;
+  color: var(--ink);
+  font-size: 15px;
+  text-align: left;
+  line-height: 1.25;
+  transition:
+    transform 0.25s,
+    background 0.2s,
+    border-color 0.25s;
+}
+#entryList .jewel {
+  width: 36px;
+  border-radius: 10px;
+  transform: none;
+}
+#entryList .jewel svg {
+  width: 21px;
+  height: 21px;
+}
+#entryList .tick {
+  margin-left: auto;
+  width: 17px;
+}
+#entryList button:is(:hover, :focus-visible, [aria-pressed="true"]) {
+  border-color: var(--gold);
+  background: linear-gradient(130deg, #ffffff1a, var(--edge));
+  transform: perspective(520px) rotateX(4deg) translateY(-1px);
+}
+#entryList button:focus-visible {
+  outline-offset: -2px;
+}
+#entryList p {
+  grid-column: 1/-1;
+  text-align: center;
+  padding: 18px;
+}
+#industryGate :focus-visible:not(input) {
+  outline: 2px solid var(--light);
+  outline-offset: 2px;
+}
+@media (max-width: 830px) {
+  .chooser #entryList {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .entry-head {
+    padding: 0;
+  }
+  .entry-signature {
+    min-height: 68px;
+  }
+  .entry-head > div {
+    gap: 11px;
+  }
+  .entry-lang {
+    gap: 6px;
+    font-size: 14px;
+  }
+}
+@media (max-width: 600px) {
+  html #industryGate.chooser {
+    --entry-size: min(117vw, 69svh);
+    --entry-centre: 35%;
+  }
+  .chooser .entry-orbit {
+    width: calc(var(--entry-size) * 0.98);
+    height: calc(var(--entry-size) * 0.34);
+  }
+  .chooser .entry-orbit.second {
+    width: calc(var(--entry-size) * 1.14);
+  }
+  .chooser .entry-shadow {
+    width: 120vw;
+    height: 43svh;
+    top: 46%;
+  }
+  .chooser #entryQuestion {
+    font-size: clamp(33px, 10.4vw, 55px);
+  }
+  .chooser #entryHelp {
+    max-width: 32ch;
+    min-height: 2.9em;
+    font-size: clamp(14px, 4vw, 16px);
+    margin: 15px auto 22px;
+  }
+  .entry-actions {
+    width: min(100%, 396px);
+    --radius: 25px;
+  }
+  .crystal {
+    padding: 11px 12px 15px;
+    gap: 12px;
+  }
+  .chooser #entrySelect,
+  .chooser #entryGo {
+    font-size: 16px;
+    border-radius: 15px;
+  }
+  .chooser #entrySelect {
+    gap: 10px;
+    min-height: 64px;
+    padding: 9px 12px;
+  }
+  .chooser #entryGo {
+    min-height: 51px;
+  }
+  .jewel {
+    width: 40px;
+    border-radius: 12px;
+  }
+  .entry-signature {
+    font-size: 10px;
+    gap: 12px;
+  }
+  .menu-surface {
+    padding: 17px;
+    gap: 14px;
+  }
+  #industryMenu {
+    border-radius: 22px;
+  }
+  #entryList button {
+    min-height: 54px;
+    padding: 7px 11px;
+  }
+  .chooser #entryList {
+    gap: 8px;
+  }
+  #entryList .jewel {
+    width: 32px;
+  }
+}
+@media (max-width: 525px) {
+  .chooser #entryList {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 400px) {
+  .entry-lang svg {
+    display: none;
+  }
+  .entry-head > div {
+    gap: 9px;
+  }
+  .chevron {
+    width: 24px;
+    height: 24px;
+  }
+  .chooser #entrySelect {
+    font-size: 15px;
+  }
+}
+@media (max-width: 350px) {
+  .entry-lang span:first-of-type {
+    display: none;
+  }
+  .entry-short {
+    display: inline;
+  }
+  .chooser #entrySelect {
+    gap: 8px;
+    padding-inline: 9px;
+    font-size: 14px;
+  }
+}
+@media (max-height: 690px) {
+  .entry-signature {
+    display: none;
+  }
+  .entry-head {
+    min-height: 64px;
+    padding-top: 0;
+  }
+  .entry-centre {
+    padding-bottom: 5vh;
+  }
+  .chooser #entryQuestion {
+    font-size: clamp(30px, min(9.5vw, 8.6svh), 52px);
+  }
+  .chooser #entryHelp {
+    margin: 10px auto 17px;
+  }
+  .menu-surface {
+    padding: 16px;
+    gap: 12px;
+  }
+}
+@media (max-height: 520px) {
+  .entry-centre {
+    padding: 0;
+  }
+  #entryQuestion br {
+    display: none;
+  }
+  .chooser #entryQuestion,
+  :lang(hi) .chooser #entryQuestion {
+    font-size: clamp(23px, 6.7svh, 34px);
+  }
+  .chooser #entryHelp {
+    font-size: 14px;
+    min-height: 0;
+    max-width: 100%;
+    margin: 6px auto 12px;
+  }
+  .entry-actions {
+    --radius: 22px;
+    width: min(100%, 390px);
+  }
+  .crystal {
+    padding: 9px 10px 13px;
+    gap: 11px;
+  }
+  .chooser #entrySelect,
+  .chooser #entryGo {
+    min-height: 44px;
+    border-radius: 14px;
+    font-size: 15px;
+    padding: 6px 12px;
+  }
+  .jewel {
+    width: 32px;
+    border-radius: 10px;
+  }
+  .chooser #entrySelect small {
+    display: none;
+  }
+  .menu-bar h2 {
+    font-size: 21px;
+  }
+  .menu-close {
+    width: 36px;
+    height: 36px;
+  }
+  .menu-surface {
+    padding: 11px 15px;
+    gap: 8px;
+  }
+  .industry-search input {
+    padding: 9px 0;
+  }
+}
+@media (max-height: 385px) {
+  #entryHelp {
+    display: none;
+  }
+  .entry-actions {
+    margin-top: 11px;
+  }
+  html[data-theme] .chooser .theme-picker {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #industryGate *,
+  #industryGate *::before {
+    animation: none !important;
+    transition: none !important;
+  }
+  .crystal,
+  .chooser #entrySelect,
+  .chooser #entryGo {
+    transform: none !important;
+  }
+}
+.gate-content[data-paused="true"] *,
+.gate-content[data-paused="true"] *::before {
+  animation: none !important;
+  transition: none !important;
+}
+@media (forced-colors: active) {
+  #entrySelect,
+  #entryGo,
+  #industryMenu,
+  #entryList button {
+    border: 1px solid ButtonText;
+  }
+}
+
+#entryList .no-match {
+  grid-column: 1/-1;
+  display: grid;
+  justify-items: center;
+  padding-bottom: 6px;
+}

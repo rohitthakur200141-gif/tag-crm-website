@@ -1,0 +1,179 @@
+import { plans, money, teamBill } from "../pricing.mjs";
+
+const $ = (selector) => document.querySelector(selector);
+function bindWalkthrough() {
+  const forward = $("#advance");
+  if (!forward) return;
+  const moments = [...document.querySelectorAll(".moment")];
+  const bars = [...document.querySelectorAll(".progress b")];
+  const prev = $("#previous"),
+    label = forward.querySelector("span");
+  const next = label.textContent;
+  let step = 0;
+  function show(index) {
+    step = index;
+    moments.forEach((el, i) => (el.hidden = i !== step));
+    bars.forEach((el, i) => el.classList.toggle("lit", i <= step));
+    prev.disabled = step === 0;
+    label.textContent =
+      step === moments.length - 1 ? forward.dataset.restart : next;
+  }
+  prev.onclick = () => show(Math.max(0, step - 1));
+  forward.onclick = () => show((step + 1) % moments.length);
+}
+
+export function bindIndustry(hi) {
+  bindWalkthrough();
+  const t = (en, hn) => (hi ? hn : en);
+  const form = $("#contact"),
+    dialog = form.closest("dialog");
+  const size = form.elements.namedItem("size");
+  const estimate = $("#estimate");
+  const status = $("#formStatus"),
+    send = $("#sendRequest");
+  let selected = "",
+    period = "month";
+  function say(message, bad = false) {
+    status.textContent = message;
+    status.hidden = !message;
+    status.dataset.bad = bad;
+  }
+  function refreshTotal() {
+    const n = Number(size.value);
+    const bill =
+      selected === "Team" && size.validity.valid && n >= plans.minUsers
+        ? teamBill(n, period)
+        : null;
+    const amount =
+      selected === "Calling"
+        ? money(
+            period === "year" ? plans.yearly.calling * 12 : plans.calling,
+          )
+        : bill
+          ? money(bill.total)
+          : "";
+    const discount = bill?.saving
+      ? t(
+          " · " + plans.percentOff + "% off applied",
+          " · " + plans.percentOff + "% छूट शामिल",
+        )
+      : "";
+    estimate.textContent = amount
+      ? amount +
+        (period === "year"
+          ? t(" / year", " / साल")
+          : t(" / month", " / माह")) +
+        discount
+      : "";
+    estimate.hidden = !amount;
+  }
+  size.oninput = refreshTotal;
+  document.querySelectorAll("[data-contact]").forEach((btn) => {
+    btn.onclick = () => {
+      selected = btn.dataset.plan || "";
+      period = btn.dataset.period || "month";
+      say("");
+      send.hidden = false;
+      size.min = selected === "Team" ? plans.minUsers : 1;
+      if (selected === "Team") size.max = plans.maxUsers;
+      else size.removeAttribute("max");
+      size.readOnly = selected === "Calling";
+      size.value = btn.dataset.users || "1";
+      $("#subject").textContent =
+        selected === "Business"
+          ? t("Business early access", "Business का अर्ली एक्सेस")
+          : selected
+            ? t(selected + " plan enquiry", selected + " प्लान का अनुरोध")
+            : btn.textContent.trim();
+      dialog.dataset.tone = btn.closest("#pricing") ? "end" : "middle";
+      refreshTotal();
+      dialog.showModal();
+    };
+  });
+  $("#close").onclick = () => dialog.close();
+  // Sends the request to the "Website form" lead source in our own CRM, where it joins the call queue.
+  async function sendLead(data) {
+    send.disabled = true;
+    say(t("Sending…", "भेज रहे हैं…"));
+    try {
+      const response = await fetch(form.dataset.leadUrl, {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          name: data.get("name"),
+          phone: data.get("phone"),
+          email: data.get("email"),
+          Industry: form.dataset.sector,
+          Request: $("#subject").textContent,
+          "Team size": data.get("size"),
+          Estimate: estimate.textContent,
+          "Country / currency": data.get("region"),
+          page: location.origin + location.pathname,
+          consent: data.get("consent") === "on",
+          _hp: data.get("_hp"),
+        }),
+      });
+      const answer = await response.json().catch(() => ({}));
+      if (!response.ok || !answer.ok) {
+        const wrong = response.status === 422;
+        throw new Error(
+          wrong
+            ? t("Check the mobile number.", "मोबाइल नंबर जाँचें।")
+            : response.status === 429
+              ? t(
+                  "Too many tries. Please email us instead.",
+                  "बहुत बार कोशिश हुई। हमें ईमेल करें।",
+                )
+              : "",
+        );
+      }
+      form.reset();
+      send.hidden = true;
+      say(
+        t(
+          "Thank you. We’ll call you back soon.",
+          "धन्यवाद। हम जल्द ही आपको कॉल करेंगे।",
+        ),
+      );
+    } catch (error) {
+      const known = error instanceof TypeError ? "" : error.message;
+      say(
+        known ||
+          t(
+            "That didn’t go through. Please try again or email us.",
+            "अनुरोध नहीं गया। फिर कोशिश करें या हमें ईमेल करें।",
+          ),
+        true,
+      );
+    }
+    send.disabled = false;
+  }
+  form.onsubmit = (event) => {
+    event.preventDefault();
+    const data = new FormData(form);
+    if (form.dataset.leadUrl) return void sendLead(data);
+    const subject = [
+      "TAG CRM",
+      $(".sector-name").textContent,
+      $("#subject").textContent,
+    ].join(" — ");
+    const body = [
+      selected ? "Plan: " + selected : "",
+      "Name: " + data.get("name"),
+      "Mobile: " + data.get("phone"),
+      "Work email: " + data.get("email"),
+      "Team size: " + data.get("size"),
+      estimate.textContent,
+      data.get("region") ? "Country / currency: " + data.get("region") : "",
+    ]
+      .filter(Boolean)
+      .join("\n");
+    location.href =
+      "mailto:" +
+      form.dataset.email +
+      "?subject=" +
+      encodeURIComponent(subject) +
+      "&body=" +
+      encodeURIComponent(body);
+  };
+}

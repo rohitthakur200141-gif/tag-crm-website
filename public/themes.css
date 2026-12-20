@@ -1,0 +1,735 @@
+/* Each page has one continuous backdrop. There are no solid section edges.
+   The six shades per stop come from config.js and are inlined by _document. */
+:root,
+.theme-card,
+#industryGate {
+  --base: var(--entry0);
+  --panel: var(--entry1);
+  --rim-dark: var(--entry2);
+  --accent: var(--entry3);
+  --spark: var(--entry4);
+  --light: var(--entry5);
+  --echo: var(--middle4);
+}
+.industry,
+.story .hero,
+.story .features {
+  --base: var(--middle0);
+  --panel: var(--middle1);
+  --rim-dark: var(--middle2);
+  --accent: var(--middle3);
+  --spark: var(--middle4);
+  --light: var(--middle5);
+  --echo: var(--entry4);
+}
+.industry :is(.benefits, .workflow, .close, footer),
+.wrap,
+.cookie,
+.phoneCta,
+dialog[data-tone="end"] {
+  --base: var(--end0);
+  --panel: var(--end1);
+  --rim-dark: var(--end2);
+  --accent: var(--end3);
+  --spark: var(--end4);
+  --light: var(--end5);
+  --echo: var(--middle4);
+}
+:root,
+.theme-card,
+#industryGate,
+.industry,
+.story .hero,
+.story .features,
+.industry :is(.benefits, .workflow, .close, footer),
+.wrap,
+.cookie,
+.phoneCta,
+dialog[data-tone="end"] {
+  --ink: color-mix(in srgb, var(--light) 32%, white);
+  --gold: color-mix(in srgb, var(--spark) 62%, var(--light));
+  --cream: var(--light);
+  --muted: color-mix(in srgb, var(--light) 86%, var(--base));
+  --edge: color-mix(in srgb, var(--spark) 47%, transparent);
+  --line: color-mix(in srgb, var(--light) 16%, transparent);
+  --glaze: linear-gradient(
+    141deg,
+    color-mix(in srgb, var(--panel) 92%, var(--spark)),
+    var(--panel) 24%,
+    var(--base) 94%
+  );
+  --metal: linear-gradient(
+    158deg,
+    color-mix(in srgb, var(--spark) 32%, var(--accent)),
+    var(--accent) 30%,
+    color-mix(in srgb, var(--rim-dark) 36%, var(--accent)) 68%,
+    var(--rim-dark)
+  );
+  --shadow:
+    inset 0 1px 1px #fff1, 0 2px var(--base),
+    0 3px color-mix(in srgb, var(--rim-dark), var(--base)),
+    0 21px 46px #0202114f;
+  --type: linear-gradient(
+    116deg,
+    var(--light) 2%,
+    var(--gold) 42%,
+    var(--spark) 72%,
+    var(--echo)
+  );
+  color: var(--ink);
+}
+html,
+html[data-page] {
+  color-scheme: dark;
+  background: var(--entry0);
+  scrollbar-color: var(--edge) var(--base);
+}
+html[data-page="industry"] {
+  background: var(--middle0);
+  scrollbar-color: color-mix(in srgb, var(--middle4) 44%, transparent)
+    var(--middle0);
+}
+body {
+  background:
+    radial-gradient(
+      ellipse 68% 34% at 99% 78%,
+      color-mix(in srgb, var(--end2) 40%, transparent),
+      transparent
+    ),
+    linear-gradient(149deg, var(--middle0), var(--end0) 51%);
+}
+.story {
+  background:
+    radial-gradient(
+      ellipse 65vw 80dvh at 5% 4%,
+      color-mix(in srgb, var(--entry2) 56%, transparent),
+      transparent 92%
+    ),
+    radial-gradient(
+      ellipse 65vw 95dvh at 103% 88dvh,
+      color-mix(in srgb, var(--middle2) 70%, transparent),
+      transparent 91%
+    ),
+    radial-gradient(
+      ellipse 72vw 30% at -15% 52%,
+      var(--middle1),
+      transparent 97%
+    ),
+    linear-gradient(
+      180deg,
+      var(--entry0),
+      color-mix(in srgb, var(--entry0) 67%, var(--middle0)) 66dvh,
+      var(--middle0) 148dvh,
+      var(--end0) 94%
+    );
+}
+html[data-page="home"] main {
+  background: linear-gradient(var(--end0) 69%, transparent 92%);
+}
+body.industry {
+  background:
+    radial-gradient(
+      ellipse 70vw 72vh at 0 0,
+      color-mix(in srgb, var(--entry2) 62%, transparent),
+      transparent 95%
+    ),
+    radial-gradient(
+      ellipse 58vw 44% at 87% 16%,
+      color-mix(in srgb, var(--middle2) 73%, transparent),
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 65vw 42% at 102% 82%,
+      color-mix(in srgb, var(--end2) 59%, transparent),
+      transparent 86%
+    ),
+    linear-gradient(
+      165deg,
+      color-mix(in srgb, var(--entry0) 75%, var(--middle0)),
+      var(--middle0) 28%,
+      var(--end0) 81%
+    );
+}
+.industry header {
+  background: transparent;
+  backdrop-filter: none;
+  border-bottom-color: var(--line);
+}
+.industry header::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  backdrop-filter: blur(20px);
+  background:
+    linear-gradient(
+      105deg,
+      color-mix(in srgb, var(--entry0) 42%, transparent),
+      color-mix(in srgb, var(--middle0) 44%, transparent)
+    ),
+    #04030d66;
+}
+.industry .hero {
+  background: radial-gradient(
+    ellipse 41% 69% at 77% 40%,
+    color-mix(in srgb, var(--middle3) 14%, transparent),
+    transparent
+  );
+}
+.beam,
+.industry .beam {
+  background: transparent;
+  opacity: 0.62;
+}
+.beam:before {
+  background: radial-gradient(
+    ellipse at 22% 47%,
+    color-mix(in srgb, var(--echo) 13%, transparent),
+    transparent 64%
+  );
+}
+.beam:after {
+  background: radial-gradient(ellipse 46% 8% at 12% 42%, #fff2, transparent);
+}
+.industry .orb:after {
+  background: none;
+}
+.orb:before {
+  background: radial-gradient(
+    closest-side,
+    transparent 32%,
+    color-mix(in srgb, var(--middle3) 16%, transparent) 71%,
+    transparent 97%
+  );
+}
+.story .orb:before {
+  background: radial-gradient(
+    closest-side,
+    transparent 43%,
+    color-mix(in srgb, var(--middle3) 12%, transparent) 75%,
+    transparent 99%
+  );
+}
+.entry-sky {
+  --centre: ellipse 38% 35% at 50% 48%;
+  --quiet: color-mix(in srgb, var(--entry0) 77%, var(--middle0));
+  background:
+    radial-gradient(
+      var(--centre),
+      var(--quiet) 12%,
+      color-mix(in srgb, var(--quiet) 86%, transparent) 49%,
+      transparent 90%
+    ),
+    radial-gradient(
+      ellipse 58% 97% at -11% 49%,
+      color-mix(in srgb, var(--entry2) 75%, transparent),
+      transparent 89%
+    ),
+    radial-gradient(
+      ellipse 55% 97% at 112% 52%,
+      color-mix(in srgb, var(--middle2) 84%, transparent),
+      transparent 85%
+    );
+  mask-image: linear-gradient(black 84%, transparent);
+}
+.entry-sky::before,
+.entry-sky::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  width: auto;
+  height: auto;
+  transform: none;
+  filter: none;
+  background:
+    radial-gradient(
+      ellipse 84% 106% at -46% -23%,
+      transparent 69%,
+      #fff1 75%,
+      #fff0 75.15%,
+      transparent 79%
+    ),
+    radial-gradient(
+      ellipse 87% 108% at -46% -20%,
+      transparent 69%,
+      #fff1 76%,
+      #fff0 76.1%,
+      transparent 80%
+    );
+  opacity: 0.44;
+}
+.entry-sky:after {
+  transform: rotate(180deg);
+}
+.entry-shadow {
+  background: radial-gradient(
+    ellipse closest-side,
+    var(--quiet) 17%,
+    color-mix(in srgb, var(--quiet) 83%, transparent) 49%,
+    transparent 96%
+  );
+}
+html.intro-sphere .story .orb canvas {
+  filter: none;
+}
+.entry-orbit {
+  border-color: color-mix(in srgb, var(--light) 21%, transparent);
+  border-left-color: var(--spark);
+  border-right-color: var(--echo);
+}
+.entry-orbit:before,
+.entry-orbit:after {
+  background: var(--light);
+  box-shadow:
+    0 0 5px 2px var(--spark),
+    0 0 21px 7px var(--accent);
+}
+.entry-orbit:after {
+  box-shadow:
+    0 0 5px 2px var(--echo),
+    0 0 21px 7px var(--middle3);
+}
+.entry-signature:before,
+.entry-signature:after {
+  background: linear-gradient(90deg, transparent, var(--spark));
+}
+.entry-signature:after {
+  background: linear-gradient(90deg, transparent, var(--echo));
+}
+.entry-signature {
+  color: var(--muted);
+}
+#industryGate {
+  --rim: var(--gold);
+}
+#entryQuestion,
+.entry-lang,
+.stats b,
+nav,
+.sample-title b,
+.moment p,
+#previous {
+  color: var(--ink);
+}
+#entryQuestion {
+  text-shadow: 0 2px 12px var(--base);
+}
+#entryHelp {
+  color: var(--light);
+  text-shadow: 0 1px 6px var(--base);
+  text-wrap: balance;
+}
+#entryMotion,
+.outline,
+header .back,
+.arrows button,
+.scroll {
+  color: var(--ink);
+  background: linear-gradient(146deg, #ffffff11, #ffffff03);
+  border-color: color-mix(in srgb, var(--gold) 35%, transparent);
+  box-shadow: inset 0 1px #ffffff12;
+}
+footer img {
+  filter: brightness(1.18);
+}
+.ghost {
+  color: #ffffff07;
+}
+h1,
+h1 .kicker {
+  text-shadow: none;
+}
+h1 .kicker,
+.language,
+.link,
+.contact a,
+.quote {
+  color: var(--gold);
+}
+html :is(h1 i, #entryQuestion em, h2 i) {
+  color: var(--spark);
+  filter: none;
+  text-shadow: none;
+  padding-right: 0.07em;
+}
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  html :is(h1 i, #entryQuestion em, h2 i) {
+    background: var(--type);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+  }
+}
+body:not(.industry) .hero:after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 43% 29% at 50% 45%,
+    var(--base) 9%,
+    color-mix(in srgb, var(--base) 89%, transparent) 50%,
+    transparent
+  );
+}
+.gold,
+#entryGo,
+.compare-button {
+  color: white;
+  background: var(--metal);
+  border: 1px solid color-mix(in srgb, var(--spark) 74%, transparent);
+  text-shadow: 0 1px 3px #0a03194d;
+  box-shadow:
+    inset 0 1px 1px #ffffff8f,
+    inset 0 -2px 4px #0402163d,
+    0 3px var(--rim-dark),
+    0 10px 32px color-mix(in srgb, var(--accent) 29%, transparent);
+}
+.gold:hover,
+#entryGo:hover {
+  color: white;
+  background: linear-gradient(
+    149deg,
+    var(--accent),
+    color-mix(in srgb, var(--accent) 74%, var(--rim-dark))
+  );
+  box-shadow:
+    inset 0 1px 2px #fff9,
+    0 3px var(--rim-dark),
+    0 12px 35px color-mix(in srgb, var(--accent) 48%, transparent);
+}
+#entrySelect,
+.compare-dropdown {
+  background:
+    linear-gradient(
+        140deg,
+        color-mix(in srgb, var(--panel), var(--base)) 5%,
+        color-mix(in srgb, var(--base) 67%, var(--middle0)) 68%,
+        color-mix(in srgb, var(--panel), var(--middle1))
+      )
+      padding-box,
+    linear-gradient(
+        121deg,
+        var(--gold),
+        var(--rim-dark) 35%,
+        var(--middle2) 75%,
+        var(--echo)
+      )
+      border-box;
+  box-shadow:
+    inset 0 1px 1px #ffffff21,
+    0 2px 0 var(--panel),
+    0 12px 24px #06011152;
+}
+#entrySelect:is(:hover, [aria-expanded="true"]) {
+  box-shadow:
+    0 0 0 1px var(--gold),
+    0 6px 26px color-mix(in srgb, var(--accent) 26%, transparent);
+}
+#entrySelect > svg,
+#entryList li svg,
+#entryList li.current svg {
+  color: var(--gold);
+}
+#entryList,
+.sector-menu > div,
+nav.show,
+dialog {
+  color: var(--ink);
+  background: var(--glaze);
+  border-color: var(--edge);
+  scrollbar-color: var(--rim-dark) var(--base);
+  box-shadow: var(--shadow);
+}
+#entryList li {
+  color: var(--ink);
+}
+#entryList li:is(.current, [aria-selected="true"]),
+.sector-menu a:hover,
+.sector-menu a:focus-visible,
+.snippet b {
+  color: var(--light);
+  background: color-mix(in srgb, var(--rim-dark) 74%, transparent);
+  box-shadow: inset 0 0 0 1px var(--edge);
+}
+.base p,
+.intro small,
+.snippet small,
+.snippet time,
+.hint,
+.wrap p,
+small,
+.cookie,
+footer.wrap,
+footer,
+.headline > p,
+.problems p,
+.sample-title {
+  color: var(--muted);
+}
+.hint {
+  border-color: var(--line);
+}
+.cookie,
+.phoneCta.visible {
+  background: color-mix(in srgb, var(--base) 95%, transparent);
+  box-shadow: var(--shadow);
+}
+.features {
+  z-index: 2;
+}
+.sample,
+.snippet,
+.pains article,
+.contact form,
+.close,
+.cta,
+.slide {
+  background: var(--glaze);
+  border: 1px solid color-mix(in srgb, var(--spark) 32%, transparent);
+  border-top-color: color-mix(in srgb, var(--gold) 61%, transparent);
+  box-shadow: var(--shadow);
+}
+.sample {
+  background: linear-gradient(
+    136deg,
+    color-mix(in srgb, var(--panel) 78%, var(--entry1)),
+    var(--base) 62%,
+    var(--end1)
+  );
+}
+.close,
+.cta {
+  background:
+    radial-gradient(ellipse at 94% 118%, var(--rim-dark), transparent 66%),
+    linear-gradient(
+      129deg,
+      color-mix(in srgb, var(--middle1) 40%, var(--end1)),
+      var(--end0) 76%
+    );
+}
+.slide.on {
+  background: linear-gradient(130deg, var(--rim-dark), var(--panel));
+  border-color: var(--spark);
+  color: var(--ink);
+}
+.slide:before {
+  background-image: radial-gradient(var(--edge) 1.2px, transparent 1.8px);
+}
+.pulse {
+  background: var(--spark);
+  box-shadow: 0 0 10px var(--accent);
+}
+.bot {
+  background: linear-gradient(
+    135deg,
+    var(--light),
+    var(--spark),
+    var(--rim-dark)
+  );
+  box-shadow: 0 0 16px var(--edge);
+}
+.bot s:before,
+.bot s:after {
+  background: var(--light);
+  box-shadow: 0 0 4px var(--spark);
+}
+.progress b,
+.steps span {
+  background: var(--edge);
+}
+.progress b.lit,
+.steps span.on {
+  background: var(--spark);
+}
+input,
+textarea,
+select {
+  border-color: var(--edge);
+  background: var(--base);
+  color: var(--ink);
+  accent-color: var(--accent);
+}
+input::placeholder,
+textarea::placeholder {
+  color: var(--muted);
+}
+dialog::backdrop {
+  background: #090414bf;
+}
+::selection {
+  background: var(--light);
+  color: var(--base);
+}
+:focus-visible,
+#industryGate :where(button, a):focus-visible {
+  outline-color: var(--gold);
+}
+@media (max-width: 800px) {
+  #entryHelp {
+    max-width: 30ch;
+  }
+  .industry .showcase {
+    margin-top: clamp(22px, calc(43vw - 122px), 92px);
+  }
+  .industry .scene {
+    padding-top: 30px;
+  }
+  .industry .utility {
+    gap: 10px;
+  }
+}
+@media (max-width: 600px) and (orientation: portrait) {
+  .entry-sky {
+    --centre: ellipse 74% 24% at 50% 45%;
+  }
+}
+
+@media (max-width: 352px) {
+  .industry .utility {
+    gap: 7px;
+  }
+  .industry header .back {
+    padding: 0 8px;
+  }
+}
+@media (max-height: 605px) {
+  .entry-signature {
+    display: none;
+  }
+}
+/* Optional controls for the individual previews at /colours. */
+.theme-picker {
+  display: none;
+}
+html[data-theme] .theme-picker {
+  display: flex;
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 3px;
+  border-radius: 40px;
+  background: #0c071b70;
+  border: 1px solid #ffffff30;
+  backdrop-filter: blur(14px);
+}
+.theme-picker button,
+.theme-picker a {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border-radius: 40px;
+  min-height: 38px;
+  min-width: 38px;
+  font-size: 13px;
+  padding: 0 10px;
+  white-space: nowrap;
+}
+.theme-picker b {
+  font-weight: 400;
+}
+.theme-picker span {
+  width: 16px;
+  height: 16px;
+  box-shadow:
+    0 0 0 1px #ffffff70,
+    inset 0 1px 2px #fff5;
+  border-radius: 100%;
+}
+.theme-picker button[aria-pressed="true"],
+.theme-picker :is(a, button):hover {
+  background: #ffffff19;
+  box-shadow: inset 0 0 0 1px #ffffff50;
+  color: white;
+}
+@media (max-width: 1190px) {
+  .theme-picker b {
+    display: none;
+  }
+}
+@media (max-width: 780px) {
+  html[data-theme] .theme-picker,
+  html[data-theme] .industry .theme-picker {
+    position: static;
+    transform: none;
+    order: 3;
+    flex-basis: 100%;
+    max-width: 184px;
+    margin: 0 auto;
+  }
+  html[data-theme] :is(.bar, .entry-head) {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    row-gap: 4px;
+    padding: 10px 0;
+  }
+  html[data-theme] .theme-picker {
+    grid-column: 1/-1;
+  }
+  html[data-theme] .industry header {
+    height: auto;
+  }
+  html[data-theme][data-page="industry"] {
+    scroll-padding-top: 134px;
+  }
+}
+@media (max-height: 540px) and (max-width: 780px) {
+  html[data-theme] .theme-picker button,
+  .theme-picker a {
+    min-height: 30px;
+  }
+}
+/* Native cross-document blending for links, back and forward navigation. */
+@view-transition {
+  navigation: auto;
+}
+::view-transition-group(root),
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 540ms;
+  animation-timing-function: cubic-bezier(0.37, 0, 0.2, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  html.soft-arrival::after {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    pointer-events: none;
+    background: linear-gradient(
+      120deg,
+      var(--entry0),
+      var(--middle0) 62%,
+      var(--end0)
+    );
+    animation: arrive 0.52s ease-out forwards;
+  }
+  @keyframes arrive {
+    to {
+      opacity: 0;
+      visibility: hidden;
+    }
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+@media (forced-colors: active) {
+  html :is(#entryQuestion em, h1 i, h2 i) {
+    color: CanvasText;
+    background: none;
+  }
+  .theme-picker button[aria-pressed="true"] {
+    outline: 2px solid Highlight;
+  }
+}

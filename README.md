@@ -1,0 +1,85 @@
+# TAG CRM marketing website
+
+Next.js website with white surfaces, a sapphire and turquoise particle model and 18 industry pages in English and Hindi.
+
+## Run locally
+
+Use Node.js 22 or 24 and npm. Open a terminal inside the extracted folder and run
+
+```sh
+npm ci
+npm run dev
+```
+
+Open [the selector](http://localhost:3000).
+
+## Production
+
+```sh
+npm run build
+npm run check
+npm start
+```
+
+The build creates the static site in `out/`. Upload the contents, including `_next/`, to a static host with clean URLs. For example, `/doctor-crm` should serve `/doctor-crm.html`. The build also writes `/hi/index.html` for hosts that prefer directory indexes. The development server and the production preview use separate commands. Stop one before launching the other.
+
+## Industry selection
+
+The homepage contains only the full-screen chooser. Selecting a tile updates the preview. Continue confirms that choice and opens its route. Back opens the entire list with no choice set. A direct visit to an unconfirmed route shows the chooser with that industry first. The key is scoped to the browser tab and shared between English and Hindi, using sessionStorage with a history-state fallback. This preference only controls navigation. Keep authentication in the CRM itself. The public page HTML still includes the industry content. JavaScript is required to continue.
+
+## Plans and pricing
+
+All three plans appear below each industry introduction. Pricing jumps to #pricing. Existing -pricing URLs remain available for bookmarks.
+
+Calling is ₹999 monthly for one caller. Team includes Calling and adds assignment, reporting and manager tools for ₹1,199 per user per month. The calculator starts at three users. It accepts 2–200 users and applies 10% off at six or more. Prices are shown as the full price: the company isn’t registered for GST. If it registers, change the note in `components/Pricing.jsx`, `pages/terms.jsx` and `public/llms.txt`, and the checkout in the CRM. Business includes Team and is offered as upcoming with custom pricing.
+
+Edit monthly rates and calculator rules in `pricing.mjs`. Update the displayed features in `components/Pricing.jsx` and styles in `public/pricing.css`. If changing rates also update the price checks in `scripts/check.mjs` and the product summary in `public/llms.txt`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
+
+## Continuous zoom
+
+The selector and the industry pages share one canvas and one set of particles. Continue mounts the chosen content and updates the address, title and canonical link immediately. The current selector fades while the same sphere moves into its measured position alongside the headline or below it on a phone. The page makes no additional content request for that switch. Back to industries reverses the move and reopens the chooser.
+
+- `pages/[[...path]].jsx` owns the shared scene, browser history and static routes. Keep the canvas in the same position in the React tree when editing the layout.
+- `components/flight.js` controls the path and timing. The entrance uses a single 1,025 ms timeline. The camera travels on a curve calculated from the actual screen positions. The selector and landing content overlap only during the transition.
+- `components/particles.js` owns the simulation and glow texture. It retains rotation, colour and depth during the switch. `public/flight.css` handles layering and scroll locking.
+- Pausing motion or enabling the device's reduced motion setting skips the zoom. The selector still requires a choice and Continue.
+
+## Scroll animation
+
+Every industry uses a single particle canvas. The sphere moves through a cube to the growth chart beside the benefits. The particles then form a clock by the workflow and a phone by the final demo request. Scrolling back reverses the sequence. The sticky canvas uses a separate band on small screens. Each anchor is measured again when the page resizes or an FAQ expands. Pause motion and the system reduced motion preference switch to still shapes.
+
+Hover over the sphere to turn and move it. The field clears around the pointer and a small group of particles orbits the opening. Moving away releases the effect. Touch uses passive pointer events so scrolling stays available. Pause motion and reduced motion disable the interaction. The drift, radius and speed settings are in components/particles.js.
+
+Keep the five data-signal attributes in order when changing the layout. Run `npm run check` after building to check every route in both languages.
+
+## Glass controls
+
+The shared finish in `public/glass.css` uses clear and sapphire surfaces. `components/glass.js` tracks the light and animates a ripple from the press location. Keyboard activation uses the centre of each button. Motion settings disable animated feedback.
+
+## Edit
+
+- `components/Brand.jsx` and `components/Brand.module.css` control the shared header and footer identity. The full company logo is in `public/taskaura-global.webp`, the custom CRM lettering in `public/crm-lettering.svg`. The monogram alone is used as the browser icon.
+
+- Edit the white theme in public/white.css and the particle colours in components/particles.js.
+
+
+
+- Edit both language files in `content/` for industry content, walkthroughs and homepage metadata. The entry and industry views are in `components/IndustryGate.jsx`, `components/Industry.jsx` and `components/Workflow.jsx`. Gate styles are in `public/welcome.css`.
+- `pages/[[...path]].jsx` builds the marketing pages and metadata. Update the sitemap and llms.txt under `public/` when adding or renaming routes.
+
+## Configuration
+
+The website works with the supplied defaults. Before building for a new domain, set the public environment variables in your hosting build settings or shell. Rebuild after changing them.
+
+- `NEXT_PUBLIC_SITE_URL` sets the origin for canonical links, social cards, structured data, robots and sitemap. Use a full HTTPS origin without a path.
+- `NEXT_PUBLIC_SUPPORT_EMAIL` sets the contact email.
+- `NEXT_PUBLIC_APP_URL` is the CRM’s address. “Start free trial” opens its sign-up with the industry and language chosen, and “Sign in” appears. While blank, plan buttons open the enquiry form.
+- `NEXT_PUBLIC_LEAD_URL` is where demo requests go: in your own TAG CRM open Lead sources, add a Website form and copy its `/api/in/…` address. Requests then join your call queue with consent recorded. While blank, the form prepares an email draft.
+
+Copy `.env.example` to `.env.production.local` to set these.
+
+## Policy pages
+
+`/privacy`, `/terms`, `/refund` and `/contact` (English) read their business details from `business.mjs`. Until every value there is filled in, the pages show marked gaps, stay out of the sitemap and ask search engines not to list them. `npm run build` prints what’s missing. Have them checked by a lawyer before launch.
+
+Lead storage, sign-in and payments all happen in the CRM, which is a separate project.

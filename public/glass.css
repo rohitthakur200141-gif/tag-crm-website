@@ -1,0 +1,470 @@
+@property --wave-radius {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --wave-alpha {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 0;
+}
+
+/* The glass layer owns the shared surface. Existing components own layout,
+   dimensions, visibility, navigation and the continuous 3D camera. */
+@layer glass {
+  :is(
+    button,
+    summary,
+    a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
+  ) {
+    --surface: linear-gradient(
+      165deg,
+      #ffffffb8 0%,
+      #eff8ff85 36%,
+      #e3effc7a 62%,
+      #ffffffbd 100%
+    );
+    --edge-light: #fff;
+    --edge-dark: #819dc96b;
+    --lens: #98caff34;
+    --lens-glint: #ffffffed;
+    --wave-alpha: 0;
+    --wave-radius: 0px;
+    --polish: radial-gradient(
+      ellipse 82% 66% at var(--gx, 32%) -11%,
+      #ffffffeb 0%,
+      #ffffff47 85%,
+      #ffffff92 97%,
+      transparent 100%
+    );
+    --glow: 47 133 255;
+    --shade: 46 88 151;
+    --depth: 2px;
+    --reflection: radial-gradient(
+      ellipse 54% 95% at var(--gx, 24%) var(--gy, 0%),
+      var(--lens-glint),
+      transparent 85%
+    );
+    --ridge: linear-gradient(
+      var(--gleam-angle, 115deg),
+      transparent 6%,
+      #ffffff75 19%,
+      #ffffff08 29%,
+      transparent 65%,
+      #fff5 87%,
+      transparent 94%
+    );
+    --wave: radial-gradient(
+      circle at var(--tap-x, 50%) var(--tap-y, 50%),
+      rgb(var(--glow) / calc(var(--wave-alpha) * 0.23))
+        max(0px, calc(var(--wave-radius) - 23px)),
+      rgb(var(--glow) / var(--wave-alpha)) var(--wave-radius),
+      rgb(255 255 255 / var(--wave-alpha)) calc(var(--wave-radius) + 2px),
+      transparent calc(var(--wave-radius) + 13px)
+    );
+    background:
+      var(--wave), var(--polish), var(--reflection), var(--ridge),
+      radial-gradient(ellipse 92% 38% at 48% 108%, var(--lens), transparent),
+      var(--surface) !important;
+    background-clip: padding-box !important;
+    border: 1px solid var(--edge-dark) !important;
+    border-top-color: var(--edge-light) !important;
+    border-left-color: #dceaf9cc !important;
+    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
+    backdrop-filter: blur(14px) saturate(160%) !important;
+    box-shadow:
+      inset 0 1px 1px #fff,
+      inset 1px 0 2px #ffffffe6,
+      inset 0 -2px 3px #fff9,
+      inset 0 -5px 8px rgb(var(--shade) / 0.105),
+      0 0 0 1px rgb(var(--shade) / 0.105),
+      0 var(--depth) 1px rgb(var(--shade) / 0.19),
+      0 5px 11px rgb(var(--shade) / 0.105) !important;
+    text-decoration: none !important;
+    transition:
+      translate 0.23s ease,
+      scale 0.24s ease,
+      box-shadow 0.24s ease,
+      border-color 0.2s ease,
+      transform 0.24s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(.gold, #entryGo, .team .plan-action) {
+    --surface: linear-gradient(
+      166deg,
+      #5297ffeb 0%,
+      #286beeef 35%,
+      #1644bbea 83%,
+      #3269edee
+    );
+    --ridge: linear-gradient(
+      var(--gleam-angle, 115deg),
+      transparent 3%,
+      #ffffff21 21%,
+      transparent 36%,
+      transparent 62%,
+      #ffffff19 87%,
+      transparent
+    );
+    --polish: radial-gradient(
+      ellipse 76% 56% at var(--gx, 33%) -14%,
+      #ffffff68,
+      #ffffff15 96%,
+      transparent 100%
+    );
+    --lens-glint: #ffffff38;
+    --lens: #78efffa8;
+    --edge-light: #bfe4ff;
+    --edge-dark: #1a55cc;
+    --glow: 255 255 255;
+    --shade: 23 75 186;
+    --depth: 3px;
+    border-left-color: #7cb6ff !important;
+    color: white !important;
+  }
+  button:disabled {
+    cursor: default;
+  }
+  #entryGo:disabled {
+    opacity: 0.74 !important;
+  }
+  :is(
+    .entry-lang,
+    .plans-link,
+    .language,
+    .actions a,
+    .plan-note button,
+    #pause,
+    #close,
+    .controls button
+  ) {
+    border-radius: 99px !important;
+  }
+  .entry-lang,
+  .plans-link,
+  .language,
+  .actions a,
+  .plan-note button {
+    padding: 9px 15px !important;
+  }
+  .entry-lang,
+  .language {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 42px;
+  }
+  .plan-note button {
+    margin: 4px 0 4px 8px;
+    font-size: inherit !important;
+  }
+  .controls button:not(#previous),
+  #pause {
+    padding-inline: 15px !important;
+  }
+  .workflow summary {
+    padding: 14px 18px !important;
+    border-radius: 16px;
+    margin: 12px 2px !important;
+  }
+  .workflow details {
+    border: 0 !important;
+  }
+  .workflow details p {
+    padding: 0 16px;
+  }
+  .seat-stepper {
+    border: none !important;
+    box-shadow: none !important;
+    gap: 3px;
+  }
+  .seat-stepper input {
+    box-shadow: none !important;
+  }
+  .seat-stepper button {
+    border-radius: 50% !important;
+    --depth: 1px;
+  }
+  #industryMenu,
+  dialog:has(#contact) {
+    border: 1px solid #fff !important;
+    background:
+      radial-gradient(ellipse at 5% 0%, #ffffffeb, transparent 51%),
+      radial-gradient(ellipse at 97% 86%, #cdeeff54, transparent 49%),
+      linear-gradient(134deg, #ecf6ffba, #f9fcffcf 61%, #e4f1ffbf) !important;
+    backdrop-filter: blur(32px) saturate(165%);
+    -webkit-backdrop-filter: blur(32px) saturate(165%);
+    box-shadow:
+      inset 0 2px 4px #fff,
+      inset 0 -3px 8px #fff9,
+      0 2px 0 #94b1cf94,
+      0 28px 88px #274a7530 !important;
+  }
+  dialog::backdrop {
+    background: #284b8029 !important;
+    backdrop-filter: blur(10px) !important;
+  }
+  #industryMenu .menu-surface,
+  #entryList {
+    background: transparent !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+  #industryMenu .menu-surface {
+    gap: 15px;
+  }
+  #entryList {
+    gap: 13px !important;
+    padding: 5px 6px 10px !important;
+  }
+  #entryList button {
+    --surface: linear-gradient(
+      155deg,
+      #ffffffb3 1%,
+      #f5faff61 40%,
+      #c9e2ff5e 73%,
+      #ffffffa1
+    );
+    font-weight: 500;
+    transform: none !important;
+    border-radius: 17px !important;
+  }
+  .jewel,
+  .chevron {
+    background: linear-gradient(
+      150deg,
+      #ffffffed,
+      #daecff94 64%,
+      #ffffffd6
+    ) !important;
+    box-shadow:
+      inset 0 1px 2px white,
+      inset 0 -2px 3px #a5c7e766,
+      0 2px 3px #19488322 !important;
+    border: 1px solid #ffffffdb !important;
+    color: #1a55b2 !important;
+  }
+  .jewel svg {
+    filter: drop-shadow(0 1px 0 #fff) !important;
+    color: inherit !important;
+  }
+  .industry-search {
+    background: #fff9 !important;
+    box-shadow:
+      inset 0 2px 5px #264f8721,
+      0 1px 1px #fff !important;
+    border-color: #759dd457 !important;
+  }
+  .industry-search input {
+    background: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    outline: none !important;
+  }
+  .industry-search:focus-within {
+    outline: 2px solid #558ae5;
+    outline-offset: 1px;
+  }
+  #entryList [aria-pressed="true"],
+  details[open] summary {
+    --surface: linear-gradient(155deg, #ffffffd6, #c8e4ffba 62%, #edf8ffba);
+    border-color: #7cb6f4 !important;
+  }
+  @media (hover: hover) {
+    :is(
+      button:enabled,
+      summary,
+      a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
+    ):hover {
+      --lens: #86d2ff8c;
+      translate: 0 -1.5px;
+      border-color: #79acf0 !important;
+      border-top-color: #fff !important;
+      box-shadow:
+        inset 0 1px 2px #fff,
+        inset 0 -2px 4px #fff9,
+        inset 0 -6px 10px rgb(var(--shade) / 0.12),
+        0 0 0 1px #75b4fe85,
+        0 3px 1px rgb(var(--shade) / 0.21),
+        0 8px 16px rgb(var(--shade) / 0.17) !important;
+    }
+    #entryList button:hover .jewel {
+      color: #103fc2 !important;
+    }
+  }
+  :is(
+    button:enabled,
+    summary,
+    a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
+  ):active {
+    translate: 0 1px;
+    scale: 0.98;
+    transition-duration: 65ms !important;
+    box-shadow:
+      inset 0 2px 6px rgb(var(--shade) / 0.26),
+      inset 0 -1px 2px #fff9,
+      0 1px 2px rgb(var(--shade) / 0.15) !important;
+  }
+  :is(button, summary, a):focus-visible {
+    outline: 2px solid #165ad7 !important;
+    outline-offset: 2px !important;
+  }
+  @media (max-width: 850px) {
+    .industry .utility {
+      gap: 8px !important;
+    }
+    .plans-link,
+    .language,
+    .entry-lang {
+      padding: 8px 10px !important;
+      min-height: 38px !important;
+    }
+    .actions {
+      gap: 12px !important;
+    }
+    .plan-note button {
+      margin: 8px 0 0 !important;
+    }
+  }
+  @media (max-width: 460px) {
+    .industry .utility {
+      gap: 6px !important;
+    }
+    .plans-link,
+    .language {
+      padding: 7px 6px !important;
+      min-height: 36px !important;
+      font-size: 13px;
+    }
+    .industry header [data-brand="industry"] {
+      --mark-width: clamp(59px, 19vw, 82px) !important;
+    }
+    #entryList {
+      gap: 10px !important;
+    }
+  }
+  [data-still-glass] :is(button, summary, a) {
+    transition: none !important;
+    translate: none !important;
+    scale: none !important;
+    transform: none !important;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    :is(button, summary, a) {
+      transition: none !important;
+      translate: none !important;
+      scale: none !important;
+      transform: none !important;
+    }
+  }
+}
+
+/* Links to the CRM, the billing switch, the request form and the policy links. */
+html #pricing a.plan-action {
+  text-decoration: none;
+}
+.trial-line {
+  margin: 8px 0 0;
+  font-size: 15px;
+  color: #485a74;
+}
+.billing-period {
+  display: inline-flex;
+  gap: 4px;
+  margin-top: 14px;
+  padding: 4px;
+  border: 1px solid #d2deed;
+  border-radius: 14px;
+}
+.billing-period button {
+  min-height: 40px;
+  padding: 6px 14px;
+  border-radius: 10px;
+  font-size: 14px;
+  color: #2056c4;
+}
+/* Inside the layer: its !important rules win over any outside it. */
+@layer glass {
+  .billing-period button[aria-pressed="true"] {
+    background: #2056c4 !important;
+    color: #fff !important;
+    font-weight: 600;
+  }
+}
+html dialog .consent-line {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 14px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html dialog .consent-line input {
+  flex: none;
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  box-shadow: none !important;
+}
+html dialog .extra-field {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+}
+html dialog #formStatus {
+  margin: 14px 0 0;
+  color: #17693c !important;
+  font-weight: 600;
+}
+html dialog #formStatus[data-bad="true"] {
+  color: #b42318 !important;
+}
+html dialog #contact [hidden] {
+  display: none !important;
+}
+.legal-links,
+.entry-links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 18px;
+}
+.legal-links a,
+.entry-links a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  font-size: 14px;
+  color: #41557a;
+}
+.legal-links a:hover,
+.entry-links a:hover {
+  color: #1c54c0;
+  text-decoration: underline;
+}
+.entry-links {
+  position: absolute;
+  z-index: 3;
+  right: 0;
+  bottom: max(6px, env(safe-area-inset-bottom));
+  left: 0;
+}
+footer.shell {
+  flex-wrap: wrap;
+}
+@media (max-width: 760px) {
+  /* The footer has the sign-in link on phones; the header has no room for it. */
+  .industry .utility .sign-in {
+    display: none;
+  }
+  footer.shell .legal-links {
+    grid-column: 1/-1;
+  }
+}
+html dialog .consent-line a {
+  font-size: inherit;
+  text-decoration: underline;
+}

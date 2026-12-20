@@ -1,0 +1,40 @@
+// Monthly prices in INR. yearly = the per-month price when a year is paid up front.
+// Keep these and teamBill in step with lib/plans.js in the CRM, which does the real billing.
+export const plans = Object.freeze({
+  calling: 999,
+  team: 1199,
+  yearly: Object.freeze({ calling: 799, team: 999 }),
+  trialDays: 7,
+  percentOff: 10,
+  discountAt: 6,
+  minUsers: 2,
+  defaultUsers: 3,
+  maxUsers: 200,
+});
+const rupees = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
+const precise = new Intl.NumberFormat("en-IN", {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+});
+export function money(amount) {
+  return "₹" + (Number.isInteger(amount) ? rupees : precise).format(amount);
+}
+// The bill for one month, or for a whole year. The saving is rounded to a rupee, as at checkout.
+export function teamBill(users, period = "month") {
+  if (
+    !Number.isInteger(users) ||
+    users < plans.minUsers ||
+    users > plans.maxUsers
+  )
+    throw new RangeError(
+      "Team size must be between " + plans.minUsers + " and " + plans.maxUsers,
+    );
+  const subtotal =
+    period === "year" ? plans.yearly.team * users * 12 : plans.team * users;
+  const saving =
+    users >= plans.discountAt
+      ? Math.round((subtotal * plans.percentOff) / 100)
+      : 0;
+  return { users, total: subtotal - saving, saving };
+}
+export const pricingPath = (path) => path + "-pricing";
