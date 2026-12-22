@@ -1,6 +1,6 @@
 export const ORIGIN = (
   process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://www.thetagcrm.com"
+  "https://thetagcrm.com"
 ).replace(/\/$/, "");
 export const SUPPORT =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "rohitsingh@taskauraglobal.com";

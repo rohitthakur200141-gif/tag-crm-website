@@ -1,8 +1,11 @@
 import { copyFile, readFile, writeFile } from "node:fs/promises";
+import nextEnv from "@next/env";
 import { missing } from "../business.mjs";
+// Same settings files as "next build" (.env.production.local), so the sitemap and the pages use one address.
+nextEnv.loadEnvConfig(process.cwd(), false, { info() {}, error: console.error });
 await copyFile("out/hi.html", "out/hi/index.html");
 const base = "https://tag-crm.rohitthakur200141.chatgpt.site";
-const url = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.thetagcrm.com").replace(/\/$/, "");
+const url = (process.env.NEXT_PUBLIC_SITE_URL || "https://thetagcrm.com").replace(/\/$/, "");
 for (const name of ["robots.txt", "sitemap.xml", "llms.txt"]) {
   const path = "out/" + name;
   await writeFile(path, (await readFile(path, "utf8")).replaceAll(base, url));
