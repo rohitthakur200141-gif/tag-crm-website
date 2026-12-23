@@ -56,7 +56,7 @@ Keep the five data-signal attributes in order when changing the layout. Run `npm
 
 ## Listen button
 
-Each English industry page has a **Listen** button that reads the page aloud. The sound files are in `public/voice/` and are only downloaded when someone presses it. They were made on a normal computer with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0, voice `af_heart`), so the site needs no speech service and there is no cost per listen.
+Each English industry page has a **Listen** button that reads the page aloud. The sound files are in `public/voice/` and are only downloaded when someone presses it. They were made on a normal computer with [Kokoro-82M](https://huggingface.co/hexgrad/Kokoro-82M) (Apache 2.0, voice `hf_beta`), so the site needs no speech service and there is no cost per listen.
 
 After changing the wording in `content/en-industries.json`, run `scripts/voice.py` again (the steps are at the top of that file). `npm run check` fails if a page and its sound no longer match. Hindi pages have no button yet.
 

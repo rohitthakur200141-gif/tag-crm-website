@@ -6,6 +6,7 @@ Run it again after changing content/en-industries.json. Only pages whose words c
     python scripts/voice.py            (needs ffmpeg; add page names, such as real-estate, to make only those)
 """
 import hashlib, json, os, subprocess, sys, tempfile
+from multiprocessing import Pool
 from pathlib import Path
 
 os.environ.setdefault("HF_HUB_DISABLE_TELEMETRY", "1")
@@ -13,7 +14,9 @@ os.environ.setdefault("HF_HUB_DISABLE_IMPLICIT_TOKEN", "1")
 ROOT = Path(__file__).resolve().parent.parent
 OUT = ROOT / "public" / "voice"
 LIST = ROOT / "content" / "voice.json"
-VOICE = "af_heart"
+VOICE = "hf_beta"  # Kokoro's Indian woman; she reads English with British pronunciation
+LANG = "b"
+RATE = 24000
 
 
 def script(i):
@@ -28,37 +31,72 @@ def script(i):
 
 
 def spoken(text):
-    return text.replace("TAG CRM", "Tag C R M").replace("CRM", "C R M").replace("’", "'")
+    # Written as sounds, because this voice otherwise says "Tug".
+    return text.replace("’", "'").replace("TAG CRM", "[TAG](/tˈæɡ/) CRM")
+
+
+def made(parts):
+    """Changes when the words, the voice or the pronunciation change."""
+    return hashlib.sha256("\n".join([VOICE, LANG, *map(spoken, parts)]).encode()).hexdigest()[:12]
+
+
+def trim(a, np):
+    """Kokoro leaves long silences around each paragraph; keep only a breath."""
+    loud = np.flatnonzero(np.abs(a) > 0.004)
+    return a[max(0, loud[0] - 1200):loud[-1] + 2400] if len(loud) else a
+
+
+def make(job):
+    import numpy as np, soundfile as sf, torch
+    from kokoro import KPipeline
+
+    global pipe
+    key, parts = job
+    if "pipe" not in globals():
+        torch.set_num_threads(2)
+        pipe = KPipeline(lang_code=LANG, repo_id="hexgrad/Kokoro-82M")
+    sound = []
+    for part in parts:
+        for r in pipe(spoken(part), voice=VOICE):
+            sound.append(trim(r.audio.numpy(), np))
+        sound.append(np.zeros(int(RATE * 0.45), dtype="float32"))
+    sound = np.concatenate(sound[:-1])
+    # One steady volume for the whole page. Squeezing it (loudnorm) and small files made it sound harsh.
+    level = np.sqrt(np.mean(sound[np.abs(sound) > 0.01] ** 2))
+    sound = sound * min(10 ** (-18 / 20) / level, 0.89 / np.abs(sound).max())
+    file = OUT / f"{key}.mp3"
+    with tempfile.TemporaryDirectory() as t:
+        sf.write(t + "/a.wav", sound, RATE)
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t + "/a.wav", "-ar", "44100", "-ac", "1",
+                        "-b:a", "96k", str(file)], check=True)
+    return key, {
+        "text": hashlib.sha256("\n".join(parts).encode()).hexdigest()[:12],
+        "made": made(parts),
+        "sound": hashlib.sha256(file.read_bytes()).hexdigest()[:12],
+        "seconds": round(len(sound) / RATE),
+    }
 
 
 def main():
-    import numpy as np, soundfile as sf
-    from kokoro import KPipeline
-
     pages = json.loads((ROOT / "content" / "en-industries.json").read_text("utf-8"))
     done = json.loads(LIST.read_text("utf-8")) if LIST.exists() else {}
     OUT.mkdir(exist_ok=True)
-    pipe = None
+    jobs = []
     for i in pages:
         key, parts = i["key"], script(i)
-        mark = hashlib.sha256("\n".join(parts).encode()).hexdigest()[:12]
-        if sys.argv[1:] and key not in sys.argv[1:]:
+        same = done.get(key, {}).get("made") == made(parts)
+        if (sys.argv[1:] and key not in sys.argv[1:]) or (same and (OUT / f"{key}.mp3").exists()):
             continue
-        if done.get(key, {}).get("text") == mark and (OUT / f"{key}.mp3").exists():
-            continue
-        pipe = pipe or KPipeline(lang_code="a", repo_id="hexgrad/Kokoro-82M")
-        sound = []
-        for part in parts:
-            sound += [r.audio.numpy() for r in pipe(spoken(part), voice=VOICE)]
-            sound.append(np.zeros(int(24000 * 0.45), dtype="float32"))
-        sound = np.concatenate(sound[:-1])
-        with tempfile.TemporaryDirectory() as t:
-            sf.write(t + "/a.wav", sound, 24000)
-            subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", t + "/a.wav", "-af", "loudnorm=I=-16:TP=-1.5",
-                            "-ar", "24000", "-ac", "1", "-b:a", "48k", str(OUT / f"{key}.mp3")], check=True)
-        done[key] = {"text": mark, "seconds": round(len(sound) / 24000)}
-        LIST.write_text(json.dumps(done, indent=2) + "\n", "utf-8")
-        print(key, done[key]["seconds"], "s", flush=True)
+        jobs.append((key, parts))
+    if not jobs:
+        return print("Nothing changed.")
+    with Pool(min(3, len(jobs))) as pool:
+        for key, clip in pool.imap_unordered(make, jobs):
+            done[key] = clip
+            order = [i["key"] for i in pages if i["key"] in done]
+            LIST.write_text(json.dumps({k: done[k] for k in order}, indent=2) + "\n", "utf-8")
+            print(key, clip["seconds"], "s", flush=True)
 
 
-main()
+if __name__ == "__main__":
+    main()

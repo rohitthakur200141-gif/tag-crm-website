@@ -1,74 +1,110 @@
 {
   "real-estate": {
     "text": "a068a37ca286",
-    "seconds": 83
+    "made": "c8b428ab9ba8",
+    "sound": "f1987ccbabeb",
+    "seconds": 72
   },
   "saas": {
     "text": "00f999c2a309",
-    "seconds": 62
+    "made": "087f1799ec0a",
+    "sound": "aaca6f9512c2",
+    "seconds": 54
   },
   "education": {
     "text": "2fb80e8741cf",
-    "seconds": 65
+    "made": "fea1da0bcf39",
+    "sound": "2b9c791dff09",
+    "seconds": 57
   },
   "insurance": {
     "text": "83a6458fc7f9",
-    "seconds": 66
+    "made": "f88e356fd8f6",
+    "sound": "ad5ceceea431",
+    "seconds": 57
   },
   "loans-finance": {
     "text": "5f78314d7e1c",
-    "seconds": 65
+    "made": "8de4a1619c02",
+    "sound": "3243f5258f84",
+    "seconds": 57
   },
   "agency": {
     "text": "9b00e757a741",
-    "seconds": 64
+    "made": "3008b7edb02d",
+    "sound": "21edbdeb2104",
+    "seconds": 56
   },
   "healthcare": {
     "text": "aa24d64455e0",
-    "seconds": 70
+    "made": "75bbd65af482",
+    "sound": "720369db29dc",
+    "seconds": 61
   },
   "doctors": {
     "text": "e9b039a5ba2c",
-    "seconds": 66
+    "made": "ffb935217707",
+    "sound": "b93476a9d966",
+    "seconds": 56
   },
   "dermatologists": {
     "text": "b9875f69d91e",
-    "seconds": 71
+    "made": "828efd0850e3",
+    "sound": "f7d46f995bf4",
+    "seconds": 61
   },
   "social-media-agency": {
     "text": "4be983dc524a",
-    "seconds": 66
+    "made": "26da377922d8",
+    "sound": "80c33adadcfc",
+    "seconds": 57
   },
   "tech-services": {
     "text": "c09951de2d18",
-    "seconds": 64
+    "made": "f340866e06f7",
+    "sound": "228b04a1aa38",
+    "seconds": 56
   },
   "fitness": {
     "text": "f1dada9d654c",
-    "seconds": 61
+    "made": "895556f1feba",
+    "sound": "e67b9f41a5b6",
+    "seconds": 54
   },
   "travel": {
     "text": "c7690ced900f",
-    "seconds": 66
+    "made": "8fa0876ca222",
+    "sound": "b4a94e36ddec",
+    "seconds": 56
   },
   "automobile": {
     "text": "bb468b29e20f",
-    "seconds": 64
+    "made": "1b426214c12c",
+    "sound": "1e24d0cbaefa",
+    "seconds": 55
   },
   "interiors": {
     "text": "7abf4b1b72e9",
-    "seconds": 65
+    "made": "8a7d8166e399",
+    "sound": "4d18b1f8cb0e",
+    "seconds": 57
   },
   "recruitment": {
     "text": "15a18c748c06",
-    "seconds": 66
+    "made": "6a21f86a6c60",
+    "sound": "5f25533bfc3b",
+    "seconds": 57
   },
   "solar": {
     "text": "7a93aa5eed7f",
-    "seconds": 69
+    "made": "14c96d91dba7",
+    "sound": "f3b9b7ee22a9",
+    "seconds": 59
   },
   "other": {
     "text": "06254b00a01c",
-    "seconds": 61
+    "made": "de16c9317956",
+    "sound": "1a457d24be5e",
+    "seconds": 53
   }
 }

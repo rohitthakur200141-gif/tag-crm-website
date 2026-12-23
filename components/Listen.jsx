@@ -50,7 +50,7 @@ export default function Listen({ item, hi }) {
       </button>
       <audio
         ref={audio}
-        src={"/voice/" + item.key + ".mp3?v=" + clip.text}
+        src={"/voice/" + item.key + ".mp3?v=" + clip.sound}
         preload="none"
         onPlay={() => setState("playing")}
         onPause={({ target: p }) =>
