@@ -1,0 +1,74 @@
+{
+  "real-estate": {
+    "text": "a068a37ca286",
+    "seconds": 83
+  },
+  "saas": {
+    "text": "00f999c2a309",
+    "seconds": 62
+  },
+  "education": {
+    "text": "2fb80e8741cf",
+    "seconds": 65
+  },
+  "insurance": {
+    "text": "83a6458fc7f9",
+    "seconds": 66
+  },
+  "loans-finance": {
+    "text": "5f78314d7e1c",
+    "seconds": 65
+  },
+  "agency": {
+    "text": "9b00e757a741",
+    "seconds": 64
+  },
+  "healthcare": {
+    "text": "aa24d64455e0",
+    "seconds": 70
+  },
+  "doctors": {
+    "text": "e9b039a5ba2c",
+    "seconds": 66
+  },
+  "dermatologists": {
+    "text": "b9875f69d91e",
+    "seconds": 71
+  },
+  "social-media-agency": {
+    "text": "4be983dc524a",
+    "seconds": 66
+  },
+  "tech-services": {
+    "text": "c09951de2d18",
+    "seconds": 64
+  },
+  "fitness": {
+    "text": "f1dada9d654c",
+    "seconds": 61
+  },
+  "travel": {
+    "text": "c7690ced900f",
+    "seconds": 66
+  },
+  "automobile": {
+    "text": "bb468b29e20f",
+    "seconds": 64
+  },
+  "interiors": {
+    "text": "7abf4b1b72e9",
+    "seconds": 65
+  },
+  "recruitment": {
+    "text": "15a18c748c06",
+    "seconds": 66
+  },
+  "solar": {
+    "text": "7a93aa5eed7f",
+    "seconds": 69
+  },
+  "other": {
+    "text": "06254b00a01c",
+    "seconds": 61
+  }
+}

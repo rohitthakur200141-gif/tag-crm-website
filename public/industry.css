@@ -145,6 +145,14 @@ h1 i {
 .actions svg {
   width: 17px;
 }
+.actions .listen {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  min-height: 44px;
+  font-variant-numeric: tabular-nums;
+}
 .gold {
   font-size: 15px;
   min-height: 48px;
@@ -552,6 +560,7 @@ h1:lang(hi) {
     gap: 6px;
   }
   .actions a,
+  .actions .listen,
   .gold {
     font-size: 14px;
   }
@@ -624,6 +633,7 @@ h1:lang(hi) {
     gap: 12px;
   }
   .actions a,
+  .actions .listen,
   .actions .gold {
     font-size: 13px;
     gap: 6px;

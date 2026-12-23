@@ -1,5 +1,6 @@
 import { readFileSync, existsSync } from "node:fs";
 import { strict as assert } from "node:assert";
+import { createHash } from "node:crypto";
 import { plans, teamBill, money, pricingPath } from "../pricing.mjs";
 assert.equal(money(plans.calling), "₹999");
 assert.equal(money(plans.team), "₹1,199");
@@ -22,6 +23,7 @@ for (let n = plans.minUsers; n <= plans.maxUsers; n++) {
   assert.equal(bill.saving > 0, n >= 6);
 }
 const read = (p) => readFileSync(p, "utf8");
+const voice = JSON.parse(read("content/voice.json"));
 
 function checkBrand(page, placements) {
   for (const placement of placements)
@@ -99,6 +101,27 @@ for (const locale of ["en", "hi"]) {
       assert(!page.includes("choice-"));
       assert(page.includes("₹1,199") && page.includes("₹999"));
       const comparePath = pricingPath(path);
+      assert.equal(page.includes('class="listen"'), locale === "en", path);
+      if (locale === "en") {
+        const i = data.find((d) => d.path === path);
+        // The same text as script() in scripts/voice.py.
+        const text = [
+          i.opening + " " + i.emphasis,
+          i.summary,
+          ...i.issues.map((x) => x.join(" ")),
+          i.notes,
+          i.follow,
+          i.review,
+          "Start your free trial, or request a demo.",
+        ].join("\n");
+        const mark = createHash("sha256").update(text).digest("hex").slice(0, 12);
+        assert.equal(
+          voice[i.key]?.text,
+          mark,
+          "The words on " + path + " changed: run scripts/voice.py again",
+        );
+        assert(existsSync("out/voice/" + i.key + ".mp3"), path);
+      }
       assert(page.includes('href="#pricing"') && !page.includes("data-plans="));
       assert.equal((page.match(/<article id="plan-/g) || []).length, 3);
       assert(page.includes('href="/white.css"'));

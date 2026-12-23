@@ -133,6 +133,7 @@
     .plans-link,
     .language,
     .actions a,
+    .actions .listen,
     .plan-note button,
     #pause,
     #close,
@@ -144,6 +145,7 @@
   .plans-link,
   .language,
   .actions a,
+  .actions .listen,
   .plan-note button {
     padding: 9px 15px !important;
   }

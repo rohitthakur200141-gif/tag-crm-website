@@ -1,5 +1,6 @@
 import Workflow from "./Workflow";
 import Brand from "./Brand";
+import Listen from "./Listen";
 import ThemePicker from "./ThemePicker";
 import { SUPPORT, APP_URL, LEAD_URL, signupUrl, loginUrl } from "../config";
 import Pricing from "./Pricing";
@@ -111,6 +112,7 @@ export default function Industry({ item, hi }) {
                 {t("How it helps", "फ़ायदे देखें")}{" "}
                 <Icon d="M12 3V21M5 14L12 21L19 14" />
               </a>
+              <Listen item={item} hi={hi} />
             </div>
           </div>
           <div className="showcase" id="demo" data-signal="cube">
