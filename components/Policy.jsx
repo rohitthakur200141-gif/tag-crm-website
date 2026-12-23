@@ -1,5 +1,6 @@
 import Head from "next/head";
 import Brand from "./Brand";
+import Footer from "./Footer";
 import { ORIGIN, SUPPORT } from "../config";
 import { business, missing } from "../business.mjs";
 
@@ -48,10 +49,7 @@ export default function Policy({ path, title, description, children }) {
         <p className="policy-date">Last updated: {business.updated}</p>
         {children}
       </main>
-      <footer className="policy-foot">
-        <a href="/">Back to TAG CRM</a>
-        <Mail />
-      </footer>
+      <Footer />
     </>
   );
 }

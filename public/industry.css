@@ -166,10 +166,16 @@ h1 i {
   min-height: clamp(435px, 36vw, 615px);
 }
 
+/* Phones only, see below. */
+.shape-band {
+  display: none;
+}
+
 /* One uninterrupted canvas from the opening sphere to the closing call.
    The motion track has no intrinsic height and never intercepts a click. */
 .journey {
   position: relative;
+  padding-bottom: 56px;
   isolation: isolate;
   overflow: clip;
   --nav-h: var(--bar);
@@ -491,13 +497,14 @@ h1:lang(hi) {
     line-height: 1.5;
   }
 
-  /* The model occupies its own band above the copy on narrow screens. */
+  /* The opening picture has its own band above the example on narrow screens. */
   .journey {
     --stage-h: clamp(96px, min(29svh, 64vw), 308px);
   }
   .journey .motion-track {
     top: var(--origin-y, 0);
-    bottom: var(--price-height, 0px);
+    bottom: auto;
+    height: var(--stage-h);
     z-index: 4;
   }
   .journey .showcase {
@@ -510,23 +517,19 @@ h1:lang(hi) {
   .motion-track .orb {
     width: min(91vw, calc(var(--stage-h) * 1.17));
   }
-  .motion-track .stage::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    background:
-      radial-gradient(
-        ellipse 85% 142% at 51% 38%,
-        color-mix(in srgb, var(--middle2) 41%, transparent),
-        transparent 76%
-      ),
-      linear-gradient(105deg, var(--middle0), var(--end0));
-    opacity: var(--shield, 0);
-    mask-image: linear-gradient(black 85%, transparent);
+  /* The other pictures (components/particles.js): each opens its own section. */
+  .shape-band {
+    display: block;
+    height: var(--stage-h);
+    margin-bottom: -14px;
+    overflow: visible;
+    pointer-events: none;
   }
-  .journey
-    :is(.chapter, .sample, .chapter summary, .chapter button, .chapter a) {
-    scroll-margin-top: var(--stage-h);
+  .shape-band canvas {
+    display: block;
+    width: calc(var(--stage-h) * 1.1);
+    height: calc(var(--stage-h) * 1.1);
+    margin: calc(var(--stage-h) * -0.05) auto;
   }
   .chapter {
     display: block;
@@ -585,33 +588,6 @@ h1:lang(hi) {
   .close p {
     font-size: 16px;
     margin: 14px 0 22px;
-  }
-
-  footer.shell {
-    display: grid;
-    grid-template-columns: auto auto;
-    padding: 10px 0 max(12px, env(safe-area-inset-bottom));
-    gap: 0 4px;
-    font-size: 14px;
-  }
-  footer.shell a[href^="mailto:"] {
-    grid-column: 1/-1;
-    grid-row: 2;
-    text-align: center;
-    line-height: 40px;
-  }
-  footer.shell button {
-    grid-column: 2;
-    grid-row: 1;
-    justify-self: end;
-  }
-  footer.shell .back {
-    gap: 6px;
-  }
-  @media (max-width: 352px) {
-    footer.shell {
-      font-size: 13px;
-    }
   }
 }
 @media (max-width: 480px) {

@@ -70,8 +70,13 @@ export default function Document(props) {
               tokens + "html{background:" + "#ffffff" + ";color-scheme:light}",
           }}
         />
-        {!compare && !policy && <script dangerouslySetInnerHTML={{ __html: bootstrap }} />}
-        {(policy ? ["policy"] : [...css, "white", "glass"]).map((sheet) => (
+        {!compare && !policy && (
+          <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
+        )}
+        {(policy
+          ? ["policy", "footer"]
+          : [...css, "white", "footer", "glass"]
+        ).map((sheet) => (
           <link key={sheet} rel="stylesheet" href={"/" + sheet + ".css"} />
         ))}
         <link rel="icon" href="/tag-crm.webp" />

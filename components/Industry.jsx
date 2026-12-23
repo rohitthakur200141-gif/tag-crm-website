@@ -1,5 +1,6 @@
 import Workflow from "./Workflow";
 import Brand from "./Brand";
+import Footer from "./Footer";
 import Listen from "./Listen";
 import ThemePicker from "./ThemePicker";
 import { SUPPORT, APP_URL, LEAD_URL, signupUrl, loginUrl } from "../config";
@@ -169,6 +170,9 @@ export default function Industry({ item, hi }) {
         id="benefits"
         data-signal="growth"
       >
+        <div className="shape-band" data-shape="2" aria-hidden="true">
+          <canvas />
+        </div>
         <div className="chapter-copy">
           <div className="label">{item.name} &nbsp; / &nbsp; TAG CRM</div>
           <h2>
@@ -194,6 +198,9 @@ export default function Industry({ item, hi }) {
       </section>
       <Workflow item={item} hi={hi} health={health} />
       <section className="shell close chapter" data-signal="phone">
+        <div className="shape-band" data-shape="4" aria-hidden="true">
+          <canvas />
+        </div>
         <div className="chapter-copy">
           <div className="label">{item.heading}</div>
           <h2>
@@ -230,10 +237,7 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
   return (
     <>
       {" "}
-      <footer className={item.pricing ? "shell pricing-footer" : "shell"}>
-        <Back hi={hi} />
-        <a href={"mailto:" + SUPPORT}>{SUPPORT}</a>
-        <LegalLinks hi={hi} />
+      <Footer item={item} hi={hi}>
         <button
           id="pause"
           onClick={() => onMotion(!paused)}
@@ -244,7 +248,7 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
             ? t("Resume motion", "एनीमेशन चलाएँ")
             : t("Pause motion", "एनीमेशन रोकें")}
         </button>
-      </footer>
+      </Footer>
       <dialog aria-labelledby="subject">
         <form
           id="contact"

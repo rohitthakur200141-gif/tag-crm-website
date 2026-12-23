@@ -454,16 +454,10 @@ html dialog #contact [hidden] {
   bottom: max(6px, env(safe-area-inset-bottom));
   left: 0;
 }
-footer.shell {
-  flex-wrap: wrap;
-}
 @media (max-width: 760px) {
   /* The footer has the sign-in link on phones; the header has no room for it. */
   .industry .utility .sign-in {
     display: none;
-  }
-  footer.shell .legal-links {
-    grid-column: 1/-1;
   }
 }
 html dialog .consent-line a {

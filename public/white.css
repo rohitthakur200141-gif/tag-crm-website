@@ -426,9 +426,6 @@ html body #pricing {
   box-shadow: 0 0 0 100vmax white;
   clip-path: inset(0 -100vmax);
 }
-@media(max-width:800px){
-  html .journey .motion-track .stage::before{display:block!important;background:white!important}
-}
 /* Automation prices, under the plans */
 #pricing .automation-prices {
   margin-top: 18px;

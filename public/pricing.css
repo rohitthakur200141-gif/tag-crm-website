@@ -621,9 +621,6 @@ html[data-flight] .price-page .gate-colour {
   color: white;
   text-decoration-color: white;
 }
-footer.pricing-footer {
-  padding: 16px 0 20px;
-}
 @media (min-width: 801px) and (max-width: 1170px) {
   .price-page .pricing-layout {
     width: 92vw;
@@ -805,10 +802,6 @@ footer.pricing-footer {
   }
   .plan-note button {
     padding-bottom: 5px;
-  }
-  footer.pricing-footer {
-    margin-top: 8px;
-    border-top: 1px solid var(--line);
   }
 }
 @media (max-width: 375px) {

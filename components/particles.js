@@ -142,6 +142,8 @@ export function createParticles() {
         i > 1 ? v.map((x) => x + noise() * (i === 2 ? 0.034 : 0.065)) : v,
       ),
       a,
+      // The clock's hands: 1 minute, 2 hour (the order matches the shape above).
+      hand: j % 8 === 0 ? 0 : j % 7 === 0 ? 2 : j % 5 === 0 ? 1 : 0,
       light: rand(),
       color: j % 7 < 3 ? 0 : j % 7 < 5 ? 1 : j % 7 === 5 ? 2 : 3,
       size: 1.14 + rand() ** 3 * 2.4 + (j % 53 === 0 ? 3 : 0),
@@ -154,6 +156,25 @@ export function createParticles() {
 
   const anchor = (name) => $('[data-signal="' + name + '"]');
   let playing = !reduce.matches;
+  // On phones every section has its own picture in the flow of the page (.shape-band):
+  // it forms when it scrolls into view, stays in motion and never covers the text.
+  let bands = [];
+  const watch = new IntersectionObserver(
+    (entries) => {
+      for (const entry of entries) {
+        const band = bands.find((b) => b.el === entry.target);
+        if (!band) continue;
+        band.visible = entry.isIntersecting;
+        if (!entry.isIntersecting) band.form = band.goal = band.shape - 1;
+        else if (entry.intersectionRatio >= 0.89) band.goal = band.shape;
+        if (!playing) band.form = band.goal = band.shape;
+      }
+      dirty = true;
+      request();
+    },
+    // Drawn from 160px before it is on screen, so it is never missing after a fast scroll.
+    { rootMargin: "160px 0px", threshold: [0, 0.9] },
+  );
   let dirty = true,
     visible = true,
     frame = 0,
@@ -239,7 +260,7 @@ export function createParticles() {
   }
 
   function request() {
-    if (!frame && visible && !document.hidden)
+    if (!frame && (visible || bands.some((b) => b.visible)) && !document.hidden)
       frame = requestAnimationFrame(render);
   }
   function measure() {
@@ -251,8 +272,6 @@ export function createParticles() {
       const first = example.getBoundingClientRect();
       const origin = first.top - journey.getBoundingClientRect().top;
       journey.style.setProperty("--origin-y", origin + "px");
-      // Release the mobile canvas before any part of the pricing panel goes under it.
-      journey.style.setProperty("--price-height", price.offsetHeight + "px");
       const h = stage.clientHeight;
       const side = orb.clientWidth;
       const topOf = (el) =>
@@ -265,17 +284,18 @@ export function createParticles() {
       );
       const clearBottom = topOf(benefits.querySelector(".chapter-copy"));
       const bounds = benefits.getBoundingClientRect();
+      // The last stop is the end of the journey; the footer comes after it.
+      const below = parseFloat(getComputedStyle(journey).paddingBottom) || 0;
       const end = Math.max(
         0,
-        document.documentElement.scrollHeight - innerHeight,
+        journey.getBoundingClientRect().bottom + window.scrollY - innerHeight,
       );
       // Each section has a period of rest with a fully formed silhouette.
       // Recalculate these stops when an answer opens or a translation wraps.
-      const cube = narrow ? origin : Math.max(edge - h * 0.51, edge * 0.34);
-      const chart = narrow ? edge - h : Math.max(cube + 90, edge - h * 0.095);
-      const clock = narrow ? topOf(workflow) - h : topOf(workflow) - h * 0.115;
-      const phone = narrow ? Math.min(topOf(price) - h, end) : end;
-      const lastStop = max(4, phone);
+      const cube = Math.max(edge - h * 0.51, edge * 0.34);
+      const chart = Math.max(cube + 90, edge - h * 0.095);
+      const clock = topOf(workflow) - h * 0.115;
+      const lastStop = max(4, end);
       const third = clamp(clock, 3, lastStop * 0.91);
       const second = clamp(chart, 2, third * 0.9);
       const firstStop = clamp(cube, 1, second * 0.87);
@@ -299,7 +319,7 @@ export function createParticles() {
           (price.offsetHeight * 1.33) / side,
           (bounds.width * 0.46) / side,
         ),
-        phoneY: h - price.offsetHeight * 0.5,
+        phoneY: h - below - price.offsetHeight * 0.5,
       };
     }
     const pixels = max(
@@ -312,8 +332,18 @@ export function createParticles() {
     const size = hold ? max(pixels, field.width) : pixels;
     const changed = field.width !== size || field.height !== size;
     if (changed) field.width = field.height = size;
+    let resized = changed;
+    for (const { canvas } of bands) {
+      const side = Math.floor(
+        canvas.clientWidth * min(devicePixelRatio || 1, 1.85),
+      );
+      if (side && canvas.width !== side) {
+        canvas.width = canvas.height = side;
+        resized = true;
+      }
+    }
     position();
-    if (changed) redraw();
+    if (resized) redraw();
   }
   function position() {
     scrollFrame = 0;
@@ -341,23 +371,17 @@ export function createParticles() {
       // The model follows the scroll position but settles on a readable
       // shape even if scrolling stops halfway between two sections.
       const blend = smooth((phase - 0.21) / 0.59);
-      const progress = index + blend;
+      // On a phone the opening picture only turns from the sphere into the cube.
+      const progress = narrow
+        ? smooth((window.scrollY / max(1, origin) - 0.35) / 0.5)
+        : index + blend;
       goal = Math.round(progress);
       if (!playing || !last) form = goal;
       let cx, cy, scale;
       if (narrow) {
         cx = stage.clientWidth * 0.5;
         cy = h * 0.48;
-        scale =
-          1 -
-          0.13 * smooth(progress) +
-          0.14 * smooth(progress - 1) -
-          0.1 * smooth(progress - 2);
-        // Keep scrolling text out of the lit area once it starts to pin.
-        stage.style.setProperty(
-          "--shield",
-          String(smooth((scroll - origin + 8) / 48)),
-        );
+        scale = 1 - 0.1 * progress;
       } else {
         const crossing = playing
           ? smooth((scroll / stops[2] - 0.09) / 0.8)
@@ -401,6 +425,7 @@ export function createParticles() {
     if (!on) {
       release();
       x = y = strength = driftX = driftY = 0;
+      for (const band of bands) band.form = band.goal = band.shape;
     }
     position();
   }
@@ -417,13 +442,27 @@ export function createParticles() {
     price = anchor("phone");
     for (const el of [header, example, benefits, workflow, price])
       if (el) resize.observe(el);
+    watch.disconnect();
+    bands = [...document.querySelectorAll(".journey .shape-band")].map((el) => {
+      const canvas = el.querySelector("canvas"),
+        shape = Number(el.dataset.shape);
+      const at = playing ? shape - 1 : shape;
+      return {
+        el,
+        canvas,
+        pen: canvas.getContext("2d"),
+        shape,
+        form: at,
+        goal: at,
+      };
+    });
+    for (const { el } of bands) watch.observe(el);
     if (!journey) {
       route = null;
       goal = 0;
       colourTarget = $(".price-page") ? 1.3 : 0;
       if (!playing) form = 0;
       orb.style.removeProperty("transform");
-      stage.style.removeProperty("--shield");
       trace.style.removeProperty("opacity");
     }
     visible = true;
@@ -441,7 +480,7 @@ export function createParticles() {
   window.addEventListener("pageshow", measure, { signal });
   function render(now) {
     frame = 0;
-    if (!visible) return;
+    if (!visible && !bands.some((b) => b.visible)) return;
     if (!dirty && (!playing || now - last < (pointer || strength ? 14 : 28))) {
       if (playing) request();
       return;
@@ -458,23 +497,70 @@ export function createParticles() {
     x = lerp(x, targetX, ease);
     y = lerp(y, targetY, ease);
     if (abs(goal - form) < 0.0005) form = goal;
+    const weight = route?.narrow ? 1.4 : 1;
+    sparkleSize = playing
+      ? lerp(sparkleSize, weight, 1 - Math.exp(-dt * 0.006))
+      : weight;
+    if (visible) paint(ctx, field.width, form, hover, travel, true);
+    for (const band of bands) {
+      if (!band.visible || !band.canvas.width) continue;
+      band.form += (band.goal - band.form) * (1 - Math.exp(-dt * 0.0045));
+      if (abs(band.goal - band.form) < 0.0005) band.form = band.goal;
+      paint(
+        band.pen,
+        band.canvas.width,
+        band.form,
+        0,
+        0.7 + (1.26 * band.shape) / 4,
+        false,
+      );
+    }
+    if (playing) request();
+  }
+  // Every finished shape keeps moving: the chart swells, the clock runs, the phone rings.
+  const spot = [0, 0, 0];
+  function pose(p, i, ring) {
+    const src = p.forms[i];
+    spot[0] = src[0];
+    spot[1] = src[1];
+    spot[2] = src[2];
+    let turned = 0;
+    if (i === 2)
+      spot[1] =
+        0.7 - (0.7 - src[1]) * (0.93 + 0.1 * sin(time * 1.9 - src[0] * 1.7));
+    else if (i === 3 && p.hand) turned = time * (p.hand === 1 ? 0.8 : 0.0667);
+    else if (i === 4) turned = ring;
+    if (turned && playing) {
+      const c = cos(turned),
+        s = sin(turned);
+      spot[0] = src[0] * c - src[1] * s;
+      spot[1] = src[0] * s + src[1] * c;
+    }
+  }
+  function paint(ctx, m, form, hover, travel, main) {
     const shape = min(3, Math.floor(form)),
       mix = smooth(form - shape),
-      m = field.width,
       q = m * 0.347;
+    // Two short rings, then a rest.
+    const beat = time % 2.6;
+    const ring =
+      beat < 1.3 ? 0.13 * sin(time * 27) * sin((beat / 0.65) * PI) ** 2 : 0;
     const inChart = smooth(form - 1) * (1 - smooth(form - 2));
-    const spin = time * 0.145 + 0.48 + orbitTime * 0.24;
+    const spin =
+      time * (route?.narrow ? 0.36 : 0.145) +
+      0.48 +
+      (main ? orbitTime * 0.24 : 0);
     // Rotate the sphere before the other forms blend in so the chart and
     // clock stay upright even after several complete revolutions.
-    const rollC = cos(turn),
-      rollS = sin(turn);
-    const bodyX = 0.5 * m + q * driftX,
-      bodyY = 0.5 * m + q * driftY;
+    const rollC = main ? cos(turn) : 1,
+      rollS = main ? sin(turn) : 0;
+    const bodyX = 0.5 * m + (main ? q * driftX : 0),
+      bodyY = 0.5 * m + (main ? q * driftY : 0);
     const gap = q * 0.215 * hover,
       reach = q * 0.58;
     const px = m * 0.5 + q * focusX,
       py = m * 0.5 + q * focusY;
-    const facing = lerp(0.47, 0.22, inChart) * sin(time * 0.77);
+    const facing = lerp(0.47, 0.34, inChart) * sin(time * 0.95);
     // Return to the front via the shortest arc as the chart appears.
     let rot =
       spin +
@@ -486,10 +572,6 @@ export function createParticles() {
       s = sin(rot),
       ct = cos(tilt),
       st = sin(tilt);
-    const weight = route?.narrow ? 1.4 : 1;
-    sparkleSize = playing
-      ? lerp(sparkleSize, weight, 1 - Math.exp(-dt * 0.006))
-      : weight;
     // Enlarge only the dots on the sphere. Keep the projected radius q,
     // particle positions and the later scroll shapes at their original scale.
     const sphereDotScale = lerp(1.35, 1, smooth(form));
@@ -497,14 +579,17 @@ export function createParticles() {
     ctx.clearRect(0, 0, m, m);
     ctx.globalCompositeOperation = "source-over";
     for (let j = 0; j < count; j++) {
-      const p = points[j],
-        src = p.forms[shape],
-        dst = p.forms[shape + 1];
-      const sx = shape ? src[0] : src[0] * rollC - src[1] * rollS,
-        sy = shape ? src[1] : src[0] * rollS + src[1] * rollC;
-      const A = lerp(sx, dst[0], mix),
-        B = lerp(sy, dst[1], mix),
-        D = src[2] + (dst[2] - src[2]) * mix;
+      const p = points[j];
+      pose(p, shape, ring);
+      let A = shape ? spot[0] : spot[0] * rollC - spot[1] * rollS,
+        B = shape ? spot[1] : spot[0] * rollS + spot[1] * rollC,
+        D = spot[2];
+      if (mix) {
+        pose(p, shape + 1, ring);
+        A = lerp(A, spot[0], mix);
+        B = lerp(B, spot[1], mix);
+        D = lerp(D, spot[2], mix);
+      }
       let z = D * c - A * s,
         X = A * c + D * s,
         Y = B * ct - z * st,
@@ -569,7 +654,6 @@ export function createParticles() {
         radius * 2,
       );
     }
-    if (playing) request();
   }
   window.addEventListener(
     "themechange",
@@ -614,6 +698,8 @@ export function createParticles() {
     dispose() {
       resize.disconnect();
       observer.disconnect();
+      watch.disconnect();
+      bands = [];
       events.abort();
       cancelAnimationFrame(frame);
       cancelAnimationFrame(scrollFrame);

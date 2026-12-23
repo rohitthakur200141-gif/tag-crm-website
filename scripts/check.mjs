@@ -31,7 +31,11 @@ function checkBrand(page, placements) {
   for (const asset of ["taskaura-global.webp", "crm-lettering.svg"]) {
     assert.equal(
       page.split('src="/' + asset + '"').length - 1,
-      placements.length,
+      // The footer shows the company logo once more.
+      placements.length +
+        (asset === "taskaura-global.webp" && page.includes('id="siteFooter"')
+          ? 1
+          : 0),
     );
     assert(existsSync("out/" + asset));
   }
@@ -85,6 +89,12 @@ for (const locale of ["en", "hi"]) {
       assert(
         page.includes('class="journey"') &&
           page.includes('class="motion-track"'),
+      );
+      assert(page.includes('id="siteFooter"') && page.includes("/footer.css"));
+      assert.deepEqual(
+        Array.from(page.matchAll(/data-shape="(\d)"/g), (m) => m[1]),
+        ["2", "3", "4"],
+        path,
       );
       assert(page.includes('id="pause"') && page.includes('href="#benefits"'));
       assert.deepEqual(

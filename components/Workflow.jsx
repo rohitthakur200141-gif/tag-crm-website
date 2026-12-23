@@ -73,6 +73,9 @@ export default function Workflow({ item, hi, health }) {
       id="workflow"
       data-signal="clock"
     >
+      <div className="shape-band" data-shape="3" aria-hidden="true">
+        <canvas />
+      </div>
       <div className="chapter-copy">
         <div>
           <div className="label">{item.heading}</div>

@@ -432,7 +432,7 @@ export default function Page({ item: requested, lang }) {
           navigate(
             destination(current.current, link.hasAttribute("data-plans")),
           );
-      } else if (link.matches('.back,[data-brand="industry"]')) {
+      } else if (link.matches('.back,[data-industries],[data-brand="industry"]')) {
         e.preventDefault();
         navigate(null);
       } else if (current.current && link.getAttribute("href") === "#benefits") {

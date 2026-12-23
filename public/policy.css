@@ -20,8 +20,7 @@ a {
   overflow-wrap: anywhere;
 }
 .policy-head,
-.policy,
-.policy-foot {
+.policy {
   width: min(760px, 100% - 40px);
   margin: 0 auto;
 }
@@ -39,8 +38,7 @@ a {
   flex-wrap: wrap;
   gap: 2px 18px;
 }
-.policy-head nav a,
-.policy-foot a {
+.policy-head nav a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
@@ -87,13 +85,4 @@ mark {
   color: #5d4300;
   padding: 1px 5px;
   border-radius: 4px;
-}
-.policy-foot {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 0 24px;
-  margin-top: 48px;
-  padding: 14px 0 32px;
-  border-top: 1px solid #d9e3f2;
 }

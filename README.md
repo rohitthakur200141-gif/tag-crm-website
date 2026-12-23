@@ -48,11 +48,17 @@ The selector and the industry pages share one canvas and one set of particles. C
 
 ## Scroll animation
 
-Every industry uses a single particle canvas. The sphere moves through a cube to the growth chart beside the benefits. The particles then form a clock by the workflow and a phone by the final demo request. Scrolling back reverses the sequence. The sticky canvas uses a separate band on small screens. Each anchor is measured again when the page resizes or an FAQ expands. Pause motion and the system reduced motion preference switch to still shapes.
+On computers one particle canvas follows the page: a sphere, a cube, the growth chart beside the benefits, a clock by the workflow and a phone by the final demo request. Scrolling back reverses the sequence.
+
+On phones (800px and narrower) every section has its own picture in the flow of the page (`.shape-band`, shapes 2 to 4). It forms when it scrolls into view and never covers text. Finished shapes keep moving on every screen: the chart swells, the clock runs and the phone rings. Pause motion and the system reduced motion preference switch to still shapes.
 
 Hover over the sphere to turn and move it. The field clears around the pointer and a small group of particles orbits the opening. Moving away releases the effect. Touch uses passive pointer events so scrolling stays available. Pause motion and reduced motion disable the interaction. The drift, radius and speed settings are in components/particles.js.
 
 Keep the five data-signal attributes in order when changing the layout. Run `npm run check` after building to check every route in both languages.
+
+## Footer
+
+`components/Footer.jsx` and `public/footer.css` follow the footer on taskauraglobal.com (black and gold), with TAG CRM's own links. It is on every industry, pricing and policy page. The industry selector fills one screen and keeps its small links.
 
 ## Listen button
 

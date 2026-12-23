@@ -1,0 +1,236 @@
+/* The TaskAura Global footer: black and gold, on every page but the industry selector.
+   The #siteFooter id with !important is needed to win over white.css, which paints the rest white. */
+#siteFooter {
+  display: block;
+  position: relative;
+  z-index: 5;
+  width: 100%;
+  max-width: none;
+  margin: 56px 0 0;
+  padding: 0;
+  overflow: hidden;
+  border-top: 1px solid #2a2417 !important;
+  background: #000 radial-gradient(ellipse at 50% 0, #d4a85314, transparent 70%) !important;
+  color: #b9b9b9 !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+.journey + #siteFooter {
+  margin-top: 0;
+}
+#siteFooter * {
+  box-sizing: border-box;
+}
+#siteFooter .foot-inner {
+  width: min(1240px, 100% - 40px);
+  margin: 0 auto;
+  padding: 72px 0 max(20px, env(safe-area-inset-bottom));
+}
+#siteFooter .foot-grid {
+  display: grid;
+  grid-template-columns: 1.65fr 1fr 1fr 1.15fr 1.7fr;
+  gap: 40px 28px;
+}
+#siteFooter :is(p, h2, ul) {
+  margin: 0;
+  padding: 0;
+  max-width: none;
+}
+#siteFooter ul {
+  list-style: none;
+}
+html body #siteFooter :is(p, a, li, i) {
+  color: #b9b9b9 !important;
+  font-size: 15px;
+  line-height: 1.55;
+}
+#siteFooter a {
+  text-decoration: none;
+}
+html body #siteFooter a:is(:hover, :focus-visible) {
+  color: #f0cd84 !important;
+}
+#siteFooter a:focus-visible {
+  outline: 2px solid #d4a853;
+  outline-offset: 3px;
+}
+#siteFooter .foot-brand > a {
+  display: block;
+  width: 168px;
+}
+#siteFooter .foot-brand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+#siteFooter .foot-brand > a::after {
+  content: "";
+  display: block;
+  width: 46px;
+  height: 2px;
+  margin: 26px 0 18px;
+  background: #d4a853;
+}
+html body #siteFooter .foot-headline {
+  margin-bottom: 8px;
+  color: #fff !important;
+  font-size: 25px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.25;
+}
+#siteFooter .foot-headline span {
+  color: #dcb161;
+}
+#siteFooter .foot-social {
+  display: flex;
+  gap: 10px;
+  margin: 20px 0 14px;
+}
+html body #siteFooter .foot-social a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid #5b4a26;
+  border-radius: 10px;
+  color: #dcb161 !important;
+}
+#siteFooter .foot-social a:hover {
+  border-color: #dcb161;
+  background: #d4a8531f;
+}
+#siteFooter .foot-social svg {
+  fill: currentColor;
+  stroke: none;
+  width: 18px;
+  height: 18px;
+}
+html body #siteFooter .foot-small {
+  color: #949494 !important;
+  font-size: 13px;
+}
+html body #siteFooter h2 {
+  margin-bottom: 14px;
+  color: #dcb161 !important;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  line-height: 1.5;
+  text-transform: uppercase;
+}
+#siteFooter h2:lang(hi) {
+  letter-spacing: 0;
+}
+#siteFooter .foot-links a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+}
+#siteFooter .foot-find > div {
+  display: flex;
+  gap: 12px;
+  margin-top: 16px;
+}
+#siteFooter .foot-find > div > a {
+  overflow-wrap: anywhere;
+}
+#siteFooter .foot-icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+  margin-top: 3px;
+  fill: none;
+  stroke: #dcb161;
+  stroke-width: 1.8;
+}
+html body #siteFooter .foot-find i {
+  font-weight: 400;
+  letter-spacing: 0;
+}
+html body #siteFooter .foot-find b {
+  display: block;
+  color: #dcb161 !important;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+html body #siteFooter .foot-banner {
+  margin: 56px 0 0;
+  color: #45434f !important;
+  font-size: min(8.7vw, 116px);
+  font-weight: 800;
+  letter-spacing: -0.05em;
+  line-height: 1.05;
+  text-align: center;
+  white-space: nowrap;
+}
+#siteFooter .foot-banner span {
+  background: linear-gradient(100deg, #96701f, #f1cf83 65%, #c4973f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  filter: drop-shadow(0 0 24px #d4a85373);
+}
+#siteFooter .foot-end {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 44px;
+  margin-top: 26px;
+  padding-top: 14px;
+  border-top: 1px solid #262626;
+  color: #949494;
+  font-size: 13px;
+}
+/* glass.css styles buttons in a layer, and an !important in the first layer wins. So this sheet loads first. */
+@layer footer {
+  #siteFooter button {
+    min-height: 44px;
+    padding: 0 16px;
+    border: 1px solid #5b4a26 !important;
+    border-radius: 99px;
+    background: #0d0d0d !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    box-shadow: none !important;
+    cursor: pointer;
+  }
+  #siteFooter button::before,
+  #siteFooter button::after {
+    display: none !important;
+  }
+}
+html body #siteFooter button {
+  color: #d8d8d8 !important;
+  font-size: 13px;
+}
+@media (max-width: 1080px) {
+  #siteFooter .foot-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #siteFooter .foot-brand {
+    grid-column: span 2;
+  }
+  #siteFooter .foot-find {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+@media (max-width: 760px) {
+  #siteFooter .foot-inner {
+    padding-top: 48px;
+  }
+  #siteFooter .foot-grid {
+    grid-template-columns: 1fr 1fr;
+    gap: 34px 20px;
+  }
+  #siteFooter :is(.foot-brand, .foot-find) {
+    grid-column: 1 / -1;
+    grid-row: auto;
+  }
+  #siteFooter .foot-banner {
+    margin-top: 44px;
+  }
+}
