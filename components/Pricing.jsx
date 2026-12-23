@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { plans, money, teamBill } from "../pricing.mjs";
+import { plans, automationFrom, money, teamBill } from "../pricing.mjs";
 import { APP_URL, signupUrl } from "../config";
 
 const names = ["Calling", "Team", "Business"];
@@ -122,6 +122,67 @@ function TeamTotal({ users, setUsers, hi, yearly }) {
                 plans.percentOff +
                 "% छूट",
             )}
+      </div>
+    </div>
+  );
+}
+
+// Automation isn't part of any plan: it's set up for each customer and priced separately.
+function AutomationPrices({ hi }) {
+  const t = (en, hn) => (hi ? hn : en);
+  const from = t(
+    "From " + money(automationFrom),
+    money(automationFrom) + " से शुरू",
+  );
+  const options = [
+    [
+      t("WhatsApp automation", "WhatsApp ऑटोमेशन"),
+      from,
+      t(
+        "Welcome messages, follow-ups and reminders that go out by themselves.",
+        "स्वागत संदेश, फ़ॉलो-अप और रिमाइंडर अपने आप जाएँ।",
+      ),
+    ],
+    [
+      t("Instagram automation", "Instagram ऑटोमेशन"),
+      from,
+      t(
+        "Automatic replies, with new enquiries sent into your CRM.",
+        "अपने आप जवाब, और नई पूछताछ सीधे आपके CRM में।",
+      ),
+    ],
+    [
+      t("Any other automation", "कोई और ऑटोमेशन"),
+      t("Custom quote", "कस्टम कोटेशन"),
+      t(
+        "The price depends on what you want. Tell us and we’ll quote for it.",
+        "कीमत आपकी ज़रूरत पर निर्भर है। हमें बताएँ, हम कोटेशन देंगे।",
+      ),
+    ],
+  ];
+  return (
+    <div className="automation-prices">
+      <h3>{t("Automation, set up for you", "ऑटोमेशन, हम सेट करके देंगे")}</h3>
+      <p>
+        {t(
+          "A one-time price, paid separately. Not included in Calling, Team or the free trial.",
+          "एक बार की कीमत, प्लान से अलग। Calling, Team या फ़्री ट्रायल में शामिल नहीं।",
+        )}
+      </p>
+      <div className="automation-grid">
+        {options.map(([name, price, blurb]) => (
+          <div key={name} className="automation-item">
+            <h4>{name}</h4>
+            <strong>
+              {price}
+              {price === from && <small> {t("one-time", "एक बार")}</small>}
+            </strong>
+            <p>{blurb}</p>
+            <button type="button" data-contact="" data-subject={name}>
+              {t("Get a quote", "कोटेशन माँगें")}
+            </button>
+          </div>
+        ))}
       </div>
     </div>
   );
@@ -326,6 +387,7 @@ export default function Pricing({ item, hi }) {
               </article>
             ))}
           </div>
+          <AutomationPrices hi={hi} />
           <p className="plan-note">
             {t(
               "The price you see is the full price in INR. Plans don’t renew by themselves.",

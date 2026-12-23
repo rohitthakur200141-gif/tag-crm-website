@@ -79,8 +79,9 @@ export function bindIndustry(hi) {
       else size.removeAttribute("max");
       size.readOnly = selected === "Calling";
       size.value = btn.dataset.users || "1";
-      $("#subject").textContent =
-        selected === "Business"
+      $("#subject").textContent = btn.dataset.subject
+        ? btn.dataset.subject
+        : selected === "Business"
           ? t("Business early access", "Business का अर्ली एक्सेस")
           : selected
             ? t(selected + " plan enquiry", selected + " प्लान का अनुरोध")

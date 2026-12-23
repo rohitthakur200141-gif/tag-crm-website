@@ -33,6 +33,8 @@ All three plans appear below each industry introduction. Pricing jumps to #prici
 
 Calling is ₹999 monthly for one caller. Team includes Calling and adds assignment, reporting and manager tools for ₹1,199 per user per month. The calculator starts at three users. It accepts 2–200 users and applies 10% off at six or more. Prices are shown as the full price: the company isn’t registered for GST. If it registers, change the note in `components/Pricing.jsx`, `pages/terms.jsx` and `public/llms.txt`, and the checkout in the CRM. Business includes Team and is offered as upcoming with custom pricing.
 
+Automation is priced separately (`automationFrom` in `pricing.mjs`, wording in `AutomationPrices` in `components/Pricing.jsx`, and `public/llms.txt`); keep it in step with `AUTOMATION` in the CRM.
+
 Edit monthly rates and calculator rules in `pricing.mjs`. Update the displayed features in `components/Pricing.jsx` and styles in `public/pricing.css`. If changing rates also update the price checks in `scripts/check.mjs` and the product summary in `public/llms.txt`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
 
 ## Continuous zoom

@@ -11,6 +11,9 @@ export const plans = Object.freeze({
   defaultUsers: 3,
   maxUsers: 200,
 });
+// Automation is sold separately: the starting price for WhatsApp or Instagram, paid once. Anything else is quoted.
+// Keep in step with AUTOMATION in the CRM's lib/plans.js.
+export const automationFrom = 35000;
 const rupees = new Intl.NumberFormat("en-IN", { maximumFractionDigits: 0 });
 const precise = new Intl.NumberFormat("en-IN", {
   minimumFractionDigits: 2,

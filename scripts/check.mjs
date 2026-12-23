@@ -125,6 +125,12 @@ for (const locale of ["en", "hi"]) {
           compare.includes("₹3,597") &&
           compare.includes("10%"),
       );
+      for (const p of [page, compare])
+        assert(
+          p.includes('class="automation-prices"') &&
+            (p.match(/₹35,000/g) || []).length >= 2,
+          path,
+        );
       assert(!compare.includes("₹1,299") && !compare.includes("₹1,999"));
       assert(
         compare.includes(
