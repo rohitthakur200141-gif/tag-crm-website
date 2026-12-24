@@ -165,9 +165,9 @@
     padding-inline: 15px !important;
   }
   .workflow summary {
-    padding: 14px 18px !important;
-    border-radius: 16px;
-    margin: 12px 2px !important;
+    padding: 10px 16px !important;
+    border-radius: 14px;
+    margin: 7px 2px !important;
   }
   .workflow details {
     border: 0 !important;

@@ -1,0 +1,257 @@
+/* Keeps the business pages short: smaller headings and less empty space. Nothing is hidden here.
+   Loads last. The questions' own gaps are in glass.css and the footer's are in footer.css. */
+html body .journey :is(.why, .proof, #pricing, .chapter) h2 {
+  font-size: clamp(27px, 3.1vw, 42px);
+}
+html body .journey .why {
+  padding: 34px 0 26px;
+}
+html body .journey .proof {
+  padding: 20px 0;
+}
+html body .journey .why .why-cost {
+  max-width: 78ch;
+  margin: 12px 0 18px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+html body .journey .why-pairs {
+  gap: 10px;
+}
+html body .journey .why-pairs p {
+  padding: 11px 14px;
+  font-size: 15.5px;
+  line-height: 1.4;
+}
+html body .journey .why-pairs b {
+  margin-bottom: 2px;
+  font-size: 12px;
+}
+html body .journey .why-study {
+  max-width: 88ch;
+  margin: 14px 0;
+  font-size: 14px;
+  line-height: 1.45;
+}
+html body .journey .why .gold {
+  min-height: 46px;
+}
+html body .journey .trust li {
+  padding: 11px 15px;
+}
+html body .journey .trust b {
+  font-size: 16px;
+}
+html body .journey .trust li span {
+  margin-top: 1px;
+  font-size: 13px;
+}
+html body .journey .proof > p,
+html body .journey .early p {
+  margin-top: 8px;
+  font-size: 16px;
+  line-height: 1.45;
+}
+html body .journey .screen-row {
+  grid-template-columns: repeat(3, 225px);
+  justify-content: space-evenly;
+  margin-top: 18px;
+}
+html body .journey .screen-row img {
+  border-width: 6px;
+  border-radius: 30px;
+}
+html body .journey .screen-row figcaption {
+  margin-top: 9px;
+  font-size: 14px;
+  line-height: 1.4;
+}
+html body .journey .screen-row b {
+  font-size: 16px;
+}
+html body .journey .early > div {
+  padding: 26px 30px;
+}
+html body .journey .early ul {
+  margin: 12px 0 16px;
+}
+html body .journey .early li {
+  margin: 6px 0;
+  font-size: 16px;
+}
+html body .journey .early-actions > * {
+  min-height: 46px;
+}
+html body .journey .related {
+  padding: 18px 0 26px;
+}
+html body .journey .related h2 {
+  margin-bottom: 10px;
+  font-size: 19px;
+}
+html body .journey .related a {
+  min-height: 38px;
+  padding: 0 13px;
+  font-size: 14px;
+}
+html body .journey .problems h3 {
+  font-size: 20px;
+}
+html body .journey .problems p {
+  font-size: 16px;
+  line-height: 1.45;
+}
+html body .journey .problems article {
+  gap: 5px 12px;
+  padding: 15px 0;
+}
+/* An id is needed: white.css darkens every b with one. */
+html body .journey #workflow li b {
+  color: #fff !important;
+}
+html body .journey .workflow summary {
+  font-size: 16.5px;
+  line-height: 1.3;
+}
+html body .journey .workflow details p {
+  margin-bottom: 12px;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html body .journey .close h2 {
+  margin-bottom: 14px;
+}
+html body .journey #pricing {
+  padding: 26px 0 14px;
+}
+html body .journey #pricing .price-intro {
+  margin-bottom: 14px;
+}
+html body .journey #pricing .plan-note {
+  margin-top: 6px;
+  padding-block: 8px 4px;
+}
+@media (min-width: 801px) {
+  html body .journey .scene {
+    padding-block: clamp(48px, 5vw, 78px);
+  }
+  html body .journey .chapter:is(.benefits, .workflow) {
+    min-height: min(68svh, 640px);
+    padding-block: 56px 46px;
+  }
+  html body .journey .chapter:is(.benefits, .workflow) h2 {
+    margin: 10px 0 18px;
+  }
+  html body .journey .close {
+    min-height: 400px;
+    padding-block: 38px;
+  }
+}
+@media (max-width: 800px) {
+  html body .journey .scene {
+    padding-bottom: 20px;
+  }
+  html body .journey h1 {
+    font-size: clamp(33px, 8.9vw, 50px);
+  }
+  html body .journey h1:lang(hi) {
+    font-size: clamp(29px, 7.6vw, 44px);
+  }
+  html body .journey .headline > p {
+    margin: 12px 0 16px;
+  }
+  html body .journey .showcase {
+    margin-top: 0;
+    padding-top: 18px;
+  }
+  html body .journey .moment {
+    min-height: 82px;
+  }
+  /* The three lower pictures. The opening one keeps its size. */
+  html body .journey .shape-band {
+    --stage-h: clamp(92px, min(20svh, 46vw), 200px);
+    margin-bottom: -8px;
+  }
+  html body .journey .why {
+    padding: 24px 0 18px;
+  }
+  html body .journey .why .why-cost {
+    font-size: 16px;
+  }
+  /* Without and with, side by side. */
+  html body .journey .why-pairs li {
+    grid-template: none / 1fr 1fr;
+    border-radius: 15px;
+  }
+  html body .journey .why-pairs p {
+    padding: 10px 12px;
+    font-size: 14.5px;
+  }
+  html body .journey .screen-row figure {
+    flex-basis: min(54vw, 225px);
+  }
+  html body .journey .early > div {
+    padding: 20px 18px;
+    border-radius: 19px;
+  }
+  html body .journey .early li {
+    font-size: 15px;
+  }
+  html body .journey .chapter:is(.benefits, .workflow) {
+    padding: 20px 0 14px;
+  }
+  html body .journey .chapter h2 {
+    margin: 6px 0 12px;
+  }
+  html body .journey .problems h3 {
+    font-size: 18px;
+  }
+  html body .journey .problems p {
+    font-size: 15px;
+  }
+  html body .journey .problems article {
+    padding: 12px 0;
+  }
+  html body .journey .workflow summary {
+    font-size: 15.5px;
+  }
+  html body .journey .close {
+    padding: 14px 20px 20px;
+  }
+  html body .journey #pricing .plan-card {
+    padding: 14px 15px;
+  }
+  html body .journey #pricing .plan-grid {
+    gap: 10px;
+  }
+  html body .journey #pricing .automation-prices {
+    margin-top: 10px;
+    padding: 14px;
+  }
+  /* Name and price on the left, button on the right, details below. */
+  html body .journey #pricing .automation-grid {
+    gap: 8px;
+    margin-top: 10px;
+  }
+  html body .journey #pricing .automation-item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 12px;
+    padding: 11px 12px;
+  }
+  html body .journey #pricing .automation-item strong {
+    grid-column: 1;
+    margin-top: 2px;
+    font-size: 19px;
+  }
+  html body .journey #pricing .automation-item p {
+    grid-column: 1 / -1;
+    margin: 5px 0 0;
+    font-size: 13.5px;
+  }
+  html body .journey #pricing .automation-item button {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin: 0;
+  }
+}

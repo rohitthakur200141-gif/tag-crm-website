@@ -24,12 +24,12 @@
 #siteFooter .foot-inner {
   width: min(1240px, 100% - 40px);
   margin: 0 auto;
-  padding: 72px 0 max(20px, env(safe-area-inset-bottom));
+  padding: 44px 0 max(14px, env(safe-area-inset-bottom));
 }
 #siteFooter .foot-grid {
   display: grid;
   grid-template-columns: 1.65fr 1fr 1fr 1.15fr 1.7fr;
-  gap: 40px 28px;
+  gap: 28px;
 }
 #siteFooter :is(p, h2, ul) {
   margin: 0;
@@ -56,7 +56,7 @@ html body #siteFooter a:is(:hover, :focus-visible) {
 }
 #siteFooter .foot-brand > a {
   display: block;
-  width: 168px;
+  width: 140px;
 }
 #siteFooter .foot-brand img {
   display: block;
@@ -68,13 +68,13 @@ html body #siteFooter a:is(:hover, :focus-visible) {
   display: block;
   width: 46px;
   height: 2px;
-  margin: 26px 0 18px;
+  margin: 14px 0 12px;
   background: #d4a853;
 }
 html body #siteFooter .foot-headline {
   margin-bottom: 8px;
   color: #fff !important;
-  font-size: 25px;
+  font-size: 21px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -85,7 +85,7 @@ html body #siteFooter .foot-headline {
 #siteFooter .foot-social {
   display: flex;
   gap: 10px;
-  margin: 20px 0 14px;
+  margin: 12px 0 10px;
 }
 html body #siteFooter .foot-social a {
   display: grid;
@@ -111,7 +111,7 @@ html body #siteFooter .foot-small {
   font-size: 13px;
 }
 html body #siteFooter h2 {
-  margin-bottom: 14px;
+  margin-bottom: 6px;
   color: #dcb161 !important;
   font-size: 13px;
   font-weight: 700;
@@ -125,12 +125,12 @@ html body #siteFooter h2 {
 #siteFooter .foot-links a {
   display: flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 34px;
 }
 #siteFooter .foot-find > div {
   display: flex;
   gap: 12px;
-  margin-top: 16px;
+  margin-top: 8px;
 }
 #siteFooter .foot-find > div > a {
   overflow-wrap: anywhere;
@@ -156,7 +156,7 @@ html body #siteFooter .foot-find b {
   text-transform: uppercase;
 }
 html body #siteFooter .foot-banner {
-  margin: 56px 0 0;
+  margin: 26px 0 0;
   color: #45434f !important;
   font-size: min(8.7vw, 116px);
   font-weight: 800;
@@ -178,8 +178,8 @@ html body #siteFooter .foot-banner {
   justify-content: space-between;
   gap: 12px;
   min-height: 44px;
-  margin-top: 26px;
-  padding-top: 14px;
+  margin-top: 12px;
+  padding-top: 10px;
   border-top: 1px solid #262626;
   color: #949494;
   font-size: 13px;
@@ -220,17 +220,21 @@ html body #siteFooter button {
 }
 @media (max-width: 760px) {
   #siteFooter .foot-inner {
-    padding-top: 48px;
+    padding-top: 30px;
   }
   #siteFooter .foot-grid {
     grid-template-columns: 1fr 1fr;
-    gap: 34px 20px;
+    gap: 20px;
   }
   #siteFooter :is(.foot-brand, .foot-find) {
     grid-column: 1 / -1;
     grid-row: auto;
   }
+  /* The long list on the left, the two short ones stacked on the right. */
+  #siteFooter .foot-brand + .foot-links {
+    grid-row: span 2;
+  }
   #siteFooter .foot-banner {
-    margin-top: 44px;
+    margin-top: 22px;
   }
 }

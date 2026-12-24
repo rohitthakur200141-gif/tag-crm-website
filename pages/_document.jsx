@@ -80,7 +80,7 @@ export default function Document(props) {
           ? ["policy", "guide", "footer"]
           : policy
             ? ["policy", "footer"]
-            : [...css, "white", "footer", "glass"]
+            : [...css, "white", "footer", "glass", "compact"]
         ).map((sheet) => (
           <link key={sheet} rel="stylesheet" href={"/" + sheet + ".css"} />
         ))}
