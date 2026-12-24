@@ -172,7 +172,8 @@ export default function Footer({ item, hi, children }) {
         <div className="foot-end">
           <span>© 2026 TaskAura Global</span>
           <p className="foot-banner" lang="en">
-            PUT AN <span>AURA</span> BEHIND
+            <span>PUT AN</span> <span className="foot-aura">AURA</span>{" "}
+            <span>BEHIND</span>
           </p>
           {children}
         </div>
