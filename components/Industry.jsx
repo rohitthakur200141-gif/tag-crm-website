@@ -1,6 +1,9 @@
 import Workflow from "./Workflow";
 import Brand from "./Brand";
 import Footer from "./Footer";
+import Why, { Related } from "./Why";
+import { Trust, Screens, Customers } from "./Proof";
+import { isHealth, guidePath } from "../content/groups.mjs";
 import Listen from "./Listen";
 import ThemePicker from "./ThemePicker";
 import { SUPPORT, APP_URL, LEAD_URL, signupUrl, loginUrl } from "../config";
@@ -84,7 +87,6 @@ export default function Industry({ item, hi }) {
     ["New enquiry", "Call notes", "Next action"],
     ["नई पूछताछ", "कॉल के नोट्स", "अगला कदम"],
   );
-  const health = ["healthcare", "doctors", "dermatologists"].includes(item.key);
 
   return (
     <>
@@ -109,8 +111,8 @@ export default function Industry({ item, hi }) {
               ) : (
                 cta
               )}
-              <a href="#benefits">
-                {t("How it helps", "फ़ायदे देखें")}{" "}
+              <a href="#why">
+                {t("Why you need it", "यह क्यों चाहिए")}{" "}
                 <Icon d="M12 3V21M5 14L12 21L19 14" />
               </a>
               <Listen item={item} hi={hi} />
@@ -164,7 +166,9 @@ export default function Industry({ item, hi }) {
           </div>
         </div>
       </section>
-      <Pricing item={item} hi={hi} />
+      <Trust item={item} hi={hi} />
+      <Why item={item} hi={hi} />
+      <Screens item={item} hi={hi} />
       <section
         className="shell benefits chapter"
         id="benefits"
@@ -196,7 +200,10 @@ export default function Industry({ item, hi }) {
           </div>
         </div>
       </section>
-      <Workflow item={item} hi={hi} health={health} />
+      <Workflow item={item} hi={hi} />
+      <Pricing item={item} hi={hi} />
+      <Customers item={item} hi={hi} />
+      <Related item={item} hi={hi} />
       <section className="shell close chapter" data-signal="phone">
         <div className="shape-band" data-shape="4" aria-hidden="true">
           <canvas />
@@ -222,6 +229,7 @@ export function LegalLinks({ hi, className = "legal-links" }) {
       role="navigation"
       aria-label={t("Policies", "नीतियाँ")}
     >
+      <a href={guidePath(hi)}>{t("Why a CRM?", "CRM क्यों?")}</a>
       <a href="/privacy">{t("Privacy", "प्राइवेसी")}</a>
       <a href="/terms">{t("Terms", "शर्तें")}</a>
       <a href="/refund">{t("Refunds", "रिफ़ंड")}</a>
@@ -233,7 +241,7 @@ export function LegalLinks({ hi, className = "legal-links" }) {
 export function IndustryFooter({ item, hi, paused, onMotion }) {
   const t = (en, hn) => (hi ? hn : en);
   const label = t("Request a demo", "डेमो माँगें");
-  const health = ["healthcare", "doctors", "dermatologists"].includes(item.key);
+  const health = isHealth(item.key);
   return (
     <>
       {" "}

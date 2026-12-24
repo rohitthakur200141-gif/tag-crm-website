@@ -474,7 +474,7 @@ h1:lang(hi) {
   }
   .scene {
     grid-template-columns: 100%;
-    padding: 44px 0 40px;
+    padding: 24px 0 40px;
     min-height: 0;
   }
   .headline {
@@ -497,7 +497,7 @@ h1:lang(hi) {
     line-height: 1.5;
   }
 
-  /* The opening picture has its own band above the example on narrow screens. */
+  /* On narrow screens the opening picture sits between the business name and the heading. */
   .journey {
     --stage-h: clamp(96px, min(29svh, 64vw), 308px);
   }
@@ -509,7 +509,10 @@ h1:lang(hi) {
   }
   .journey .showcase {
     min-height: auto;
-    padding-top: var(--stage-h);
+    padding-top: 26px;
+  }
+  .journey .headline .sector-name {
+    margin-bottom: calc(var(--stage-h) + 14px);
   }
   .journey .motion-track .stage {
     pointer-events: auto;

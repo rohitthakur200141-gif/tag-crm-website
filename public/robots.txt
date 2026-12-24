@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://tag-crm.rohitthakur200141.chatgpt.site/sitemap.xml
+Sitemap: https://thetagcrm.com/sitemap.xml

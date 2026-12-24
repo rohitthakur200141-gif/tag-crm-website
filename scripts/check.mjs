@@ -1,6 +1,8 @@
 import { readFileSync, existsSync } from "node:fs";
 import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
+import { groups, guidePath } from "../content/groups.mjs";
+import { reviews, logos } from "../content/proof.mjs";
 import { plans, teamBill, money, pricingPath } from "../pricing.mjs";
 assert.equal(money(plans.calling), "₹999");
 assert.equal(money(plans.team), "₹1,199");
@@ -41,13 +43,33 @@ function checkBrand(page, placements) {
   }
   assert(!page.includes('src="/tag-crm.webp"'));
 }
+const sitemap = read("out/sitemap.xml");
 const paths = new Set();
+// Only real customers who agreed. See content/proof.mjs.
+for (const x of [...reviews, ...logos])
+  assert(
+    x.name && (x.file || (x.company && x.text)) && /^\d{4}-\d\d-\d\d$/.test(x.permission),
+    "Review or logo without a name, text or permission date: " + (x.company || x.name),
+  );
+for (const l of logos) assert(existsSync("out" + l.file), l.file);
 for (const locale of ["en", "hi"]) {
   const data = JSON.parse(read("content/" + locale + "-industries.json"));
   const main = locale === "hi" ? "/hi/" : "/";
   const home = read("out" + main + "index.html");
-  assert.equal(data.length, 18);
-  assert.equal((home.match(/id="choice-/g) || []).length, 18);
+  const guide = read("out" + guidePath(locale === "hi") + ".html");
+  assert(guide.includes('<html lang="' + locale + '"') && guide.includes('id="siteFooter"'));
+  assert.equal((guide.match(/<h1[ >]/g) || []).length, 1);
+  assert(guide.includes("FAQPage") && sitemap.includes(guidePath(locale === "hi") + "</loc>"));
+  assert(home.includes('href="' + guidePath(locale === "hi") + '"'), "the first page links to the guide");
+  assert.equal(data.length, 30);
+  assert.deepEqual(
+    data.map((i) => i.key).sort(),
+    groups.flatMap((g) => g[2]).sort(),
+  );
+  // Search engines dislike pages that repeat each other, so the main words must differ on every page.
+  for (const field of ["title", "description", "path", "summary", "cost", "what"])
+    assert.equal(new Set(data.map((i) => i[field])).size, 30, field);
+  assert.equal((home.match(/id="choice-/g) || []).length, 30);
   assert(/id="entryGo"[^>]*disabled/.test(home));
   assert(!home.includes('class="motion-track"'));
   assert(home.includes('class="gate-layer"'));
@@ -96,7 +118,7 @@ for (const locale of ["en", "hi"]) {
         ["2", "3", "4"],
         path,
       );
-      assert(page.includes('id="pause"') && page.includes('href="#benefits"'));
+      assert(page.includes('id="pause"') && page.includes('href="#why"'));
       assert.deepEqual(
         Array.from(page.matchAll(/data-signal="([^"]+)"/g), (m) => m[1]),
         ["sphere", "cube", "growth", "clock", "phone"],
@@ -104,13 +126,14 @@ for (const locale of ["en", "hi"]) {
       );
       assert(
         page.includes('id="workflow"') &&
-          page.includes("data-sector=") &&
-          page.includes("tag-industry"),
+          page.includes("data-sector="),
       );
-      assert.equal((page.match(/<details[ >]/g) || []).length, 5);
+      assert.equal((page.match(/<details[ >]/g) || []).length, 9);
       assert(!page.includes("choice-"));
       assert(page.includes("₹1,199") && page.includes("₹999"));
       const comparePath = pricingPath(path);
+      const { key } = data.find((d) => d.path === path);
+      const shows = (list) => list.some((x) => !x.only?.length || x.only.includes(key));
       assert.equal(page.includes('class="listen"'), locale === "en", path);
       if (locale === "en") {
         const i = data.find((d) => d.path === path);
@@ -118,6 +141,7 @@ for (const locale of ["en", "hi"]) {
         const text = [
           i.opening + " " + i.emphasis,
           i.summary,
+          i.cost,
           ...i.issues.map((x) => x.join(" ")),
           i.notes,
           i.follow,
@@ -180,7 +204,20 @@ for (const locale of ["en", "hi"]) {
       assert(compare.includes(locale === "hi" ? "जल्द उपलब्ध" : "Coming soon"));
       const canonical = compare.match(/rel="canonical" href="([^"]+)"/)?.[1];
       assert(canonical?.endsWith(comparePath), comparePath);
-      assert(read("out/sitemap.xml").includes(comparePath + "</loc>"));
+      // The price pages stay out of search results: they are the same for every business.
+      assert(!sitemap.includes(comparePath + "</loc>"));
+      assert(compare.includes('content="noindex,follow"'), comparePath);
+      assert(page.includes('class="proof trust"') && page.includes('class="proof screens"'), path);
+      assert.equal(page.includes('class="proof reviews"'), shows(reviews), path);
+      assert.equal(page.includes('class="logos"'), shows(logos), path);
+      for (const [, shot] of page.matchAll(/src="(\/screens\/[^"]+)"/g)) assert(existsSync("out" + shot), shot);
+      assert(page.includes('id="why"') && page.includes('class="related"'), path);
+      const facts = JSON.parse(
+        page.match(/<script type="application\/ld\+json"[^>]*>([^<]+)</)[1],
+      )["@graph"];
+      assert.equal(facts.find((f) => f["@type"] === "FAQPage").mainEntity.length, 9);
+      assert(facts.some((f) => f["@type"] === "SoftwareApplication"));
+      assert(guide.includes('href="' + path + '"'), "guide links to " + path);
       assert(
         compare.includes('hrefLang="hi"') || compare.includes('hreflang="hi"'),
       );
@@ -195,14 +232,14 @@ for (const locale of ["en", "hi"]) {
       /(?:src|href)="(\/[^"]+\.(?:js|css|webp|svg))"/g,
     ))
       assert(existsSync("out" + decodeURIComponent(asset)), asset);
-    assert(read("out/sitemap.xml").includes(path + "</loc>"));
+    assert(sitemap.includes(path + "</loc>") && page.includes("index,follow,max"));
   }
 }
-assert.equal(paths.size, 38);
+assert.equal(paths.size, 62);
 assert(read("out/colours.html").includes("0;url=/"));
 assert(read("out/white.css").includes(".plan-card"));
 console.log(
-  "Verified English and Hindi selectors, 36 inline pricing sections, 36 legacy links, motion anchors and Team totals.",
+  "Verified English and Hindi selectors, 60 inline pricing sections, 60 price pages, motion anchors and Team totals.",
 );
 
 // The white theme must not recolour either half of the brand.

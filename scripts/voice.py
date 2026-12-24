@@ -24,6 +24,7 @@ def script(i):
     return [
         i["opening"] + " " + i["emphasis"],
         i["summary"],
+        i["cost"],
         *[a + " " + b for a, b in i["issues"]],
         i["notes"], i["follow"], i["review"],
         "Start your free trial, or request a demo.",

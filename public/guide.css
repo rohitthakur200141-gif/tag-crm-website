@@ -1,0 +1,145 @@
+/* The guide at /crm-for-business. Loads after policy.css. */
+.guide h1 {
+  font-size: clamp(38px, 9vw, 64px);
+  line-height: 1.06;
+  margin: 44px 0 18px;
+}
+.guide h1 i {
+  display: block;
+  color: #1c54c0;
+}
+.guide h2 {
+  font-size: clamp(26px, 5.6vw, 34px);
+  line-height: 1.2;
+  letter-spacing: -0.025em;
+  margin: 58px 0 14px;
+}
+.guide :is(h1, h2, h3):lang(hi) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+.guide h3 {
+  font-size: 18px;
+  line-height: 1.35;
+  margin: 0;
+}
+.guide-intro {
+  font-size: 19px;
+}
+.guide .guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 24px;
+  margin-top: 24px;
+}
+.guide .guide-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 52px;
+  padding: 0 26px;
+  border-radius: 99px;
+  background: #1f58cf;
+  color: #fff;
+  font-weight: 600;
+  text-decoration: none;
+}
+.guide .guide-button:hover {
+  background: #1746ab;
+}
+.guide .guide-signs {
+  list-style: none;
+  padding: 0;
+}
+.guide .guide-signs li {
+  margin: 10px 0;
+  padding: 13px 16px 13px 44px;
+  border-radius: 14px;
+  background: #fff3f2;
+  position: relative;
+}
+.guide .guide-signs li::before {
+  content: "✕";
+  position: absolute;
+  left: 17px;
+  color: #b42318;
+  font-weight: 700;
+}
+.guide-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 12px;
+}
+.guide-cards > div {
+  padding: 18px;
+  border: 1px solid #d9e3f2;
+  border-radius: 16px;
+}
+.guide table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+}
+.guide :is(th, td) {
+  padding: 12px 8px;
+  border-bottom: 1px solid #d9e3f2;
+  text-align: left;
+  vertical-align: top;
+  width: 33%;
+}
+.guide thead th {
+  font-size: 14px;
+}
+.guide td:last-child {
+  background: #eef9f2;
+  color: #14603a;
+  font-weight: 600;
+}
+.guide-group {
+  margin: 20px 0;
+}
+.guide-group > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.guide-group a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #cad7eb;
+  border-radius: 99px;
+  font-size: 15px;
+  text-decoration: none;
+}
+.guide-group a:hover {
+  background: #eef4ff;
+}
+.guide details {
+  border-bottom: 1px solid #d9e3f2;
+}
+.guide summary {
+  padding: 15px 0;
+  font-weight: 600;
+  cursor: pointer;
+}
+.guide details p {
+  margin: 0 0 16px;
+}
+.guide-end {
+  margin: 64px 0 0;
+  padding: 30px 24px;
+  border-radius: 22px;
+  background: #eef4ff;
+  text-align: center;
+}
+.guide-end h2 {
+  margin-top: 0;
+}
+.guide-end .guide-button {
+  margin-top: 14px;
+}

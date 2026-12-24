@@ -27,6 +27,18 @@ const assignment = {
   interiors: ["Assign briefs to designers", "ब्रीफ़ डिज़ाइनर को सौंपें"],
   recruitment: ["Assign candidates to recruiters", "उम्मीदवार रिक्रूटर को सौंपें"],
   solar: ["Assign site surveys to reps", "साइट सर्वे टीम को सौंपें"],
+  dentists: ["Assign recall calls to staff", "मरीज़ों की कॉल स्टाफ़ को सौंपें"],
+  orthopedists: ["Assign callbacks to reception", "कॉल बैक रिसेप्शन को सौंपें"],
+  nephrologists: ["Assign slot requests to staff", "स्लॉट की माँग स्टाफ़ को सौंपें"],
+  hospitals: ["Assign enquiries to coordinators", "पूछताछ कोऑर्डिनेटर को सौंपें"],
+  physiotherapy: ["Assign visits to therapists", "विज़िट थेरेपिस्ट को सौंपें"],
+  schools: ["Assign parents to counsellors", "पूछताछ काउंसलर को सौंपें"],
+  coaching: ["Assign students to counsellors", "छात्र काउंसलर को सौंपें"],
+  lawyers: ["Assign callbacks to your office", "कॉल बैक ऑफ़िस को सौंपें"],
+  accountants: ["Assign clients to your juniors", "क्लाइंट जूनियर को सौंपें"],
+  salons: ["Assign customers to staff", "ग्राहक स्टाफ़ को सौंपें"],
+  events: ["Assign event dates to planners", "इवेंट प्लानर को सौंपें"],
+  manufacturing: ["Assign buyers to salespeople", "खरीदार सेल्स टीम को सौंपें"],
   other: ["Assign leads to callers", "लीड कॉलर को सौंपें"],
 };
 
@@ -104,8 +116,14 @@ function TeamTotal({ users, setUsers, hi, yearly }) {
           <b>{money(total)}</b>
           <span>
             {yearly
-              ? t("per year for " + users + " users", users + " यूज़र का सालाना कुल")
-              : t("per month for " + users + " users", users + " यूज़र का मासिक कुल")}
+              ? t(
+                  "per year for " + users + " users",
+                  users + " यूज़र का सालाना कुल",
+                )
+              : t(
+                  "per month for " + users + " users",
+                  users + " यूज़र का मासिक कुल",
+                )}
           </span>
         </output>
       </div>

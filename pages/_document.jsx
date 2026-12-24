@@ -26,12 +26,8 @@ const tokens =
 const bootstrap = `(function(){
   const colours=${JSON.stringify(Object.fromEntries(THEMES.map((t) => [t.id, t.shades[0]])))};
   const root=document.documentElement;
-  if(root.dataset.sector){
-    let admitted=history.state?.tagIndustry===root.dataset.sector;
-    try{admitted=admitted||sessionStorage.getItem("tag-industry")===root.dataset.sector;}catch{}
-    if(admitted)root.dataset.admitted="true";
-    else root.dataset.page="home";
-  }
+  // Someone who opens an industry page, for example from Google, sees that page straight away.
+  if(root.dataset.sector) root.dataset.admitted="true";
   window.setTagTheme=function(id){
     if(Object.hasOwn(colours,id)) root.dataset.theme=id;
     else delete root.dataset.theme;
@@ -50,6 +46,7 @@ export default function Document(props) {
   const policy = ["/privacy", "/terms", "/refund", "/contact"].includes(
     props.__NEXT_DATA__.page,
   );
+  const guide = props.__NEXT_DATA__.page.endsWith("/crm-for-business");
   const css = compare
     ? ["style", "themes", "compare"]
     : ["style", "industry", "themes", "welcome", "flight", "pricing"];
@@ -58,7 +55,13 @@ export default function Document(props) {
     <Html
       lang={lang}
       data-page={
-        policy ? "policy" : compare ? "compare" : item ? "industry" : "home"
+        policy || guide
+          ? "policy"
+          : compare
+            ? "compare"
+            : item
+              ? "industry"
+              : "home"
       }
       data-sector={item?.key}
     >
@@ -70,12 +73,14 @@ export default function Document(props) {
               tokens + "html{background:" + "#ffffff" + ";color-scheme:light}",
           }}
         />
-        {!compare && !policy && (
+        {!compare && !policy && !guide && (
           <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
         )}
-        {(policy
-          ? ["policy", "footer"]
-          : [...css, "white", "footer", "glass"]
+        {(guide
+          ? ["policy", "guide", "footer"]
+          : policy
+            ? ["policy", "footer"]
+            : [...css, "white", "footer", "glass"]
         ).map((sheet) => (
           <link key={sheet} rel="stylesheet" href={"/" + sheet + ".css"} />
         ))}

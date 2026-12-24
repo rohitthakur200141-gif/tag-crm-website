@@ -270,7 +270,11 @@ export function createParticles() {
       journey.style.setProperty("--nav-h", bar + "px");
       const narrow = layout.matches;
       const first = example.getBoundingClientRect();
-      const origin = first.top - journey.getBoundingClientRect().top;
+      // On a phone the picture starts right under the business name.
+      const origin =
+        (narrow
+          ? $(".headline .sector-name").getBoundingClientRect().bottom
+          : first.top) - journey.getBoundingClientRect().top;
       journey.style.setProperty("--origin-y", origin + "px");
       const h = stage.clientHeight;
       const side = orb.clientWidth;
@@ -373,7 +377,7 @@ export function createParticles() {
       const blend = smooth((phase - 0.21) / 0.59);
       // On a phone the opening picture only turns from the sphere into the cube.
       const progress = narrow
-        ? smooth((window.scrollY / max(1, origin) - 0.35) / 0.5)
+        ? smooth((window.scrollY / max(1, origin + h) - 0.12) / 0.45)
         : index + blend;
       goal = Math.round(progress);
       if (!playing || !last) form = goal;

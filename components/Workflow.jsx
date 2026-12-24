@@ -1,9 +1,23 @@
 import { APP_URL, signupUrl } from "../config";
+import { plans, money } from "../pricing.mjs";
+import { isHealth } from "../content/groups.mjs";
 
-export default function Workflow({ item, hi, health }) {
+// The questions on the page. The same list goes into the structured data for search engines.
+export function questions(item, hi) {
   const t = (en, hn) => (hi ? hn : en);
-  const property = item.key === "real-estate";
-  const rows = [
+  const property = item.key === "real-estate",
+    health = isHealth(item.key);
+  const Name = item.heading;
+  const price = [money(plans.calling), money(plans.team)];
+  return [
+    [
+      t(
+        "What is " + (/^[AEIO]/.test(Name) ? "an " : "a ") + Name + "?",
+        Name + " क्या है?",
+      ),
+      item.what,
+    ],
+    item.ask,
     [
       t(
         property
@@ -66,7 +80,40 @@ export default function Workflow({ item, hi, health }) {
         "लैपटॉप, iPhone या Android फ़ोन के ब्राउज़र में TAG CRM खोलें। मोबाइल पर अपने सिम से कॉल करें, नतीजा दर्ज करें और अगली कॉल का रिमाइंडर रखें। हर सदस्य की अलग लॉगिन से पता चलता है कि पिछली कॉल किसने की।",
       ),
     ],
+    [
+      t(
+        "Can’t I just use Excel or WhatsApp?",
+        "क्या Excel या WhatsApp से काम नहीं चलेगा?",
+      ),
+      t(
+        "You can, until you get busy. Excel won’t remind you to call, and a WhatsApp chat is on one person’s phone. A CRM brings the right name to the top of the list on the right day. You can upload your Excel list, so nothing is lost.",
+        "चलेगा, जब तक आप व्यस्त नहीं होते। Excel कॉल की याद नहीं दिलाता और WhatsApp की चैट एक ही फ़ोन में रहती है। CRM सही दिन सही नाम सामने लाता है। अपनी Excel सूची भी अपलोड कर सकते हैं।",
+      ),
+    ],
+    [
+      t("How much does TAG CRM cost?", "TAG CRM की कीमत कितनी है?"),
+      t(
+        price[0] +
+          " a month for one person, or " +
+          price[1] +
+          " per person per month for a team. Paying yearly costs less. The first " +
+          plans.trialDays +
+          " days are free with every Team feature, and you don’t need a card.",
+        "एक व्यक्ति के लिए " +
+          price[0] +
+          " प्रति माह, टीम के लिए " +
+          price[1] +
+          " प्रति व्यक्ति प्रति माह। सालाना भुगतान सस्ता है। पहले " +
+          plans.trialDays +
+          " दिन Team के सभी फ़ीचर मुफ़्त हैं और कार्ड नहीं चाहिए।",
+      ),
+    ],
   ];
+}
+
+export default function Workflow({ item, hi }) {
+  const t = (en, hn) => (hi ? hn : en);
+  const rows = questions(item, hi);
   return (
     <section
       className="shell workflow chapter"

@@ -1,6 +1,5 @@
 export const ORIGIN = (
-  process.env.NEXT_PUBLIC_SITE_URL ||
-  "https://thetagcrm.com"
+  process.env.NEXT_PUBLIC_SITE_URL || "https://thetagcrm.com"
 ).replace(/\/$/, "");
 export const SUPPORT =
   process.env.NEXT_PUBLIC_SUPPORT_EMAIL || "rohitsingh@taskauraglobal.com";
@@ -31,7 +30,10 @@ export const THEMES = [
 export const DEFAULT_THEME = "cherry";
 
 // The CRM: "Start free trial" and "Sign in" go here. Blank = those buttons open the enquiry form instead.
-export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "").replace(/\/+$/, "");
+export const APP_URL = (process.env.NEXT_PUBLIC_APP_URL || "").replace(
+  /\/+$/,
+  "",
+);
 // Where demo requests go: the address of a "Website form" lead source in your own TAG CRM
 // (Lead sources → Website form → "/api/in/…"). Blank = the form prepares an email draft instead.
 export const LEAD_URL = process.env.NEXT_PUBLIC_LEAD_URL || "";
@@ -55,6 +57,18 @@ const CRM_INDUSTRY = {
   interiors: "interiors",
   recruitment: "recruitment",
   solar: "solar",
+  dentists: "healthcare",
+  orthopedists: "healthcare",
+  nephrologists: "healthcare",
+  hospitals: "healthcare",
+  physiotherapy: "healthcare",
+  schools: "education",
+  coaching: "education",
+  lawyers: "other",
+  accountants: "other",
+  salons: "other",
+  events: "other",
+  manufacturing: "other",
   other: "other",
 };
 export const signupUrl = (key, hi) =>

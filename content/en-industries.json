@@ -6,10 +6,32 @@
     "path": "/real-estate-crm",
     "icon": "M3 21V5L14 2V21M14 9H21V21M2 21H22M7 8H9M7 12H9M7 16H9",
     "heading": "Real Estate CRM",
+    "title": "Real Estate CRM Software for Agents and Builders",
     "opening": "The buyer came on Saturday.",
     "emphasis": "You called on Monday.",
-    "summary": "TAG CRM gives each buyer an agent, a viewing time and a next call, so a weekend enquiry doesn’t sit untouched.",
-    "description": "TAG CRM gives each buyer an agent, a viewing time and a next call, so a weekend enquiry doesn’t sit untouched. Explore an example and request a demo.",
+    "summary": "Every buyer you forget to call buys from someone else. TAG CRM gives each enquiry an agent, a site visit and a next call, so no buyer goes cold.",
+    "description": "Real Estate CRM for real estate agents and builders. Every buyer you forget to call buys from someone else. TAG CRM gives each enquiry an agent, a site visit and a next call, so no buyer goes cold.",
+    "who": "real estate agents and builders",
+    "cost": "You pay for portals, hoardings and ads to make the phone ring. Then the buyer’s number sits in a notebook, nobody calls until Monday, and another broker shows them a flat on Sunday. The commission is gone, and you never even see it happen.",
+    "pairs": [
+      [
+        "Buyer numbers spread across WhatsApp, diaries and three agents’ phones",
+        "Every buyer in one list, with budget, area and shortlisted flats"
+      ],
+      [
+        "Nobody knows who was called after the site visit",
+        "Each visit has a next call date and an agent responsible for it"
+      ],
+      [
+        "An agent leaves and takes the buyers along",
+        "Buyer history stays with your company"
+      ]
+    ],
+    "what": "A real estate CRM is software that keeps every property buyer, call, site visit and follow-up in one place. Brokers, property dealers, channel partners and builders use it as real estate lead management software, so an enquiry gets a call instead of getting lost.",
+    "ask": [
+      "Which CRM is best for real estate agents in India?",
+      "The best one is the one your agents will open every day. Look for fast calling from a phone, site visit reminders, lead sharing between agents and a price in rupees. TAG CRM has all four, and you can test it with your own buyers for 5 days before paying."
+    ],
     "example": "Site visit requested",
     "steps": [
       "Asked about a two-bedroom flat near the metro.",
@@ -47,10 +69,32 @@
     "path": "/saas-crm",
     "icon": "M2 5H22V19H2ZM2 9H22M6 7H6.1M11 12L8 14L11 16M14 12L17 14L14 16",
     "heading": "SaaS CRM",
+    "title": "SaaS CRM: Turn Trials and Demos into Customers",
     "opening": "They started a trial.",
     "emphasis": "Nobody booked the demo.",
-    "summary": "TAG CRM connects trial signups, demo notes and renewal dates so your team can follow up before access expires.",
-    "description": "TAG CRM connects trial signups, demo notes and renewal dates so your team can follow up before access expires. Explore an example and request a demo.",
+    "summary": "A trial user who hears nothing leaves without a word. TAG CRM puts every signup, demo and renewal in front of a rep before it is too late.",
+    "description": "SaaS CRM for SaaS companies. A trial user who hears nothing leaves without a word. TAG CRM puts every signup, demo and renewal in front of a rep before it is too late. 5 days free.",
+    "who": "SaaS companies",
+    "cost": "You spent money to get that signup. They hit one small problem on day two, nobody called, and the trial ran out in silence. You didn’t lose to a better product. You lost to a missing phone call.",
+    "pairs": [
+      [
+        "Trial signups pile up in an inbox",
+        "Each signup gets an owner and a first call"
+      ],
+      [
+        "Demo notes live in one rep’s head",
+        "The next call starts from what the user asked for"
+      ],
+      [
+        "You find out about a renewal after they cancel",
+        "Renewal calls are scheduled weeks ahead"
+      ]
+    ],
+    "what": "A SaaS CRM tracks each account from trial signup to demo, payment and renewal. Software companies use it as a sales CRM for startups and B2B SaaS teams, so reps know which trial to call today.",
+    "ask": [
+      "When does a SaaS startup need a CRM?",
+      "As soon as you can’t name every open trial from memory. For most teams that is around the first twenty or thirty active trials. Before that a sheet is enough. After that, people slip through without anyone noticing."
+    ],
     "example": "Trial user needs a demo",
     "steps": [
       "Started a trial for a five-person team.",
@@ -88,10 +132,32 @@
     "path": "/education-crm",
     "icon": "M2 9L12 4L22 9L12 14ZM6 11V17Q12 21 18 17V11M22 9V16",
     "heading": "Education CRM",
+    "title": "Education CRM for Admissions and Student Enquiries",
     "opening": "Admissions closed.",
     "emphasis": "Their question was still open.",
-    "summary": "TAG CRM keeps course enquiries, counselling calls and deadlines together so advisers know which applicants need a reply today.",
-    "description": "TAG CRM keeps course enquiries, counselling calls and deadlines together so advisers know which applicants need a reply today. See the interactive example.",
+    "summary": "Students don’t wait. They join whoever answers first. TAG CRM shows your counsellors who needs a call today, before the seat goes to another college.",
+    "description": "Education CRM for colleges and education consultants. Students don’t wait. They join whoever answers first.",
+    "who": "colleges and education consultants",
+    "cost": "A student fills in five forms in one evening. The college that calls next morning starts the relationship. The one that calls next week hears, “I’ve already taken admission.” An empty seat costs you the fee for the whole course.",
+    "pairs": [
+      [
+        "Enquiry forms sit in a file until someone has time",
+        "Every enquiry goes to a counsellor the same day"
+      ],
+      [
+        "Two counsellors call the same student, and nobody calls the next one",
+        "One student, one counsellor, one history"
+      ],
+      [
+        "You learn which seats are empty after admissions close",
+        "Pending follow-ups are visible while there is still time"
+      ]
+    ],
+    "what": "An education CRM is admission management software. It keeps student enquiries, counselling calls, documents and deadlines together. Colleges, universities, training centres and overseas education consultants use it to follow up with every applicant.",
+    "ask": [
+      "How does a CRM increase admissions?",
+      "It doesn’t bring new students by itself. It stops you from losing the ones who already asked. Every enquiry gets a call, a second call and a reminder before the deadline, and the head can see which counsellor is falling behind."
+    ],
     "example": "Counselling requested",
     "steps": [
       "Asked about the next weekend batch.",
@@ -129,10 +195,32 @@
     "path": "/insurance-crm",
     "icon": "M12 2L21 6V12Q20 19 12 22Q4 19 3 12V6ZM8 12L11 15L16 9",
     "heading": "Insurance CRM",
+    "title": "Insurance CRM for Agents: Never Miss a Renewal",
     "opening": "The policy expired.",
     "emphasis": "The reminder came later.",
-    "summary": "TAG CRM keeps renewal dates, call permissions and quotes together so agents can reach clients while they still have time to decide.",
-    "description": "TAG CRM keeps renewal dates, call permissions and quotes together so agents can reach clients while they still have time to decide. Request a demo today.",
+    "summary": "One forgotten renewal and your client belongs to another agent. TAG CRM reminds you before the policy ends, not after.",
+    "description": "Insurance CRM for insurance agents and agencies. One forgotten renewal and your client belongs to another agent. TAG CRM reminds you before the policy ends, not after. 5 days free.",
+    "who": "insurance agents and agencies",
+    "cost": "You worked for months to win that client. The policy expired on a Tuesday, you remembered on Friday, and someone else had already sent a quote. You lost this year’s commission and every year after it.",
+    "pairs": [
+      [
+        "Renewal dates hidden in an old Excel sheet",
+        "A reminder comes up before each policy expires"
+      ],
+      [
+        "The client repeats the same details at every call",
+        "Policy, family and past quotes are open while you talk"
+      ],
+      [
+        "A quote is sent and then forgotten",
+        "Every quote has a follow-up date"
+      ]
+    ],
+    "what": "An insurance CRM keeps clients, policies, quotes and renewal dates in one place. Life, health and motor insurance agents, brokers and agencies use it as policy renewal reminder software and to follow up on new leads.",
+    "ask": [
+      "Can an insurance agent use a CRM alone?",
+      "Yes. The Calling plan is made for one person. You get your own call list, notes, client history and renewal reminders on your phone, without needing a team or an office computer."
+    ],
     "example": "Renewal due",
     "steps": [
       "A policy renewal is due next month.",
@@ -170,10 +258,32 @@
     "path": "/loan-crm",
     "icon": "M2 9L12 3L22 9ZM5 12V18M10 12V18M14 12V18M19 12V18M2 21H22",
     "heading": "Loan CRM",
+    "title": "Loan CRM Software for DSAs and Finance Companies",
     "opening": "One document was missing.",
     "emphasis": "The whole file stalled.",
-    "summary": "TAG CRM gives loan teams a shared checklist, an owner and a review date for each application so borrowers know what comes next.",
-    "description": "TAG CRM gives loan teams a shared checklist, an owner and a review date for each application so borrowers know what comes next. Request a demo today.",
+    "summary": "A borrower who waits three days takes the loan from someone else. TAG CRM shows which file is stuck, why, and who has to call.",
+    "description": "Loan CRM for loan agents and finance companies. A borrower who waits three days takes the loan from someone else. TAG CRM shows which file is stuck, why, and who has to call. 5 days free.",
+    "who": "loan agents and finance companies",
+    "cost": "The borrower was ready. One bank statement was missing, nobody asked for it, and the file sat for a week. By the time you called, another DSA had the loan approved. All that work, and no payout.",
+    "pairs": [
+      [
+        "Nobody knows which document is pending",
+        "The missing document is written on the file"
+      ],
+      [
+        "Borrowers call you to ask about their status",
+        "You call them first, on a fixed date"
+      ],
+      [
+        "Files get stuck quietly",
+        "Overdue files show up in today’s list"
+      ]
+    ],
+    "what": "A loan CRM tracks each borrower from enquiry to documents, approval and disbursal. DSAs, loan agents, NBFCs and finance companies use it as loan lead management software for home, personal and business loans.",
+    "ask": [
+      "What should a DSA look for in a CRM?",
+      "Quick calling, a clear stage for each file, reminders for pending documents, and a way to share leads between callers. Reports by caller matter too, because you need to know who is working the files and who is not."
+    ],
     "example": "File review due",
     "steps": [
       "Asked about a home loan estimate.",
@@ -211,10 +321,32 @@
     "path": "/agency-crm",
     "icon": "M3 7H21V20H3ZM8 7V4H16V7M3 11L12 14L21 11M12 12V16",
     "heading": "Agency CRM",
+    "title": "Agency CRM: Follow Up on Proposals and Win Clients",
     "opening": "Proposal sent.",
     "emphasis": "Three weeks of silence.",
-    "summary": "TAG CRM ties each proposal to the brief, the decision maker and a review date so your team has a reason to call back.",
-    "description": "TAG CRM ties each proposal to the brief, the decision maker and a review date so your team has a reason to call back. See the interactive example.",
+    "summary": "You sent the proposal and waited. They signed with the agency that called. TAG CRM makes sure every proposal gets a follow-up.",
+    "description": "Agency CRM for marketing and creative agencies. You sent the proposal and waited. They signed with the agency that called. TAG CRM makes sure every proposal gets a follow-up. 5 days free.",
+    "who": "marketing and creative agencies",
+    "cost": "Your team spent four days on that pitch. Then everyone got busy with client work, nobody called back, and the brand took silence as a lack of interest. Your best work lost to an average agency with better follow-up.",
+    "pairs": [
+      [
+        "Proposals go out and disappear",
+        "Every proposal has a review call on the calendar"
+      ],
+      [
+        "The brief is lost between sales and the team",
+        "The brief, budget and decision maker stay together"
+      ],
+      [
+        "New business stops whenever you get busy",
+        "The call list keeps going, even in a full week"
+      ]
+    ],
+    "what": "An agency CRM keeps prospects, briefs, proposals and follow-ups in one place. Digital marketing, advertising, design and branding agencies use it to manage their own sales pipeline, not only their clients’ campaigns.",
+    "ask": [
+      "Why do agencies lose clients after sending a proposal?",
+      "Usually because the next step was never agreed. The client gets busy, the agency doesn’t want to push, and three weeks pass. A CRM fixes a call date on the day you send the proposal, so following up feels normal."
+    ],
     "example": "Proposal review",
     "steps": [
       "Requested a brand identity proposal.",
@@ -252,10 +384,32 @@
     "path": "/clinic-crm",
     "icon": "M8.5 3H15.5V8.5H21V15.5H15.5V21H8.5V15.5H3V8.5H8.5Z",
     "heading": "Clinic CRM",
+    "title": "Clinic CRM: Stop Losing Patients to Missed Calls",
     "opening": "The phone rang twice.",
     "emphasis": "The slot stayed empty.",
-    "summary": "TAG CRM helps reception teams organise appointment requests, confirmations and cancellations as staff change shifts.",
-    "description": "TAG CRM helps reception teams organise appointment requests, confirmations and cancellations as staff change shifts. See the interactive example.",
+    "summary": "A patient who can’t reach you books with the next clinic. TAG CRM turns every missed call and booking request into a call back.",
+    "description": "Clinic CRM for clinics. A patient who can’t reach you books with the next clinic. TAG CRM turns every missed call and booking request into a call back. 5 days free.",
+    "who": "clinics",
+    "cost": "The phone rings while reception is busy with someone at the desk. The patient hangs up and calls the next clinic on Google. You paid for that call with rent, ads and years of reputation, and your day still has empty slots.",
+    "pairs": [
+      [
+        "Missed calls are forgotten by evening",
+        "Every missed enquiry goes on a callback list"
+      ],
+      [
+        "The next shift doesn’t know who is waiting",
+        "Any receptionist can see which calls are due"
+      ],
+      [
+        "Patients forget their appointment",
+        "Confirmation calls are planned the day before"
+      ]
+    ],
+    "what": "A clinic CRM manages appointment enquiries, callbacks and reminders for the front desk. It works beside your clinic management software. Medical records stay in your medical system, and the CRM looks after the calls.",
+    "ask": [
+      "What is the difference between a clinic CRM and clinic management software?",
+      "Clinic management software handles prescriptions, billing and records after the patient arrives. A clinic CRM works before that. It makes sure the person who called gets a reply, a booking and a reminder. Many clinics need both."
+    ],
     "example": "Appointment requested",
     "steps": [
       "A new appointment request arrived.",
@@ -293,10 +447,32 @@
     "path": "/doctor-crm",
     "icon": "M4 4V9A5 5 0 0 0 14 9V4M4 4H6M12 4H14M9 14V16A5 5 0 0 0 19 16V12M19 8A2 2 0 1 0 19 12A2 2 0 1 0 19 8",
     "heading": "CRM for Doctors",
+    "title": "CRM for Doctors: Every Patient Enquiry Gets a Reply",
     "opening": "You were in consultation.",
     "emphasis": "Their call went unanswered.",
-    "summary": "TAG CRM gives your practice a callback list for missed appointment enquiries so your staff can respond while you see patients.",
-    "description": "TAG CRM gives your practice a callback list for missed appointment enquiries so your staff can respond while you see patients. See the interactive example.",
+    "summary": "While you treat one patient, two more hang up. TAG CRM gives your staff a list of who to call back, so your practice stops losing them.",
+    "description": "CRM for Doctors. While you treat one patient, two more hang up. TAG CRM gives your staff a list of who to call back, so your practice stops losing them. 5 days free.",
+    "who": "doctors",
+    "cost": "You are in consultation and can’t pick up. Nobody writes the number down. The patient thinks your clinic doesn’t care and books somewhere else. Good doctors lose patients every day, not because of their treatment but because of an unanswered phone.",
+    "pairs": [
+      [
+        "Missed calls stay on a phone nobody checks",
+        "Your staff see one list of people to call back"
+      ],
+      [
+        "Follow-up visits depend on the patient’s memory",
+        "A reminder call is set before they leave"
+      ],
+      [
+        "You can’t tell if reception called anyone",
+        "You see who was called, when and what they said"
+      ]
+    ],
+    "what": "A CRM for doctors keeps appointment enquiries, callbacks and follow-up reminders in one list. General physicians, consultants and specialists with their own practice use it so the front desk replies to everyone, even on a full day.",
+    "ask": [
+      "Does a small practice with one doctor need a CRM?",
+      "If you miss even two or three calls a day, yes. One staff member with a phone can run it. The Calling plan is made for exactly that, and it needs no new equipment."
+    ],
     "example": "Missed appointment call",
     "steps": [
       "A booking call came in during a consultation.",
@@ -334,10 +510,32 @@
     "path": "/dermatology-crm",
     "icon": "M16 5A8 8 0 1 0 18 16M16 3V11M12 7H20M20 11V15M18 13H22M6 12H8M9 16H12",
     "heading": "Dermatology CRM",
+    "title": "Dermatology CRM for Skin Clinics and Dermatologists",
     "opening": "They asked for a consultation.",
     "emphasis": "The message got buried.",
-    "summary": "TAG CRM helps dermatology practices follow consultation enquiries from the first message to a confirmed appointment.",
-    "description": "TAG CRM helps dermatology practices follow consultation enquiries from the first message to a confirmed appointment. See the interactive example.",
+    "summary": "Skin patients compare three clinics and pick the one that replies first. TAG CRM makes sure that clinic is yours.",
+    "description": "Dermatology CRM for dermatologists and skin clinics. Skin patients compare three clinics and pick the one that replies first. TAG CRM makes sure that clinic is yours. 5 days free.",
+    "who": "dermatologists and skin clinics",
+    "cost": "Someone asks about acne or laser treatment at 10 at night on Instagram. By the time your team sees it, two other clinics have replied and one has booked them. You paid for the ad. They got the patient.",
+    "pairs": [
+      [
+        "Instagram and WhatsApp enquiries get buried",
+        "Each enquiry becomes a name on the call list"
+      ],
+      [
+        "Patients stop halfway through their sessions",
+        "The next session has a reminder call"
+      ],
+      [
+        "Price questions get a number and nothing else",
+        "Every price enquiry gets a follow-up call"
+      ]
+    ],
+    "what": "A dermatology CRM helps skin clinics follow up on consultation enquiries for skin, hair, laser and cosmetic treatments. It tracks who asked, what they asked about and when to call. Photos and medical notes belong in your medical system.",
+    "ask": [
+      "How can a skin clinic get more patients from the same ads?",
+      "Call every enquiry the same day, then call again if they don’t answer. Many clinics try once and stop. A CRM keeps the person on the list until they book or say no, so the ad money you already spent brings more visits."
+    ],
     "example": "Consultation request",
     "steps": [
       "An evening message asks for a first consultation.",
@@ -375,10 +573,32 @@
     "path": "/social-media-agency-crm",
     "icon": "M4 13H9L19 18V3L9 8H4Q2 8 2 10.5T4 13ZM5 13L7 20H11L9 13M9 8V13M22 9V12",
     "heading": "Social Media Agency CRM",
+    "title": "CRM for Social Media Agencies and Freelancers",
     "opening": "Your ads brought in leads.",
     "emphasis": "Your team lost the thread.",
-    "summary": "TAG CRM puts campaign enquiries, package proposals and retainer renewals in one place so your own prospects get a reply.",
-    "description": "TAG CRM puts campaign enquiries, package proposals and retainer renewals in one place so your own prospects get a reply. See the interactive example.",
+    "summary": "You bring leads for every client except yourself. TAG CRM follows up with your own prospects, so your next retainer doesn’t slip away.",
+    "description": "Social Media Agency CRM for social media agencies. You bring leads for every client except yourself. TAG CRM follows up with your own prospects, so your next retainer doesn’t slip away. 5 days free.",
+    "who": "social media agencies",
+    "cost": "A brand messages you asking for a package. You are busy finishing someone else’s reels and reply after two days. They have already paid another agency. At the end of the month one client leaves and there is nobody to take their place.",
+    "pairs": [
+      [
+        "Brand enquiries are lost in Instagram DMs",
+        "Every enquiry is saved with a next call"
+      ],
+      [
+        "Package prices are sent, then silence",
+        "A follow-up date is set with every quote"
+      ],
+      [
+        "Retainers end as a surprise",
+        "You call before the month runs out"
+      ]
+    ],
+    "what": "A social media agency CRM keeps brand enquiries, package quotes and retainer renewals in one place. Social media managers, influencer agencies and freelancers use it to run their own sales with the same care they give clients.",
+    "ask": [
+      "Can a freelancer or small agency afford a CRM?",
+      "Compare it with one lost client. The Calling plan costs less than what most freelancers charge for a single reel. If it saves one retainer in a year, it has paid for itself."
+    ],
     "example": "Package enquiry",
     "steps": [
       "Asked about monthly social media packages.",
@@ -416,10 +636,32 @@
     "path": "/it-services-crm",
     "icon": "M4 4H20V16H4ZM2 20H22M10 8L8 10L10 12M14 8L16 10L14 12",
     "heading": "IT Services CRM",
+    "title": "CRM for IT Companies and Software Agencies",
     "opening": "The requirements changed.",
     "emphasis": "The quote didn’t.",
-    "summary": "TAG CRM keeps scope decisions, proposals and payment milestones together so your team can quote the work the client actually wants.",
-    "description": "TAG CRM keeps scope decisions, proposals and payment milestones together so your team can quote the work the client actually wants. Request a demo today.",
+    "summary": "Good developers lose projects to people who follow up better. TAG CRM keeps every requirement, quote and client call on track.",
+    "description": "IT Services CRM for IT and software companies. Good developers lose projects to people who follow up better. TAG CRM keeps every requirement, quote and client call on track. 5 days free.",
+    "who": "IT and software companies",
+    "cost": "The client asked for a quote. Your team needed three days, then asked the same questions again, then sent a price for the wrong scope. The client chose a company that listened the first time. You lost the project before writing one line of code.",
+    "pairs": [
+      [
+        "Requirements are scattered over calls and chats",
+        "Every requirement is saved with the client"
+      ],
+      [
+        "Old quotes are never followed up",
+        "Each quote has a call date"
+      ],
+      [
+        "Payment milestones are chased late",
+        "A reminder comes up when payment is due"
+      ]
+    ],
+    "what": "An IT services CRM tracks project enquiries, requirements, proposals and payment follow-ups. Web development companies, app developers, software agencies and IT consultants use it to manage their sales pipeline.",
+    "ask": [
+      "Is a project management tool enough for an IT company?",
+      "It is enough for work you have already won. It won’t tell you which client is waiting for a quote or who hasn’t been called in two weeks. A CRM covers the time before the project starts."
+    ],
     "example": "Project scope call",
     "steps": [
       "Requested a quote for a new client portal.",
@@ -457,10 +699,32 @@
     "path": "/fitness-crm",
     "icon": "M2 10V14M5 7V17M8 5V19M8 12H16M16 5V19M19 7V17M22 10V14",
     "heading": "Gym CRM",
+    "title": "Gym CRM Software for Fitness Centres and Studios",
     "opening": "They loved the trial.",
     "emphasis": "Nobody asked them to join.",
-    "summary": "TAG CRM connects walk-ins, trial sessions and membership renewals so the next shift knows who is waiting for a call.",
-    "description": "TAG CRM connects walk-ins, trial sessions and membership renewals so the next shift knows who is waiting for a call. See the interactive example.",
+    "summary": "People leave gyms quietly, and most trial visitors never come back. TAG CRM tells your front desk who to call before you lose them.",
+    "description": "Gym CRM for gyms and fitness studios. People leave gyms quietly, and most trial visitors never come back. TAG CRM tells your front desk who to call before you lose them. 5 days free.",
+    "who": "gyms and fitness studios",
+    "cost": "She liked the trial class. Nobody called her, so she joined the gym near her office. The same month, eleven memberships ended and nobody noticed until the floor looked empty. New ads won’t fix that. Phone calls will.",
+    "pairs": [
+      [
+        "Walk-ins leave without giving a number",
+        "Every visitor is saved with a trial date"
+      ],
+      [
+        "Memberships end and nobody calls",
+        "Renewal calls come up before the last day"
+      ],
+      [
+        "Each shift starts from zero",
+        "The next shift sees every pending call"
+      ]
+    ],
+    "what": "A gym CRM tracks walk-ins, trial classes, memberships and renewals. Gyms, yoga studios, CrossFit boxes, dance classes and personal trainers use it as gym lead management software to turn trials into members.",
+    "ask": [
+      "How do I bring back members who stopped coming?",
+      "Call them before the membership ends, not after. Ask what got in the way and offer a time that suits them. A CRM gives you that list each week, so it doesn’t depend on someone noticing a missing face."
+    ],
     "example": "Trial session requested",
     "steps": [
       "Asked about an evening gym trial.",
@@ -498,10 +762,32 @@
     "path": "/travel-crm",
     "icon": "M3 12A9 9 0 1 1 21 12A9 9 0 1 1 3 12M3 12H21M12 3Q3 12 12 21Q21 12 12 3",
     "heading": "Travel Agency CRM",
+    "title": "Travel Agency CRM: Quote Faster, Book More Trips",
     "opening": "They wanted a quote by Friday.",
     "emphasis": "You replied on Monday.",
-    "summary": "TAG CRM connects travel dates, itinerary changes and quote deadlines so agents can respond while an offer is still available.",
-    "description": "TAG CRM connects travel dates, itinerary changes and quote deadlines so agents can respond while an offer is still available. See the interactive example.",
+    "summary": "The traveller asked five agents. The first good reply got the booking. TAG CRM makes sure that reply is yours.",
+    "description": "Travel Agency CRM for travel agencies. The traveller asked five agents. The first good reply got the booking. TAG CRM makes sure that reply is yours. 5 days free.",
+    "who": "travel agencies",
+    "cost": "They wanted Bali in December. You said, “I’ll send the package tomorrow,” and got busy. The fare went up, another agent replied that evening, and a whole family’s holiday was booked without you. It happens a few times a week in peak season.",
+    "pairs": [
+      [
+        "Quotes are promised and then forgotten",
+        "Every quote has a deadline and an owner"
+      ],
+      [
+        "Itinerary changes are lost in WhatsApp",
+        "Every change is saved with the traveller"
+      ],
+      [
+        "Last year’s travellers never hear from you",
+        "You call before their next holiday season"
+      ]
+    ],
+    "what": "A travel agency CRM keeps trip enquiries, itineraries, quotes and follow-ups together. Tour operators, travel agents, visa consultants and holiday planners use it as travel lead management software.",
+    "ask": [
+      "How does a CRM help in peak season?",
+      "Peak season is when leads get lost, because everyone is busy. The CRM sorts the day for you: whose quote is due, whose fare is about to change and who has not been called. You work the list instead of your memory."
+    ],
     "example": "Trip quote requested",
     "steps": [
       "Asked about a three-night beach holiday.",
@@ -539,10 +825,32 @@
     "path": "/automotive-crm",
     "icon": "M3 18V12L6 5H18L21 12V18ZM3 12H21M6 15H8M16 15H18M5 18V20M19 18V20",
     "heading": "Automotive CRM",
+    "title": "Automotive CRM for Car and Bike Dealerships",
     "opening": "The test drive went well.",
     "emphasis": "The callback never came.",
-    "summary": "TAG CRM gives showroom teams one record for model preferences, test drives and quotes so a serious buyer gets a useful follow-up.",
-    "description": "TAG CRM gives showroom teams one record for model preferences, test drives and quotes so a serious buyer gets a useful follow-up. Request a demo today.",
+    "summary": "They loved the test drive, then bought from the showroom that called. TAG CRM makes sure every visitor gets a follow-up.",
+    "description": "Automotive CRM for car and bike dealers. They loved the test drive, then bought from the showroom that called. TAG CRM makes sure every visitor gets a follow-up. 5 days free.",
+    "who": "car and bike dealers",
+    "cost": "A family spends an hour in your showroom. They ask about colour, exchange and EMI. They leave saying, “We’ll think about it,” and nobody calls. A week later the car is in their parking. It came from your competitor.",
+    "pairs": [
+      [
+        "Walk-in details stay in a register",
+        "Every visitor is on a call list by evening"
+      ],
+      [
+        "The test drive ends with “we’ll get back to you”",
+        "A follow-up call is fixed before they leave"
+      ],
+      [
+        "Exchange and finance questions get lost",
+        "The next call starts with the answer"
+      ]
+    ],
+    "what": "An automotive CRM tracks showroom visitors, test drives, quotes and follow-ups. Car dealers, two-wheeler showrooms, used car sellers and commercial vehicle dealers use it as dealership lead management software.",
+    "ask": [
+      "How many times should a dealership follow up?",
+      "Until the buyer buys or says no. A vehicle is a big decision and one call is rarely enough. A CRM plans the second, third and fourth call, so the lead isn’t dropped because one salesperson got tired of it."
+    ],
     "example": "Test drive requested",
     "steps": [
       "Asked about an electric SUV.",
@@ -580,10 +888,32 @@
     "path": "/interiors-crm",
     "icon": "M5 11V6Q5 4 7 4H17Q19 4 19 6V11M6 14H18V12A2 2 0 0 1 22 12V19H2V12A2 2 0 0 1 6 12ZM5 19V21M19 19V21",
     "heading": "Interior Design CRM",
+    "title": "CRM for Interior Designers and Studios",
     "opening": "You measured the space.",
     "emphasis": "Another studio sent the quote.",
-    "summary": "TAG CRM keeps design briefs, site visits and proposal revisions together so the next client decision has a clear owner.",
-    "description": "TAG CRM keeps design briefs, site visits and proposal revisions together so the next client decision has a clear owner. See the interactive example.",
+    "summary": "You visited, measured and gave ideas for free. Someone else got the project. TAG CRM turns site visits into signed work.",
+    "description": "Interior Design CRM for interior designers. You visited, measured and gave ideas for free. Someone else got the project. TAG CRM turns site visits into signed work. 5 days free.",
+    "who": "interior designers",
+    "cost": "You spent a Sunday at their new flat. The estimate took ten days because of other sites, and nobody told them. They thought you had lost interest. The studio that sent a quote in three days is now doing the kitchen.",
+    "pairs": [
+      [
+        "Estimates get delayed and nobody tells the client",
+        "Every estimate has a due date"
+      ],
+      [
+        "Measurements and wishes sit in a notebook",
+        "Room details are saved with the client"
+      ],
+      [
+        "The client keeps changing the design with no record",
+        "Each revision is written down with a date"
+      ]
+    ],
+    "what": "An interior design CRM keeps client briefs, site visits, estimates and revisions in one place. Interior designers, modular kitchen companies, architects and home renovation contractors use it to follow up on every enquiry.",
+    "ask": [
+      "Why do interior designers need a CRM?",
+      "Because one client can take months to decide. In that time you meet twenty others. Without a record you forget who wanted what, and the client feels it. A CRM keeps each home’s story ready for the next call."
+    ],
     "example": "Site measurement due",
     "steps": [
       "Requested a modular kitchen quote.",
@@ -621,10 +951,32 @@
     "path": "/recruitment-crm",
     "icon": "M8 12A4 4 0 1 0 8 4A4 4 0 1 0 8 12M2 20Q2 15 8 15T14 20M16 5Q22 8 16 12M17 15Q22 16 22 20",
     "heading": "Recruitment CRM",
+    "title": "Recruitment CRM for Staffing and Hiring Agencies",
     "opening": "You waited for feedback.",
     "emphasis": "They accepted another offer.",
-    "summary": "TAG CRM tracks candidate calls, interviews and employer feedback so recruiters can keep both sides informed between rounds.",
-    "description": "TAG CRM tracks candidate calls, interviews and employer feedback so recruiters can keep both sides informed between rounds. See the interactive example.",
+    "summary": "Good candidates disappear in days. TAG CRM tells your recruiters who to call now, before another offer reaches them first.",
+    "description": "Recruitment CRM for recruitment agencies. Good candidates disappear in days. TAG CRM tells your recruiters who to call now, before another offer reaches them first. 5 days free.",
+    "who": "recruitment agencies",
+    "cost": "You found the right person. The company took four days to give feedback, and nobody told the candidate anything. They joined somewhere else. You lost the placement fee, and the client now wonders if you can deliver.",
+    "pairs": [
+      [
+        "Candidates wait with no news",
+        "Each candidate has a next call date"
+      ],
+      [
+        "Feedback from employers comes late",
+        "You are reminded to chase it"
+      ],
+      [
+        "Two recruiters call the same person",
+        "One history that everyone can see"
+      ]
+    ],
+    "what": "A recruitment CRM tracks candidates, employers, interviews and follow-up calls. Staffing agencies, placement consultants, HR firms and freelance recruiters use it to keep both sides informed.",
+    "ask": [
+      "What is the difference between an ATS and a recruitment CRM?",
+      "An ATS stores applications for a job. A recruitment CRM looks after relationships: the candidate you may place next month and the employer who might give you another role. If you lose people between calls, you need a CRM."
+    ],
     "example": "Interview confirmation",
     "steps": [
       "A candidate asked about an open role.",
@@ -662,10 +1014,32 @@
     "path": "/solar-crm",
     "icon": "M2 19L5 10H19L22 19ZM4 14H20M10 10L9 19M14 10L15 19M12 2V4M6 4L7 5M18 4L17 5M9 8A3 3 0 0 1 15 8",
     "heading": "Solar CRM",
+    "title": "Solar CRM for Installers and Solar Companies",
     "opening": "They asked about solar.",
     "emphasis": "The roof survey never happened.",
-    "summary": "TAG CRM connects rooftop enquiries, survey bookings and installation quotes so each homeowner knows the next step.",
-    "description": "TAG CRM connects rooftop enquiries, survey bookings and installation quotes so each homeowner knows the next step. See the interactive example.",
+    "summary": "They wanted to cut their power bill. You never came to see the roof. TAG CRM moves every solar enquiry to a survey and a quote.",
+    "description": "Solar CRM for solar companies. They wanted to cut their power bill. You never came to see the roof. TAG CRM moves every solar enquiry to a survey and a quote. 5 days free.",
+    "who": "solar companies",
+    "cost": "A homeowner with a big electricity bill asks for a price. You say the team will visit. The team is on another site, the visit is forgotten, and a competitor’s panels go up next door. Now the whole street calls them.",
+    "pairs": [
+      [
+        "Roof surveys are promised and forgotten",
+        "Each survey has a date and a person"
+      ],
+      [
+        "Every enquiry gets the same price message",
+        "The quote matches the roof and the bill"
+      ],
+      [
+        "Subsidy and loan questions stay open",
+        "Open questions are listed for the next call"
+      ]
+    ],
+    "what": "A solar CRM tracks rooftop enquiries, site surveys, quotes and installations. Solar installers, EPC companies and solar dealers use it as solar lead management software for homes, factories and farms.",
+    "ask": [
+      "Why do solar leads go cold?",
+      "Because the decision is big and the answers come slowly. People want to know the saving, the subsidy and the date. If they wait a week for each answer, they stop. A CRM keeps the next answer and the next call on a date."
+    ],
     "example": "Rooftop survey requested",
     "steps": [
       "Asked about a rooftop solar system.",
@@ -697,16 +1071,794 @@
     "review": "Identify which completed surveys still need a quote or a proposal review."
   },
   {
+    "key": "dentists",
+    "name": "Dentists",
+    "english": "Dentists",
+    "path": "/dental-crm",
+    "icon": "M12 6Q8 2 5 5Q3 8 5 12Q6 21 8 21Q10 21 10 16Q12 13 14 16Q14 21 16 21Q18 21 19 12Q21 8 19 5Q16 2 12 6Z",
+    "heading": "CRM for Dentists",
+    "title": "CRM for Dentists and Dental Clinics",
+    "opening": "The first sitting went well.",
+    "emphasis": "They never came back for the second.",
+    "summary": "Half-finished treatment is lost income and a patient in pain. TAG CRM reminds your team to call before the next sitting, the check-up and the cleaning.",
+    "description": "CRM for Dentists. Half-finished treatment is lost income and a patient in pain. TAG CRM reminds your team to call before the next sitting, the check-up and the cleaning. 5 days free.",
+    "who": "dentists",
+    "cost": "A root canal needs more than one visit. The pain stops, the patient relaxes and skips the next date. Your chair sits empty for that hour, and six months later they turn up at another dentist with the same tooth.",
+    "pairs": [
+      [
+        "Patients stop when the pain stops",
+        "A call goes out before every sitting"
+      ],
+      [
+        "Six-month check-ups are never booked",
+        "Check-up calls come up on the right date"
+      ],
+      [
+        "Implant and braces enquiries get one price and no call",
+        "Each high-value enquiry is followed up until they decide"
+      ]
+    ],
+    "what": "A dental CRM helps a dental clinic follow up on enquiries, treatment sittings and check-ups. Dentists, orthodontists and multi-chair dental clinics use it beside their dental software, which keeps the X-rays and treatment records.",
+    "ask": [
+      "How do dentists get more patients to complete treatment?",
+      "Agree on the next date before the patient leaves the chair, then call a day earlier to confirm. If they cancel, book a new date in the same call. A CRM keeps that list for reception, so nobody is forgotten when the clinic is full."
+    ],
+    "example": "Second sitting due",
+    "steps": [
+      "Finished the first root canal sitting.",
+      "Agreed to come back on Thursday at 6.",
+      "Call on Wednesday to confirm the visit."
+    ],
+    "issues": [
+      [
+        "The second sitting is never booked.",
+        "Fix the next date at the desk and set a call for the day before. Reception can see who still has treatment left."
+      ],
+      [
+        "A braces enquiry gets only a price.",
+        "Save what the patient or parent asked. Call back after two days and offer a consultation time."
+      ],
+      [
+        "Cleaning reminders depend on luck.",
+        "Set a six-month call when the treatment ends. The patient hears from you before the next toothache."
+      ]
+    ],
+    "preview": "See how a dental enquiry becomes a completed treatment.",
+    "stages": [
+      "Enquiry",
+      "First visit",
+      "Next sitting"
+    ],
+    "notes": "Write down the reason for the visit, the best time to call and the next sitting date. Keep X-rays and clinical details in your dental software.",
+    "follow": "Call the day before each sitting. If the patient cancels, offer two other times in the same call. For implants and braces, call again after the family has had time to think.",
+    "review": "Each morning, look at sittings due this week, cancelled visits without a new date and price enquiries that nobody called back."
+  },
+  {
+    "key": "orthopedists",
+    "name": "Orthopedic doctors",
+    "english": "Orthopedic doctors",
+    "path": "/orthopedic-crm",
+    "icon": "M6 3A2.5 2.5 0 0 0 5 7.500L16.500 19A2.500 2.500 0 1 0 21 17.500A2.500 2.500 0 1 0 19 16.500L7.500 5A2.500 2.500 0 0 0 6 3Z",
+    "heading": "CRM for Orthopedic Doctors",
+    "title": "CRM for Orthopedic Doctors and Bone Clinics",
+    "opening": "Their knee still hurts.",
+    "emphasis": "Your clinic never called back.",
+    "summary": "Joint and back patients ask, think and wait. TAG CRM keeps them on your call list until they get an appointment, so they don’t wait in someone else’s clinic.",
+    "description": "CRM for Orthopedic Doctors. Joint and back patients ask, think and wait. TAG CRM keeps them on your call list until they get an appointment, so they don’t wait in someone else’s clinic. 5 days free.",
+    "who": "orthopedic doctors",
+    "cost": "A son asks about knee replacement for his mother. It is a big decision, so the family needs a week. In that week nobody from your clinic calls. Another hospital does, answers their questions and books the consultation.",
+    "pairs": [
+      [
+        "Surgery enquiries are treated like any other call",
+        "Big decisions get a planned second and third call"
+      ],
+      [
+        "Review visits after a fracture are missed",
+        "The review date has a reminder call"
+      ],
+      [
+        "Families ask the same questions to three different staff",
+        "Every question is noted for the next call"
+      ]
+    ],
+    "what": "An orthopedic CRM helps bone and joint clinics follow up on consultation enquiries, review visits and planned procedures. Orthopedic surgeons, spine clinics, sports injury centres and joint replacement teams use it for calls. Scans and reports stay in the medical system.",
+    "ask": [
+      "How should an orthopedic clinic follow up after a surgery enquiry?",
+      "Slowly and with answers. Call once to understand the problem, once to share dates and what to bring, and once more after the family has talked. Pressure loses trust, and silence loses the patient. A CRM keeps the right gap."
+    ],
+    "example": "Consultation requested",
+    "steps": [
+      "Asked about a consultation for knee pain.",
+      "Family is free on Saturday morning.",
+      "Confirm Saturday and ask them to bring old reports."
+    ],
+    "issues": [
+      [
+        "The family is still deciding and nobody calls.",
+        "Set a call for a few days later and note what they wanted to know. Your coordinator starts with the answer."
+      ],
+      [
+        "A review visit is missed.",
+        "Save the review date when the patient leaves. Reception calls the day before and offers another time if needed."
+      ],
+      [
+        "Patients reach the clinic without old reports.",
+        "Add it to the confirmation call. The doctor doesn’t have to send them home and see them twice."
+      ]
+    ],
+    "preview": "See how a joint pain enquiry becomes a booked consultation.",
+    "stages": [
+      "Enquiry",
+      "Consultation",
+      "Review visit"
+    ],
+    "notes": "Note who is calling, who the patient is, when they can travel and what they want to ask. Leave diagnosis and scan details in the medical record.",
+    "follow": "Confirm the visit a day before and remind them about reports. After a planned procedure is discussed, agree on a day to call instead of waiting for the family.",
+    "review": "Look at consultation enquiries older than three days, review visits this week and families who asked about a procedure but have no next call."
+  },
+  {
+    "key": "nephrologists",
+    "name": "Kidney specialists",
+    "english": "Kidney specialists",
+    "path": "/nephrology-crm",
+    "icon": "M9 4Q4 4 4 11T9 20Q12 20 11 16Q10 13 11 11Q12 4 9 4ZM15 4Q20 4 20 11T15 20Q12 20 13 16Q14 13 13 11Q12 4 15 4Z",
+    "heading": "CRM for Kidney Specialists",
+    "title": "CRM for Kidney Specialists and Dialysis Centres",
+    "opening": "A family needed a dialysis slot.",
+    "emphasis": "Nobody returned the call.",
+    "summary": "Kidney patients can’t wait for a busy phone line. TAG CRM gives your staff one list of slot requests, visits and follow-ups, so no family is left waiting.",
+    "description": "CRM for Kidney Specialists. Kidney patients can’t wait for a busy phone line. TAG CRM gives your staff one list of slot requests, visits and follow-ups, so no family is left waiting. 5 days free.",
+    "who": "kidney specialists and dialysis centres",
+    "cost": "A worried daughter calls to ask about a slot for her father. The line is busy. She calls twice, then finds another centre. A regular patient who would have come to you for years starts there instead, because of one unanswered call.",
+    "pairs": [
+      [
+        "Slot requests are written on loose paper",
+        "Each request has a name, a time and a person to call back"
+      ],
+      [
+        "A missed session is noticed the next day",
+        "Staff see who needs a call the same day"
+      ],
+      [
+        "Regular follow-up visits are forgotten",
+        "The next visit has a reminder call"
+      ]
+    ],
+    "what": "A nephrology CRM helps kidney clinics and dialysis centres manage appointment enquiries, slot requests and follow-up calls. Nephrologists, urology clinics and dialysis units use it for communication. Lab results and treatment records stay in the medical system.",
+    "ask": [
+      "Can a CRM manage dialysis sessions?",
+      "It can manage the calls around them: slot requests, confirmations, changes and follow-ups. It is not a medical device and doesn’t plan treatment. Your doctors and your medical software do that."
+    ],
+    "example": "Slot request",
+    "steps": [
+      "Asked for a morning slot three days a week.",
+      "Family can start from Monday.",
+      "Call today to confirm the first visit."
+    ],
+    "issues": [
+      [
+        "A slot request gets no answer.",
+        "Put it on the callback list with the preferred time. The staff member on duty can call the same day."
+      ],
+      [
+        "A patient doesn’t arrive and nobody asks why.",
+        "Give a staff member the call. The family can tell you about a problem, and you can offer another time."
+      ],
+      [
+        "Follow-up visits depend on memory.",
+        "Set the reminder when the patient leaves. Reception calls a day before to confirm."
+      ]
+    ],
+    "preview": "See how a slot request becomes a confirmed visit.",
+    "stages": [
+      "Request",
+      "First visit",
+      "Follow-up"
+    ],
+    "notes": "Save the caller’s name, their relation to the patient, the preferred time and how far they travel. Don’t put test results or medical history in the sales CRM.",
+    "follow": "Confirm the first visit on the phone and tell the family what to bring. If a slot is full, say so honestly and set a date to call when one opens.",
+    "review": "Check open slot requests, missed visits without a call and patients who are due for a follow-up this week."
+  },
+  {
+    "key": "hospitals",
+    "name": "Hospitals",
+    "english": "Hospitals",
+    "path": "/hospital-crm",
+    "icon": "M4 21V5H14V21M14 10H20V21M2 21H22M9 8V14M6 11H12M17 14V14.100M17 17V17.100",
+    "heading": "Hospital CRM",
+    "title": "Hospital CRM Software for Patient Enquiries",
+    "opening": "They called your hospital four times.",
+    "emphasis": "Four people. Four different answers.",
+    "summary": "Patients choose the hospital that answers clearly. TAG CRM gives every enquiry one owner and one history across all your departments.",
+    "description": "Hospital CRM for hospitals. Patients choose the hospital that answers clearly. TAG CRM gives every enquiry one owner and one history across all your departments. 5 days free.",
+    "who": "hospitals",
+    "cost": "Your ads, camps and doctors bring hundreds of calls. The operator transfers, the department doesn’t pick up, and the caller gives up. Nobody counts these people, so the loss never appears in any report.",
+    "pairs": [
+      [
+        "Calls are transferred until the patient gives up",
+        "One coordinator owns the enquiry"
+      ],
+      [
+        "Health camp lists are never called",
+        "Camp contacts become a call list the next day"
+      ],
+      [
+        "Management can’t see how many enquiries were lost",
+        "Reports show calls, bookings and pending replies"
+      ]
+    ],
+    "what": "A hospital CRM is patient enquiry management software. It tracks calls, appointment requests, health camp contacts and follow-ups across departments. Multispeciality hospitals and nursing homes use it beside their HMS, which keeps medical and billing records.",
+    "ask": [
+      "Does a hospital with an HMS still need a CRM?",
+      "Yes, if you lose people before they arrive. An HMS starts when the patient registers. A CRM looks after the time before that: the first call, the questions, the booking and the reminder."
+    ],
+    "example": "Department enquiry",
+    "steps": [
+      "Asked for a heart specialist appointment.",
+      "Prefers Friday after 4.",
+      "Confirm the slot with the department and call back."
+    ],
+    "issues": [
+      [
+        "An enquiry is transferred and lost.",
+        "Give it to one coordinator who stays responsible until the patient has an answer."
+      ],
+      [
+        "Camp visitors never hear from you again.",
+        "Import the list and share it between callers. Each person gets a call while they still remember you."
+      ],
+      [
+        "Departments blame each other for missed bookings.",
+        "Everyone can see who spoke to the patient last, what was promised and what is still pending."
+      ]
+    ],
+    "preview": "See how one coordinator handles a department enquiry.",
+    "stages": [
+      "Enquiry",
+      "Appointment",
+      "Follow-up call"
+    ],
+    "notes": "Record the department, preferred doctor, best time to call and who asked. Keep medical and insurance claim documents in your hospital system.",
+    "follow": "Call back on the same day with a clear answer. Remind the patient a day before the visit, and call again if they didn’t come.",
+    "review": "Compare enquiries and bookings by department and coordinator. Start with the enquiries that have waited longest for a reply."
+  },
+  {
+    "key": "physiotherapy",
+    "name": "Physiotherapy",
+    "english": "Physiotherapy",
+    "path": "/physiotherapy-crm",
+    "icon": "M14 5A2 2 0 1 0 14 1A2 2 0 1 0 14 5M4 11L10 8L14 11L12 16L15 22M10 8L8 14L4 20M14 11H20",
+    "heading": "Physiotherapy CRM",
+    "title": "Physiotherapy CRM for Clinics and Home Visits",
+    "opening": "Ten sessions planned.",
+    "emphasis": "They stopped after three.",
+    "summary": "When patients drop out, they don’t recover and you don’t get paid. TAG CRM shows who missed a session, so you can call the same day.",
+    "description": "Physiotherapy CRM for physiotherapists. When patients drop out, they don’t recover and you don’t get paid. TAG CRM shows who missed a session, so you can call the same day. 5 days free.",
+    "who": "physiotherapists",
+    "cost": "The pain got a little better, work got busy, and session four was skipped. Nobody called. Seven paid sessions vanished, the pain came back, and the patient tells people that physiotherapy didn’t work.",
+    "pairs": [
+      [
+        "Dropouts are noticed weeks later",
+        "A missed session means a call the same day"
+      ],
+      [
+        "Home visit timings are mixed up on WhatsApp",
+        "Every visit has a time, an address and a therapist"
+      ],
+      [
+        "Doctors send patients and never hear back",
+        "You remember who referred whom and can thank them"
+      ]
+    ],
+    "what": "A physiotherapy CRM keeps enquiries, session bookings, home visits and follow-up calls together. Physiotherapy clinics, rehab centres, sports physios and home care therapists use it so patients finish the sessions they started.",
+    "ask": [
+      "How do I stop physiotherapy patients from dropping out?",
+      "Call on the day they miss a session. Ask how they feel, not why they were absent, and offer the next free time. Most people wanted to come and only needed a push. A CRM shows you who to call."
+    ],
+    "example": "Session missed",
+    "steps": [
+      "Completed three of ten sessions.",
+      "Missed Tuesday because of work.",
+      "Call today and offer an evening time."
+    ],
+    "issues": [
+      [
+        "A patient skips one session, then all of them.",
+        "Mark the missed visit and call the same day. Offer a time that fits their work."
+      ],
+      [
+        "The therapist reaches the wrong address.",
+        "Save the location and visit time with the patient. Whoever goes next has the same details."
+      ],
+      [
+        "A referral gets a slow reply.",
+        "Give new referrals the first call of the day. The doctor who sent them hears that you were quick."
+      ]
+    ],
+    "preview": "See how a missed session turns into the next booking.",
+    "stages": [
+      "Enquiry",
+      "First session",
+      "Full plan"
+    ],
+    "notes": "Write down preferred timings, the address for home visits and how many sessions are left. Keep assessments in your clinical notes.",
+    "follow": "Confirm the next session before the patient leaves. If they miss it, call the same day. When the plan ends, set a check-in call for a month later.",
+    "review": "Look at missed sessions without a call, plans that are almost finished and new enquiries from this week."
+  },
+  {
+    "key": "schools",
+    "name": "Schools",
+    "english": "Schools",
+    "path": "/school-crm",
+    "icon": "M3 21V10L12 5L21 10V21ZM12 5V1H17V3.500H12M9 21V15H15V21M6 13V13.100M18 13V13.100",
+    "heading": "School CRM",
+    "title": "School CRM for Admission Enquiries",
+    "opening": "The parents visited your school.",
+    "emphasis": "They paid the fee at another one.",
+    "summary": "Parents visit three or four schools and choose the one that stays in touch. TAG CRM makes sure every parent gets a call after the visit.",
+    "description": "School CRM for schools. Parents visit three or four schools and choose the one that stays in touch. TAG CRM makes sure every parent gets a call after the visit. 5 days free.",
+    "who": "schools",
+    "cost": "A family walks through your campus, likes the classrooms and takes a brochure. Then nothing. The other school called the same evening. One lost admission isn’t one year’s fee. It can be twelve years of fees, and often a younger brother or sister too.",
+    "pairs": [
+      [
+        "Enquiry forms stay in a file at the front office",
+        "Every parent is on a call list the same day"
+      ],
+      [
+        "Nobody calls after the campus visit",
+        "A follow-up call is set for each visit"
+      ],
+      [
+        "The principal hears about empty seats in June",
+        "Enquiries and admissions are visible every week"
+      ]
+    ],
+    "what": "A school CRM is admission enquiry management software. It tracks parent enquiries, campus visits, documents and follow-up calls. Playschools, CBSE, ICSE and state board schools, and international schools use it during admissions. It works beside your school ERP.",
+    "ask": [
+      "What is the difference between a school CRM and a school ERP?",
+      "A school ERP manages students who have already joined: attendance, exams and fees. A school CRM works before that, from the first phone call to the admission. If parents visit and don’t join, that is where a CRM helps."
+    ],
+    "example": "Campus visit done",
+    "steps": [
+      "Asked about Class 1 admission.",
+      "Visited the campus on Saturday.",
+      "Call on Monday about the fee and transport."
+    ],
+    "issues": [
+      [
+        "A parent’s form waits in a file.",
+        "Enter it once and give it to a person. The parent gets a call while they are still comparing schools."
+      ],
+      [
+        "The visit was good but nobody followed up.",
+        "Set the next call before the family leaves the gate. Start with the question they asked."
+      ],
+      [
+        "Parents hear a different fee from each person.",
+        "Save what was quoted. The next person who picks up the phone says the same thing."
+      ]
+    ],
+    "preview": "See how a parent’s enquiry becomes an admission.",
+    "stages": [
+      "Enquiry",
+      "Campus visit",
+      "Admission"
+    ],
+    "notes": "Save the child’s class, the area they live in, transport needs and the parents’ main worry. Anyone in the office can continue the conversation.",
+    "follow": "Call within a day of the visit. Answer the open question first, then share the last date and the documents needed. If they need time, agree on a date.",
+    "review": "Each week, compare enquiries, visits and admissions by class. Call the families who visited but haven’t decided."
+  },
+  {
+    "key": "coaching",
+    "name": "Coaching institutes",
+    "english": "Coaching institutes",
+    "path": "/coaching-institute-crm",
+    "icon": "M3 4H21V15H3ZM12 15V18M8 21L12 18L16 21M7 8H13M7 11H11",
+    "heading": "Coaching Institute CRM",
+    "title": "CRM for Coaching Institutes and Tuition Classes",
+    "opening": "They came for the demo class.",
+    "emphasis": "Then they joined your competitor.",
+    "summary": "Every batch starts with empty seats you already paid ads to fill. TAG CRM follows up with each demo student until they join or say no.",
+    "description": "Coaching Institute CRM for coaching institutes. Every batch starts with empty seats you already paid ads to fill. TAG CRM follows up with each demo student until they join or say no. 5 days free.",
+    "who": "coaching institutes",
+    "cost": "Forty students attended the demo. You called ten of them, once. The other thirty were busy comparing fees, and another institute called them twice. The batch starts with twenty-five seats empty, and the teacher’s salary stays the same.",
+    "pairs": [
+      [
+        "Demo students are counted but not called",
+        "Everyone who attended gets a call the next day"
+      ],
+      [
+        "Parents and students get different answers",
+        "Both conversations are saved in one place"
+      ],
+      [
+        "Last year’s enquiries are thrown away",
+        "Old enquiries get a call when the new batch opens"
+      ]
+    ],
+    "what": "A coaching institute CRM tracks student enquiries, demo classes, fee discussions and batch admissions. JEE, NEET, UPSC, banking, IELTS, computer and home tuition centres use it as student enquiry management software.",
+    "ask": [
+      "How can a coaching centre fill its batches?",
+      "Start with the enquiries you already have. Call every demo student within a day, speak to the parent as well, and call again before the batch starts. Most institutes stop after one try, and that is where the seats go."
+    ],
+    "example": "Demo class attended",
+    "steps": [
+      "Attended Sunday’s demo for Class 11.",
+      "Father wants to know about instalments.",
+      "Call after 7 pm with the fee plan."
+    ],
+    "issues": [
+      [
+        "Demo students don’t hear from you.",
+        "Add them to one list and share it between counsellors. Each one gets a call the next day."
+      ],
+      [
+        "The parent decides, but only the student was called.",
+        "Save both numbers and who makes the decision. The fee call goes to the right person."
+      ],
+      [
+        "An enquiry comes too late for this batch.",
+        "Keep it for the next one. Set a call for the week when admissions open again."
+      ]
+    ],
+    "preview": "See how a demo student becomes an admission.",
+    "stages": [
+      "Enquiry",
+      "Demo class",
+      "Admission"
+    ],
+    "notes": "Note the class, target exam, school timing, parent’s number and fee question. The next counsellor doesn’t have to ask again.",
+    "follow": "Call the day after the demo. Speak to the parent about fees and to the student about the batch. Set one more call before the batch starts.",
+    "review": "Before each batch, check demo students without a call, families waiting for a fee answer and enquiries saved from last year."
+  },
+  {
+    "key": "lawyers",
+    "name": "Lawyers",
+    "english": "Lawyers",
+    "path": "/law-firm-crm",
+    "icon": "M12 3V21M7 21H17M4 7H20M4 7L1.500 14H6.500ZM20 7L17.500 14H22.500Z",
+    "heading": "CRM for Lawyers",
+    "title": "CRM for Lawyers and Law Firms",
+    "opening": "You were in court all day.",
+    "emphasis": "Three people needed a lawyer. Nobody replied.",
+    "summary": "People with a legal problem don’t wait until evening. TAG CRM keeps every person who contacted you on a callback list, even on hearing days.",
+    "description": "CRM for Lawyers. People with a legal problem don’t wait until evening. TAG CRM keeps every person who contacted you on a callback list, even on hearing days. 5 days free.",
+    "who": "lawyers and law firms",
+    "cost": "Someone gets a notice and is scared. They call you, and you are in front of a judge. They call the next number. By the time you check your phone, they have paid a consultation fee to someone who simply picked up.",
+    "pairs": [
+      [
+        "Missed calls pile up on hearing days",
+        "Your office sees who to call back"
+      ],
+      [
+        "You forget what was discussed in the first call",
+        "Every conversation is there before the meeting"
+      ],
+      [
+        "Fee reminders feel awkward and get delayed",
+        "A reminder comes up on the agreed date"
+      ]
+    ],
+    "what": "A law firm CRM keeps enquiries from people who contact you, consultations, callbacks and fee reminders in one place. Advocates, law firms and legal consultants use it to reply on time. It doesn’t replace your case management files.",
+    "ask": [
+      "Can lawyers in India use a CRM?",
+      "Yes. Advocates in India may not advertise or solicit work, and a CRM doesn’t do that. It helps you reply to people who contacted you first, remember what they said and keep appointments. Follow your Bar Council’s rules in how you use it."
+    ],
+    "example": "Consultation requested",
+    "steps": [
+      "Received a notice about a property matter.",
+      "Can come to the office on Thursday.",
+      "Ask them to bring the notice and the sale deed."
+    ],
+    "issues": [
+      [
+        "An enquiry comes while you are in court.",
+        "Your office gives it a callback time. The person knows when they will hear from you."
+      ],
+      [
+        "The client arrives without the papers.",
+        "List the documents on the confirmation call. The first meeting is useful."
+      ],
+      [
+        "The first conversation is forgotten.",
+        "Write two lines after each call. You start the meeting where you left it."
+      ]
+    ],
+    "preview": "See how a legal enquiry becomes a consultation.",
+    "stages": [
+      "Enquiry",
+      "Consultation",
+      "Engagement"
+    ],
+    "notes": "Save the type of matter, who referred them, the next date and the papers they should bring. Keep privileged documents in your case files, not in the CRM.",
+    "follow": "Return the call the same day, even if it is only to fix a time. After the consultation, note what the client is thinking about and when you agreed to talk.",
+    "review": "At the end of each day, look at unanswered enquiries, consultations this week and fees that were promised."
+  },
+  {
+    "key": "accountants",
+    "name": "CA and tax firms",
+    "english": "CA and tax firms",
+    "path": "/ca-firm-crm",
+    "icon": "M5 2H19V22H5ZM8 6H16V9H8ZM8 13H8.100M12 13H12.100M16 13H16.100M8 17H8.100M12 17H12.100M16 17H16.100",
+    "heading": "CRM for CA Firms",
+    "title": "CRM for CA Firms, Accountants and Tax Consultants",
+    "opening": "The due date passed.",
+    "emphasis": "The client blames you.",
+    "summary": "Clients forget to send papers, then blame the firm for the penalty. TAG CRM reminds your team who to call before every due date.",
+    "description": "CRM for CA Firms. Clients forget to send papers, then blame the firm for the penalty. TAG CRM reminds your team who to call before every due date. 5 days free.",
+    "who": "CA firms and tax consultants",
+    "cost": "You asked for the bank statement once on WhatsApp. The client forgot, your team was busy, and the return went late. Now there is a penalty and an angry client. Next year they will go to the firm that called them three times.",
+    "pairs": [
+      [
+        "Pending papers are chased in the last week",
+        "Calls start well before the due date"
+      ],
+      [
+        "Only one person knows each client",
+        "Anyone in the office can see the last conversation"
+      ],
+      [
+        "New enquiries wait until the season ends",
+        "Every new client gets a reply, even in July"
+      ]
+    ],
+    "what": "A CRM for CA firms tracks clients, pending documents, reminders and new enquiries. Chartered accountants, tax consultants, GST practitioners and bookkeeping firms use it for client follow-up. Your accounting and filing software stays as it is.",
+    "ask": [
+      "How does a CRM help a CA firm in tax season?",
+      "It splits the load. The CRM shows which clients still owe papers, who called them last and what they promised. Your juniors make the calls and you handle the work that needs a CA."
+    ],
+    "example": "Documents pending",
+    "steps": [
+      "Return is due this month.",
+      "Bank statement is still missing.",
+      "Call today and agree on a date for the papers."
+    ],
+    "issues": [
+      [
+        "Clients send papers on the last day.",
+        "Set the first call three weeks before the due date. The ones who are slow every year get called first."
+      ],
+      [
+        "Two people ask for the same document.",
+        "Mark what has arrived. The next call is only about what is missing."
+      ],
+      [
+        "A new business asks about GST and hears nothing.",
+        "Give the enquiry to one person with a callback time, even in the busy season."
+      ]
+    ],
+    "preview": "See how a pending document gets chased before the due date.",
+    "stages": [
+      "Enquiry",
+      "Documents",
+      "Filing"
+    ],
+    "notes": "Record which services the client uses, who sends the papers and the best time to call. Don’t store passwords or full bank details in the CRM.",
+    "follow": "Say exactly which paper is missing and agree on a day. If it doesn’t come, the call returns to your list by itself.",
+    "review": "Every Monday, look at clients with papers pending, due dates in the next three weeks and new enquiries without a reply."
+  },
+  {
+    "key": "salons",
+    "name": "Salons and spas",
+    "english": "Salons and spas",
+    "path": "/salon-crm",
+    "icon": "M6 9A3 3 0 1 0 6 3A3 3 0 1 0 6 9M6 21A3 3 0 1 0 6 15A3 3 0 1 0 6 21M8.500 8L21 18M8.500 16L21 6",
+    "heading": "Salon CRM",
+    "title": "Salon CRM Software for Salons and Spas",
+    "opening": "She loved the haircut.",
+    "emphasis": "You never saw her again.",
+    "summary": "Most customers don’t leave because they are unhappy. They leave because nobody reminded them. TAG CRM tells you who is due for a visit.",
+    "description": "Salon CRM for salons and spas. Most customers don’t leave because they are unhappy. They leave because nobody reminded them. TAG CRM tells you who is due for a visit. 5 days free.",
+    "who": "salons and spas",
+    "cost": "Empty chairs on a Tuesday afternoon cost you rent, light and staff. The customers who could fill them already have your number. They came once, liked it, got busy, and then tried the new salon near home because it sent a message first.",
+    "pairs": [
+      [
+        "Regulars stop coming and nobody notices",
+        "You see who hasn’t visited in a while"
+      ],
+      [
+        "Bridal enquiries get a price and no follow-up",
+        "Each bride gets a call before she decides"
+      ],
+      [
+        "The stylist remembers preferences, until they leave",
+        "Colour, style and preferences stay with the salon"
+      ]
+    ],
+    "what": "A salon CRM keeps customers, appointments, preferences and follow-up calls together. Beauty parlours, hair salons, spas, nail studios and bridal makeup artists use it to bring customers back and follow up on package enquiries.",
+    "ask": [
+      "How do I get salon customers to come back?",
+      "Contact them at the right time. A haircut needs a call after about five weeks, colour after about eight. A CRM keeps those dates for you. One friendly call fills an empty chair without any discount."
+    ],
+    "example": "Bridal enquiry",
+    "steps": [
+      "Asked about a bridal package for February.",
+      "Wants a trial on a weekday.",
+      "Call tomorrow with two trial dates."
+    ],
+    "issues": [
+      [
+        "A regular customer goes quiet.",
+        "Set the next call when she pays. Your team contacts her when the visit is due."
+      ],
+      [
+        "A bride asks five salons for a price.",
+        "Save her date and what she liked. Call with a trial slot while the others only send a rate card."
+      ],
+      [
+        "The new stylist knows nothing about her.",
+        "Keep her colour shade and preferences on record. The visit feels the same with anyone."
+      ]
+    ],
+    "preview": "See how a one-time customer becomes a regular.",
+    "stages": [
+      "Enquiry",
+      "Visit",
+      "Next visit"
+    ],
+    "notes": "Save the service, colour shade, favourite stylist and the date that matters, such as a wedding or birthday.",
+    "follow": "Call when the next visit is due and offer two times. For bridal work, call after the trial and ask what she would change.",
+    "review": "On slow days, open the list of customers who haven’t visited for two months and start calling."
+  },
+  {
+    "key": "events",
+    "name": "Event planners",
+    "english": "Event planners",
+    "path": "/event-management-crm",
+    "icon": "M3 5H21V21H3ZM3 10H21M8 2V7M16 2V7M12 12.500L13.200 15L16 15.300L14 17.200L14.500 20L12 18.600L9.500 20L10 17.200L8 15.300L10.800 15Z",
+    "heading": "Event Management CRM",
+    "title": "CRM for Event Management and Wedding Planners",
+    "opening": "The date was free.",
+    "emphasis": "Your reply came too late.",
+    "summary": "Wedding dates are booked once. TAG CRM makes sure every enquiry gets a call, a quote and a follow-up before the family signs with someone else.",
+    "description": "Event Management CRM for event and wedding planners. Wedding dates are booked once. TAG CRM makes sure every enquiry gets a call, a quote and a follow-up before the family signs with someone else.",
+    "who": "event and wedding planners",
+    "cost": "A family has one date and ten decisions to make. They message you on a Sunday when you are running another event. You reply on Tuesday. The date that could have paid for your whole month now belongs to another planner.",
+    "pairs": [
+      [
+        "Enquiries arrive while you are at an event",
+        "They wait in a list with a time to call"
+      ],
+      [
+        "Changing guest counts are lost in chats",
+        "The latest details are saved with the client"
+      ],
+      [
+        "The quote is sent and nobody follows up",
+        "A call is set two days later"
+      ]
+    ],
+    "what": "An event management CRM tracks event enquiries, dates, quotes and follow-ups. Wedding planners, corporate event companies, caterers, decorators, photographers and banquet halls use it to book more dates.",
+    "ask": [
+      "How do wedding planners get more bookings?",
+      "Reply first, then stay in touch. Families take weeks to decide and speak to many planners. Call after the quote, call after the venue visit, and remember what the mother wanted. A CRM helps you do that for thirty families at once."
+    ],
+    "example": "Wedding enquiry",
+    "steps": [
+      "Wedding for 400 guests in December.",
+      "Wants to see the venue on Sunday.",
+      "Send two decor ideas before the visit."
+    ],
+    "issues": [
+      [
+        "An enquiry comes while you are on site.",
+        "It goes to your list with a callback time. Someone from the office can reply that evening."
+      ],
+      [
+        "The guest count changes again.",
+        "Update it in one place. The quote and the caterer’s number match."
+      ],
+      [
+        "Families go quiet after the quote.",
+        "Call two days later and ask which part feels too much. Change that part, not the whole price."
+      ]
+    ],
+    "preview": "See how a date enquiry becomes a booking.",
+    "stages": [
+      "Enquiry",
+      "Venue visit",
+      "Booking"
+    ],
+    "notes": "Save the event date, guest count, budget range, venue and who takes the final decision in the family.",
+    "follow": "Send the quote with a date to talk. After the venue visit, call the person who decides and answer the open points one by one.",
+    "review": "Check enquiries for free dates in the next three months, quotes without a call and payments due before each event."
+  },
+  {
+    "key": "manufacturing",
+    "name": "Manufacturers and suppliers",
+    "english": "Manufacturers and suppliers",
+    "path": "/manufacturing-crm",
+    "icon": "M2 21V10L8 14V10L14 14V4H19L20 21ZM6 17H6.100M10 17H10.100M14 17H14.100",
+    "heading": "CRM for Manufacturers",
+    "title": "CRM for Manufacturers, Suppliers and Distributors",
+    "opening": "You sent the quotation.",
+    "emphasis": "They ordered from the next factory.",
+    "summary": "Buyers ask ten suppliers and order from the one that follows up. TAG CRM puts a call date on every quotation you send.",
+    "description": "CRM for Manufacturers. Buyers ask ten suppliers and order from the one that follows up. TAG CRM puts a call date on every quotation you send. 5 days free.",
+    "who": "manufacturers and suppliers",
+    "cost": "An enquiry comes from IndiaMART. Your team sends a price and moves on to the next one. The buyer had one question about delivery. Nobody called, so nobody answered it. A yearly order was lost over a two-minute conversation.",
+    "pairs": [
+      [
+        "Quotations are sent and forgotten",
+        "Every quotation has a follow-up call"
+      ],
+      [
+        "Old buyers reorder from someone else",
+        "You call before their stock runs out"
+      ],
+      [
+        "Salespeople keep dealer contacts on their own phones",
+        "Dealer history stays with the company"
+      ]
+    ],
+    "what": "A manufacturing CRM tracks buyer enquiries, quotations, samples, dealers and repeat orders. Factories, wholesalers, distributors, exporters and industrial suppliers use it as B2B lead management software.",
+    "ask": [
+      "Can I use a CRM for IndiaMART enquiries?",
+      "Yes. TAG CRM can receive buyer enquiries from your IndiaMART seller account and put them in your call list. The same enquiry goes to several suppliers, so the speed of your first call matters a lot."
+    ],
+    "example": "Quotation sent",
+    "steps": [
+      "Asked for a price on 500 pieces.",
+      "Wants a sample before ordering.",
+      "Call on Thursday about the sample and delivery."
+    ],
+    "issues": [
+      [
+        "A quotation gets no reply.",
+        "Call two days later and ask what is stopping the order. Often it is delivery or payment terms, not price."
+      ],
+      [
+        "A sample is sent and forgotten.",
+        "Save the date it was delivered and set a call. Ask for the result while it is still on their table."
+      ],
+      [
+        "A regular buyer goes silent.",
+        "Note how often they order. Call when the next order is due, before they ask someone else."
+      ]
+    ],
+    "preview": "See how a buyer enquiry becomes a repeat order.",
+    "stages": [
+      "Enquiry",
+      "Quotation",
+      "Order"
+    ],
+    "notes": "Save the product, quantity, target price, delivery place and who approves the purchase.",
+    "follow": "Call after every quotation and every sample. Ask one clear question: what needs to change for you to order? Write down the answer.",
+    "review": "Each week, check open quotations by value, samples without feedback and regular buyers who haven’t ordered this month."
+  },
+  {
     "key": "other",
     "name": "Other sales teams",
     "english": "Other sales teams",
     "path": "/sales-calling-crm",
     "icon": "M4 4H10V10H4ZM14 4H20V10H14ZM4 14H10V20H4ZM14 14H20V20H14Z",
     "heading": "Calling CRM",
+    "title": "Calling CRM for Small Business and Sales Teams",
     "opening": "You paid for the lead.",
     "emphasis": "Nobody called back.",
-    "summary": "TAG CRM puts enquiries, call notes and callback times in one queue so your sales team can see who needs a response today.",
-    "description": "TAG CRM puts enquiries, call notes and callback times in one queue so your sales team can see who needs a response today. See the interactive example.",
+    "summary": "You don’t have a lead problem. You have a follow-up problem. TAG CRM shows your team who to call today, so paid leads stop dying.",
+    "description": "Calling CRM for small businesses. You don’t have a lead problem. You have a follow-up problem. TAG CRM shows your team who to call today, so paid leads stop dying. 5 days free.",
+    "who": "small businesses",
+    "cost": "Every lead costs money. Then it goes into a sheet, one person calls once, nobody picks up, and it is marked “not interested”. Next month you buy more leads to replace the ones you never really called.",
+    "pairs": [
+      [
+        "Leads sit in Excel until someone remembers",
+        "New leads go straight to a caller"
+      ],
+      [
+        "One missed call and the lead is dead",
+        "The CRM brings it back tomorrow"
+      ],
+      [
+        "You ask the team what happened every evening",
+        "You can see every call and result"
+      ]
+    ],
+    "what": "A calling CRM is a simple sales CRM built around phone calls. Small businesses, telecalling teams, shops, consultants and service companies use it as telecalling software and lead management software: who to call, what was said and when to call again.",
+    "ask": [
+      "Which businesses need a CRM?",
+      "Any business where customers ask first and buy later. If people call, message or fill in a form and you have to get back to them, a CRM will help. If every sale is finished at the counter in two minutes, you may not need one."
+    ],
     "example": "Quote requested",
     "steps": [
       "Requested product details through the website.",

@@ -8,6 +8,7 @@ import { bindIndustry } from "../components/bindIndustry";
 import { startFlight } from "../components/flight";
 import IndustryGate from "../components/IndustryGate";
 import Pricing from "../components/Pricing";
+import { questions } from "../components/Workflow";
 import { plans, money, pricingPath } from "../pricing.mjs";
 import Industry, {
   IndustryHeader,
@@ -50,9 +51,9 @@ function metadata(item, lang) {
   const home = lang === "en" ? homeEn : homeHi;
   const hindi = lang === "hi";
   const title = item
-    ? item.heading +
-      (item.pricing ? (hindi ? " के प्लान और कीमतें" : " Pricing") : "") +
-      " | TAG CRM"
+    ? (item.pricing
+        ? item.heading + (hindi ? " के प्लान और कीमतें" : " Pricing")
+        : item.title) + " | TAG CRM"
     : home.title;
   const description = item?.pricing
     ? hindi
@@ -147,6 +148,34 @@ function metadata(item, lang) {
       ]
     : [];
   if (item) page.breadcrumb = { "@id": extra[0]["@id"] };
+  if (item && !item.pricing)
+    extra.push(
+      {
+        "@type": "SoftwareApplication",
+        "@id": url + "#app",
+        name: "TAG CRM",
+        description,
+        applicationCategory: "BusinessApplication",
+        operatingSystem: "Web, iOS, Android",
+        url,
+        offers: ["calling", "team"].map((plan) => ({
+          "@type": "Offer",
+          name: plan === "calling" ? "Calling" : "Team",
+          price: plans[plan],
+          priceCurrency: "INR",
+        })),
+      },
+      {
+        "@type": "FAQPage",
+        "@id": url + "#faq",
+        inLanguage: lang,
+        mainEntity: questions(item, hindi).map(([q, a]) => ({
+          "@type": "Question",
+          name: q,
+          acceptedAnswer: { "@type": "Answer", text: a },
+        })),
+      },
+    );
   const schema = {
     "@context": "https://schema.org",
     "@graph": [org, site, page, ...extra],
@@ -220,11 +249,6 @@ export default function Page({ item: requested, lang }) {
   const hindi = lang === "hi";
 
   useBrowserLayout(() => {
-    if (requested && !document.documentElement.dataset.admitted) {
-      current.current = null;
-      setLayout(null);
-      setItem(null);
-    }
     const motion = matchMedia("(prefers-reduced-motion: reduce)");
     const motionChanged = () => setPaused(motion.matches);
     motionChanged();
@@ -432,13 +456,18 @@ export default function Page({ item: requested, lang }) {
           navigate(
             destination(current.current, link.hasAttribute("data-plans")),
           );
-      } else if (link.matches('.back,[data-industries],[data-brand="industry"]')) {
+      } else if (
+        link.matches('.back,[data-industries],[data-brand="industry"]')
+      ) {
         e.preventDefault();
         navigate(null);
-      } else if (current.current && link.getAttribute("href") === "#benefits") {
+      } else if (
+        current.current &&
+        ["#why", "#benefits"].includes(link.getAttribute("href"))
+      ) {
         e.preventDefault();
         document
-          .getElementById("benefits")
+          .getElementById(link.getAttribute("href").slice(1))
           ?.scrollIntoView({ behavior: paused ? "instant" : "smooth" });
       }
     }
@@ -464,7 +493,15 @@ export default function Page({ item: requested, lang }) {
       <Head>
         <title>{title}</title>
         <meta name="description" content={description} />
-        <meta name="robots" content="index,follow,max-image-preview:large" />
+        {/* The price pages say the same for every business, so only the main pages go to search engines. */}
+        <meta
+          name="robots"
+          content={
+            canonicalItem?.pricing
+              ? "noindex,follow"
+              : "index,follow,max-image-preview:large"
+          }
+        />
         <link rel="canonical" href={url} />
         <link rel="alternate" hrefLang="en" href={english} />
         <link

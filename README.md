@@ -1,6 +1,6 @@
 # TAG CRM marketing website
 
-Next.js website with white surfaces, a sapphire and turquoise particle model and 18 industry pages in English and Hindi.
+Next.js website with white surfaces, a sapphire and turquoise particle model and 30 industry pages in English and Hindi.
 
 ## Run locally
 
@@ -25,17 +25,31 @@ The build creates the static site in `out/`. Upload the contents, including `_ne
 
 ## Industry selection
 
-The homepage contains only the full-screen chooser. Selecting a tile updates the preview. Continue confirms that choice and opens its route. Back opens the entire list with no choice set. A direct visit to an unconfirmed route shows the chooser with that industry first. The key is scoped to the browser tab and shared between English and Hindi, using sessionStorage with a history-state fallback. This preference only controls navigation. Keep authentication in the CRM itself. The public page HTML still includes the industry content. JavaScript is required to continue.
+The homepage contains only the full-screen chooser. Selecting a tile updates the preview. Continue confirms that choice and opens its route. Back opens the entire list with no choice set. A direct visit to an industry page, for example from Google, shows that page straight away. The key is scoped to the browser tab and shared between English and Hindi, using sessionStorage with a history-state fallback. This preference only controls navigation. Keep authentication in the CRM itself. The public page HTML still includes the industry content. JavaScript is required to continue.
+
+## Content and search engines
+
+The words for every business are in `content/en-industries.json` and `content/hi-industries.json`. To add a business, add it to both files, put its key in one group in `content/groups.mjs` and in `config.js`, `components/Pricing.jsx` and `components/IndustryGate.jsx`, change the counts in `scripts/check.mjs`, then run `scripts/voice.py`. Each page needs its own problem, examples and answers: Google treats copies with only the business name changed as spam.
+
+`components/Why.jsx` is the "Why you need a CRM" section, `components/Guide.jsx` is the page at `/crm-for-business`. The questions in `components/Workflow.jsx` are also sent to search engines as structured data. `scripts/finish.mjs` writes `sitemap.xml` and `llms.txt` during the build. The `-pricing` pages are `noindex` because they are the same for every business.
+
+After uploading, add the site in Google Search Console and submit `/sitemap.xml`.
+
+## Reviews, logos and screens
+
+`content/proof.mjs` holds customer reviews and logos. Both lists are empty, so those sections stay hidden. Add only real customers who agreed in writing, with the date they agreed; the build check refuses entries without it. The early customer offer is in the same file.
+
+The pictures in `public/screens` are real CRM screens filled with invented customers, and the page says so.
 
 ## Plans and pricing
 
 All three plans appear below each industry introduction. Pricing jumps to #pricing. Existing -pricing URLs remain available for bookmarks.
 
-Calling is ₹999 monthly for one caller. Team includes Calling and adds assignment, reporting and manager tools for ₹1,199 per user per month. The calculator starts at three users. It accepts 2–200 users and applies 10% off at six or more. Prices are shown as the full price: the company isn’t registered for GST. If it registers, change the note in `components/Pricing.jsx`, `pages/terms.jsx` and `public/llms.txt`, and the checkout in the CRM. Business includes Team and is offered as upcoming with custom pricing.
+Calling is ₹999 monthly for one caller. Team includes Calling and adds assignment, reporting and manager tools for ₹1,199 per user per month. The calculator starts at three users. It accepts 2–200 users and applies 10% off at six or more. Prices are shown as the full price: the company isn’t registered for GST. If it registers, change the note in `components/Pricing.jsx`, `pages/terms.jsx` and `scripts/finish.mjs`, and the checkout in the CRM. Business includes Team and is offered as upcoming with custom pricing.
 
-Automation is priced separately (`automationFrom` in `pricing.mjs`, wording in `AutomationPrices` in `components/Pricing.jsx`, and `public/llms.txt`); keep it in step with `AUTOMATION` in the CRM.
+Automation is priced separately (`automationFrom` in `pricing.mjs`, wording in `AutomationPrices` in `components/Pricing.jsx`, and `scripts/finish.mjs`); keep it in step with `AUTOMATION` in the CRM.
 
-Edit monthly rates and calculator rules in `pricing.mjs`. Update the displayed features in `components/Pricing.jsx` and styles in `public/pricing.css`. If changing rates also update the price checks in `scripts/check.mjs` and the product summary in `public/llms.txt`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
+Edit monthly rates and calculator rules in `pricing.mjs`. Update the displayed features in `components/Pricing.jsx` and styles in `public/pricing.css`. If changing rates also update the price checks in `scripts/check.mjs`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
 
 ## Continuous zoom
 
@@ -79,7 +93,7 @@ The shared finish in `public/glass.css` uses clear and sapphire surfaces. `compo
 
 
 - Edit both language files in `content/` for industry content, walkthroughs and homepage metadata. The entry and industry views are in `components/IndustryGate.jsx`, `components/Industry.jsx` and `components/Workflow.jsx`. Gate styles are in `public/welcome.css`.
-- `pages/[[...path]].jsx` builds the marketing pages and metadata. Update the sitemap and llms.txt under `public/` when adding or renaming routes.
+- `pages/[[...path]].jsx` builds the marketing pages and metadata. `scripts/finish.mjs` writes the sitemap and llms.txt.
 
 ## Configuration
 

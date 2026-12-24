@@ -1,4 +1,5 @@
 import { SUPPORT, APP_URL, loginUrl } from "../config";
+import { guidePath } from "../content/groups.mjs";
 
 // The same footer as taskauraglobal.com, with TAG CRM's own links. Styles: public/footer.css.
 const COMPANY = "https://taskauraglobal.com";
@@ -47,6 +48,7 @@ export default function Footer({ item, hi, children }) {
           [t("Pricing", "कीमतें"), "#pricing"],
         ]
       : []),
+    [t("Why a CRM?", "CRM क्यों चाहिए?"), guidePath(hi)],
     [t("All industries", "सभी क्षेत्र"), t("/", "/hi/") + "#industryGate", true],
     ...(APP_URL ? [[t("Sign in", "साइन इन"), loginUrl(hi)]] : []),
     [t("Contact", "संपर्क"), "/contact"],

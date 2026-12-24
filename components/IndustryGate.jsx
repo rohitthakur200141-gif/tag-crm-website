@@ -8,9 +8,24 @@ import hn from "../content/hi-industries.json";
 const aliases = {
   "real-estate":
     "property properties realtor broker builder realty प्रॉपर्टी बिल्डर",
-  education:
-    "school college university admissions institute coaching स्कूल कॉलेज कोचिंग",
-  healthcare: "dentist dental medical hospital क्लिनिक डेंटिस्ट अस्पताल",
+  education: "college university admissions study abroad कॉलेज",
+  healthcare: "medical nursing home polyclinic क्लिनिक",
+  dentists: "dental orthodontist teeth दाँत डेंटल",
+  orthopedists: "orthopaedic orthopedic bone joint knee spine ortho हड्डी",
+  nephrologists:
+    "nephrology nephrologist kidney dialysis urology किडनी डायलिसिस",
+  hospitals: "hospital nursing home multispeciality अस्पताल",
+  physiotherapy: "physio rehab फ़िज़ियो",
+  schools: "school playschool preschool cbse icse स्कूल",
+  coaching:
+    "coaching tuition classes jee neet upsc ielts institute training कोचिंग ट्यूशन",
+  lawyers: "lawyer advocate law firm legal attorney वकील",
+  accountants: "ca chartered accountant gst tax bookkeeping अकाउंटेंट",
+  salons: "beauty parlour parlor spa hair makeup ब्यूटी पार्लर",
+  events: "wedding event planner caterer decorator banquet photographer शादी",
+  manufacturing:
+    "factory supplier distributor wholesaler exporter dealer indiamart फ़ैक्ट्री",
+  other: "small business shop telecalling startup consultant छोटा बिज़नेस",
   doctors: "physician medical डॉक्टर",
   dermatologists: "dermatology skin त्वचा स्किन",
   automobile: "car dealership dealer वाहन कार",
@@ -269,8 +284,8 @@ export default function IndustryGate({
           <p id="entryHelp" aria-live="polite" key={picked?.key || "default"}>
             {picked?.preview ||
               t(
-                "Behind every enquiry is someone waiting to hear from you.",
-                "हर पूछताछ के पीछे कोई है, जिसे आपके जवाब का इंतज़ार है।",
+                "Missed calls and forgotten follow-ups cost you customers. See how a CRM stops it.",
+                "छूटी कॉल और भूले फ़ॉलो-अप से ग्राहक जाते हैं। देखें CRM इसे कैसे रोकता है।",
               )}
           </p>
           <div

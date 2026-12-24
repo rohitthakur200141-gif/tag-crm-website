@@ -503,3 +503,345 @@ html body #pricing {
     grid-template-columns: 1fr;
   }
 }
+
+/* Why a CRM: covers the particles while it passes, like the prices */
+html body .why {
+  position: relative;
+  z-index: 5;
+  width: min(92%, 1060px);
+  margin: auto;
+  padding: 56px 0;
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(0 -100vmax);
+}
+.why h2 {
+  max-width: 20ch;
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.why h2:lang(hi) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+html body .why .why-cost {
+  max-width: 62ch;
+  margin: 20px 0 28px;
+  color: #24385a !important;
+  font-size: clamp(18px, 1.5vw, 21px);
+  line-height: 1.6;
+}
+.why-pairs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.why-pairs li {
+  display: grid;
+  grid-template-rows: 1fr 1fr;
+  overflow: hidden;
+  border: 1px solid #dae3f0;
+  border-radius: 19px;
+}
+html body .why-pairs p {
+  margin: 0;
+  padding: 16px 18px;
+  color: #11213f !important;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.why-pairs b {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 13px;
+}
+.why-bad {
+  background: #fff3f2;
+}
+html body .why-bad b {
+  color: #b42318 !important;
+}
+.why-good {
+  background: #eef9f2;
+}
+html body .why-good b {
+  color: #17693c !important;
+}
+html body .why-study {
+  max-width: 70ch;
+  margin: 24px 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+html body .why-study a {
+  color: #1c54c0 !important;
+  text-decoration: underline;
+}
+.why .gold {
+  display: inline-flex;
+  align-items: center;
+  min-height: 50px;
+  padding: 0 24px;
+}
+html body .related {
+  position: relative;
+  z-index: 5;
+  display: block;
+  width: min(92%, 1060px);
+  margin: auto;
+  padding: 34px 0 44px;
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(0 -100vmax);
+}
+.related h2 {
+  margin: 0 0 14px;
+  font-size: 22px;
+}
+.related > div {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+html body .related a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 1px solid #cad7eb;
+  border-radius: 99px;
+  font-size: 15px;
+}
+html body .related a:hover {
+  background: #eef4ff;
+}
+@media (max-width: 800px) {
+  html body .why {
+    padding: 40px 0;
+  }
+  .why-pairs {
+    grid-template-columns: 1fr;
+  }
+  .why-pairs li {
+    grid-template-rows: auto auto;
+  }
+  .why .gold {
+    display: flex;
+    justify-content: center;
+  }
+}
+
+/* Trust facts, CRM screens, reviews, logos and the early customer offer (components/Proof.jsx) */
+html body .proof {
+  position: relative;
+  z-index: 5;
+  width: min(92%, 1060px);
+  margin: auto;
+  padding: 28px 0;
+  background: #fff;
+  box-shadow: 0 0 0 100vmax #fff;
+  clip-path: inset(0 -100vmax);
+}
+.proof h2 {
+  margin: 0;
+  font-size: clamp(32px, 4.4vw, 56px);
+  line-height: 1.12;
+  letter-spacing: -0.04em;
+  text-wrap: balance;
+}
+.proof h2:lang(hi) {
+  line-height: 1.35;
+  letter-spacing: 0;
+}
+html body .proof > p,
+html body .early p {
+  max-width: 60ch;
+  margin: 14px 0 0;
+  color: #24385a !important;
+  font-size: 17px;
+  line-height: 1.55;
+}
+.trust ul {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1px;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  border: 1px solid #dae3f0;
+  border-radius: 19px;
+  background: #dae3f0;
+  list-style: none;
+}
+.trust li {
+  padding: 16px 18px;
+  background: #f7faff;
+}
+.trust :is(b, span) {
+  display: block;
+}
+html body .trust b {
+  color: #11213f !important;
+  font-size: 18px;
+  line-height: 1.3;
+}
+html body .trust li span {
+  margin-top: 3px;
+  color: #465a7c !important;
+  font-size: 14px;
+  line-height: 1.4;
+}
+.logos {
+  margin-top: 28px;
+  text-align: center;
+}
+.logos h2 {
+  font-size: 18px;
+  letter-spacing: 0;
+}
+.logos div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 18px 38px;
+  margin-top: 16px;
+}
+.logos img {
+  width: auto;
+  max-width: 150px;
+  height: 44px;
+  object-fit: contain;
+}
+.screen-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 270px));
+  justify-content: space-between;
+  gap: 26px;
+  margin-top: 28px;
+}
+.screen-row figure {
+  margin: 0;
+}
+.screen-row img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 7px solid #14213d;
+  border-radius: 34px;
+  background: #eef3fb;
+}
+html body .screen-row figcaption {
+  margin-top: 14px;
+  color: #465a7c !important;
+  font-size: 15px;
+  line-height: 1.5;
+}
+html body .screen-row b {
+  display: block;
+  color: #11213f !important;
+  font-size: 18px;
+}
+.reviews > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+  gap: 14px;
+  margin-top: 26px;
+}
+.reviews blockquote {
+  margin: 0;
+  padding: 22px;
+  border: 1px solid #dae3f0;
+  border-radius: 19px;
+}
+html body .reviews p {
+  margin: 0;
+  color: #11213f !important;
+  font-size: 17px;
+  line-height: 1.55;
+}
+html body .reviews footer {
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin: 16px 0 0;
+  padding: 0;
+  color: #465a7c !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+html body .reviews b {
+  display: block;
+  color: #11213f !important;
+  font-size: 16px;
+}
+.early > div {
+  padding: clamp(24px, 4vw, 48px);
+  border-radius: 24px;
+  background: #eef4ff;
+}
+.early ul {
+  margin: 20px 0 26px;
+  padding: 0;
+  list-style: none;
+}
+html body .early li {
+  position: relative;
+  margin: 10px 0;
+  padding-left: 30px;
+  color: #11213f !important;
+  font-size: 17px;
+  line-height: 1.45;
+}
+.early li::before {
+  content: "✓";
+  position: absolute;
+  left: 4px;
+  color: #17693c;
+  font-weight: 700;
+}
+.early-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.early-actions > * {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 22px;
+  border-radius: 99px;
+}
+@media (max-width: 800px) {
+  .trust ul {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .trust li {
+    padding: 13px 14px;
+  }
+  html body .trust b {
+    font-size: 16px;
+  }
+  /* Swipe through the screens. */
+  .screen-row {
+    display: flex;
+    justify-content: flex-start;
+    gap: 16px;
+    margin-inline: -4vw;
+    padding: 0 4vw 10px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 4vw;
+  }
+  .screen-row figure {
+    flex: 0 0 min(68vw, 270px);
+    scroll-snap-align: start;
+  }
+}
