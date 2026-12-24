@@ -1,4 +1,4 @@
-/* The TaskAura Global footer: black and gold, on every page but the industry selector.
+/* The TaskAura Global footer: black and gold, on every page but the industry selector. Kept short on purpose.
    The #siteFooter id with !important is needed to win over white.css, which paints the rest white. */
 #siteFooter {
   display: block;
@@ -6,14 +6,15 @@
   z-index: 5;
   width: 100%;
   max-width: none;
-  margin: 56px 0 0;
+  margin: 40px 0 0;
   padding: 0;
   overflow: hidden;
-  border-top: 1px solid #2a2417 !important;
-  background: #000 radial-gradient(ellipse at 50% 0, #d4a85314, transparent 70%) !important;
+  border-top: 2px solid #b48a3c !important;
+  background: #0a0a0b
+    radial-gradient(ellipse 70% 90% at 50% 0, #d4a8531c, transparent) !important;
   color: #b9b9b9 !important;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.45;
 }
 .journey + #siteFooter {
   margin-top: 0;
@@ -24,12 +25,12 @@
 #siteFooter .foot-inner {
   width: min(1240px, 100% - 40px);
   margin: 0 auto;
-  padding: 44px 0 max(14px, env(safe-area-inset-bottom));
+  padding: 28px 0 max(8px, env(safe-area-inset-bottom));
 }
 #siteFooter .foot-grid {
   display: grid;
-  grid-template-columns: 1.65fr 1fr 1fr 1.15fr 1.7fr;
-  gap: 28px;
+  grid-template-columns: 350px 1.7fr 1.2fr 1fr 2fr;
+  gap: 24px 28px;
 }
 #siteFooter :is(p, h2, ul) {
   margin: 0;
@@ -41,8 +42,8 @@
 }
 html body #siteFooter :is(p, a, li, i) {
   color: #b9b9b9 !important;
-  font-size: 15px;
-  line-height: 1.55;
+  font-size: 14px;
+  line-height: 1.45;
 }
 #siteFooter a {
   text-decoration: none;
@@ -54,27 +55,28 @@ html body #siteFooter a:is(:hover, :focus-visible) {
   outline: 2px solid #d4a853;
   outline-offset: 3px;
 }
+/* Logo beside the slogan, then the social links beside their line. */
+#siteFooter .foot-brand {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-content: start;
+  align-items: center;
+  column-gap: 14px;
+}
 #siteFooter .foot-brand > a {
   display: block;
-  width: 140px;
+  grid-row: 1 / 3;
+  width: 92px;
 }
 #siteFooter .foot-brand img {
   display: block;
   width: 100%;
   height: auto;
 }
-#siteFooter .foot-brand > a::after {
-  content: "";
-  display: block;
-  width: 46px;
-  height: 2px;
-  margin: 14px 0 12px;
-  background: #d4a853;
-}
 html body #siteFooter .foot-headline {
-  margin-bottom: 8px;
+  align-self: end;
   color: #fff !important;
-  font-size: 21px;
+  font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
@@ -82,16 +84,21 @@ html body #siteFooter .foot-headline {
 #siteFooter .foot-headline span {
   color: #dcb161;
 }
+html body #siteFooter .foot-headline + p {
+  align-self: start;
+  font-size: 13px;
+}
 #siteFooter .foot-social {
   display: flex;
-  gap: 10px;
-  margin: 12px 0 10px;
+  grid-column: 1 / -1;
+  gap: 8px;
+  margin-top: 14px;
 }
 html body #siteFooter .foot-social a {
   display: grid;
   place-items: center;
-  width: 44px;
-  height: 44px;
+  width: 38px;
+  height: 38px;
   border: 1px solid #5b4a26;
   border-radius: 10px;
   color: #dcb161 !important;
@@ -103,43 +110,54 @@ html body #siteFooter .foot-social a {
 #siteFooter .foot-social svg {
   fill: currentColor;
   stroke: none;
-  width: 18px;
-  height: 18px;
+  width: 16px;
+  height: 16px;
 }
 html body #siteFooter .foot-small {
+  grid-column: 1 / -1;
+  margin-top: 8px;
   color: #949494 !important;
   font-size: 13px;
 }
 html body #siteFooter h2 {
-  margin-bottom: 6px;
+  margin-bottom: 4px;
   color: #dcb161 !important;
-  font-size: 13px;
+  font-size: 12px;
   font-weight: 700;
-  letter-spacing: 0.15em;
+  letter-spacing: 0.12em;
   line-height: 1.5;
   text-transform: uppercase;
 }
-#siteFooter h2:lang(hi) {
+html body #siteFooter h2:lang(hi) {
+  font-size: 13px;
   letter-spacing: 0;
 }
 #siteFooter .foot-links a {
   display: flex;
   align-items: center;
-  min-height: 34px;
+  min-height: 30px;
+}
+/* The long list runs in two columns. */
+#siteFooter .foot-brand + .foot-links ul {
+  columns: 2;
+  column-gap: 20px;
+}
+#siteFooter .foot-links li {
+  break-inside: avoid;
 }
 #siteFooter .foot-find > div {
   display: flex;
-  gap: 12px;
-  margin-top: 8px;
+  gap: 10px;
+  margin-top: 6px;
 }
 #siteFooter .foot-find > div > a {
   overflow-wrap: anywhere;
 }
 #siteFooter .foot-icon {
   flex: none;
-  width: 18px;
-  height: 18px;
-  margin-top: 3px;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
   fill: none;
   stroke: #dcb161;
   stroke-width: 1.8;
@@ -150,45 +168,45 @@ html body #siteFooter .foot-find i {
 }
 html body #siteFooter .foot-find b {
   display: block;
-  color: #dcb161 !important;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+  color: #e4e4e4 !important;
+  font-size: 13px;
+  font-weight: 600;
+}
+#siteFooter .foot-end {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 4px 12px;
+  margin-top: 20px;
+  padding-top: 8px;
+  border-top: 1px solid #2b2618;
+  color: #949494;
+  font-size: 13px;
+}
+#siteFooter .foot-end > :last-child:not(.foot-banner) {
+  justify-self: end;
 }
 html body #siteFooter .foot-banner {
-  margin: 26px 0 0;
-  color: #45434f !important;
-  font-size: min(8.7vw, 116px);
+  color: #77747f !important;
+  font-size: 30px;
   font-weight: 800;
-  letter-spacing: -0.05em;
-  line-height: 1.05;
+  letter-spacing: -0.04em;
+  line-height: 1.3;
   text-align: center;
   white-space: nowrap;
 }
 #siteFooter .foot-banner span {
-  background: linear-gradient(100deg, #96701f, #f1cf83 65%, #c4973f);
+  background: linear-gradient(100deg, #b0852c, #f1cf83 65%, #c4973f);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 24px #d4a85373);
-}
-#siteFooter .foot-end {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-  margin-top: 12px;
-  padding-top: 10px;
-  border-top: 1px solid #262626;
-  color: #949494;
-  font-size: 13px;
+  padding-right: 0.04em;
 }
 /* glass.css styles buttons in a layer, and an !important in the first layer wins. So this sheet loads first. */
 @layer footer {
   #siteFooter button {
-    min-height: 44px;
-    padding: 0 16px;
+    min-height: 36px;
+    padding: 0 14px;
     border: 1px solid #5b4a26 !important;
     border-radius: 99px;
     background: #0d0d0d !important;
@@ -206,35 +224,79 @@ html body #siteFooter button {
   color: #d8d8d8 !important;
   font-size: 13px;
 }
-@media (max-width: 1080px) {
+@media (max-width: 1180px) {
   #siteFooter .foot-grid {
-    grid-template-columns: repeat(3, 1fr);
+    grid-template-columns: 1.7fr 1.2fr 1fr;
   }
   #siteFooter .foot-brand {
-    grid-column: span 2;
+    grid-column: 1;
   }
   #siteFooter .foot-find {
-    grid-column: 3;
+    grid-column: 2 / -1;
     grid-row: 1;
   }
 }
 @media (max-width: 760px) {
   #siteFooter .foot-inner {
-    padding-top: 30px;
+    padding-top: 20px;
   }
+  /* The long list in two columns beside the second list. The three services share one row. */
   #siteFooter .foot-grid {
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 10px 14px;
   }
-  #siteFooter :is(.foot-brand, .foot-find) {
+  #siteFooter :is(.foot-brand, .foot-find, .foot-links:nth-of-type(4)) {
     grid-column: 1 / -1;
     grid-row: auto;
   }
-  /* The long list on the left, the two short ones stacked on the right. */
   #siteFooter .foot-brand + .foot-links {
-    grid-row: span 2;
+    margin-top: 6px;
   }
-  #siteFooter .foot-banner {
-    margin-top: 22px;
+  #siteFooter .foot-links:nth-of-type(3) {
+    margin-top: 6px;
+  }
+  #siteFooter .foot-brand + .foot-links ul {
+    column-gap: 10px;
+  }
+  #siteFooter .foot-links:nth-of-type(4),
+  #siteFooter .foot-links:nth-of-type(4) ul {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0 14px;
+  }
+  html body #siteFooter .foot-links:nth-of-type(4) h2 {
+    margin: 0;
+  }
+  html body #siteFooter h2 {
+    letter-spacing: 0.06em;
+  }
+  html body #siteFooter .foot-links a {
+    font-size: 13.5px;
+  }
+  /* The social links and their line share one row. */
+  #siteFooter .foot-brand {
+    grid-template-columns: auto auto minmax(0, 1fr);
+  }
+  #siteFooter .foot-brand > p:nth-of-type(-n + 2) {
+    grid-column: 2 / -1;
+  }
+  #siteFooter .foot-social {
+    grid-column: 1 / 3;
+    margin-top: 12px;
+  }
+  html body #siteFooter .foot-small {
+    grid-column: 3;
+    margin-top: 12px;
+    line-height: 1.35;
+  }
+  #siteFooter .foot-end {
+    grid-template-columns: 1fr auto;
+    margin-top: 14px;
+  }
+  html body #siteFooter .foot-banner {
+    grid-column: 1 / -1;
+    grid-row: 1;
+    font-size: min(7.4vw, 34px);
   }
 }

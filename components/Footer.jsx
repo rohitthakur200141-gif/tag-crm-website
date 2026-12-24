@@ -56,20 +56,20 @@ export default function Footer({ item, hi, children }) {
   const columns = [
     [t("Explore", "देखें"), explore],
     [
-      t("What we do", "हमारा काम"),
-      [
-        [t("Technology", "टेक्नोलॉजी"), COMPANY + "/it-services"],
-        [t("AI Automation", "AI ऑटोमेशन"), COMPANY + "/it-services#ai"],
-        [t("Finance", "फ़ाइनेंस"), COMPANY + "/accounting"],
-      ],
-    ],
-    [
       t("More", "और जानकारी"),
       [
         ["TaskAura Global", COMPANY],
         [t("Privacy Policy", "प्राइवेसी पॉलिसी"), "/privacy"],
         [t("Terms & Conditions", "नियम और शर्तें"), "/terms"],
         [t("Refunds", "रिफ़ंड"), "/refund"],
+      ],
+    ],
+    [
+      t("What we do", "हमारा काम"),
+      [
+        [t("Technology", "टेक्नोलॉजी"), COMPANY + "/it-services"],
+        [t("AI Automation", "AI ऑटोमेशन"), COMPANY + "/it-services#ai"],
+        [t("Finance", "फ़ाइनेंस"), COMPANY + "/accounting"],
       ],
     ],
   ];
@@ -169,11 +169,11 @@ export default function Footer({ item, hi, children }) {
             </div>
           </div>
         </div>
-        <p className="foot-banner" lang="en">
-          PUT AN <span>AURA</span> BEHIND
-        </p>
         <div className="foot-end">
           <span>© 2026 TaskAura Global</span>
+          <p className="foot-banner" lang="en">
+            PUT AN <span>AURA</span> BEHIND
+          </p>
           {children}
         </div>
       </div>
