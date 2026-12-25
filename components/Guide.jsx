@@ -114,9 +114,10 @@ const copy = {
         "How much does a CRM cost in India?",
         "Prices vary a lot. TAG CRM costs " +
           price[0] +
-          " a month for one person, or " +
+          " for 28 days for one person, or " +
           price[1] +
-          " per person per month for a team. Paying yearly is cheaper. The first 5 days are free and need no card.",
+          " per person for 28 days for a team. Paying yearly is cheaper. The first 5 days are free" +
+          (plans.autopay ? ", with auto-pay you can cancel anytime." : " and need no card."),
       ],
       [
         "Is there a free CRM for small business?",
@@ -229,9 +230,10 @@ const copy = {
         "भारत में CRM की कीमत कितनी है?",
         "कीमतें अलग-अलग होती हैं। TAG CRM एक व्यक्ति के लिए " +
           price[0] +
-          " प्रति माह और टीम के लिए " +
+          " (28 दिन) और टीम के लिए " +
           price[1] +
-          " प्रति व्यक्ति प्रति माह है। सालाना भुगतान सस्ता है। पहले 5 दिन मुफ़्त हैं, कार्ड नहीं चाहिए।",
+          " प्रति व्यक्ति (28 दिन) है। सालाना भुगतान सस्ता है। पहले 5 दिन मुफ़्त हैं, " +
+          (plans.autopay ? "ऑटो-पे कभी भी कैंसल कर सकते हैं।" : "कार्ड नहीं चाहिए।"),
       ],
       [
         "क्या छोटे बिज़नेस के लिए मुफ़्त CRM है?",

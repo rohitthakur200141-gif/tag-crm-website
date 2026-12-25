@@ -60,9 +60,9 @@ function metadata(item, lang) {
       ? item.heading +
         " के प्लान देखें। Calling " +
         money(plans.calling) +
-        " प्रति माह, Team " +
+        " (28 दिन), Team " +
         money(plans.team) +
-        " प्रति यूज़र प्रति माह और Business की कस्टम कीमत। " +
+        " प्रति यूज़र (28 दिन) और Business की कस्टम कीमत। " +
         plans.discountAt +
         " या अधिक यूज़र पर " +
         plans.percentOff +
@@ -71,9 +71,9 @@ function metadata(item, lang) {
         item.heading +
         " plans. Calling costs " +
         money(plans.calling) +
-        " monthly. Team costs " +
+        " for 28 days. Team costs " +
         money(plans.team) +
-        " per user per month with " +
+        " per user for 28 days, with " +
         plans.percentOff +
         "% off for " +
         plans.discountAt +

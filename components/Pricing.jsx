@@ -121,8 +121,8 @@ function TeamTotal({ users, setUsers, hi, yearly }) {
                   users + " यूज़र का सालाना कुल",
                 )
               : t(
-                  "per month for " + users + " users",
-                  users + " यूज़र का मासिक कुल",
+                  "every 28 days for " + users + " users",
+                  users + " यूज़र का 28 दिन का कुल",
                 )}
           </span>
         </output>
@@ -286,10 +286,16 @@ export default function Pricing({ item, hi }) {
           <p className="trial-line">
             {t(
               plans.trialDays +
-                " days free with every Team feature. No card needed.",
+                " days free with every Team feature. " +
+                (plans.autopay
+                  ? "Set up auto-pay, pay nothing today. Cancel anytime. We’ll remind you before the trial ends."
+                  : "No card needed."),
               "Team के सभी फ़ीचर " +
                 plans.trialDays +
-                " दिन मुफ़्त। कार्ड की ज़रूरत नहीं।",
+                " दिन मुफ़्त। " +
+                (plans.autopay
+                  ? "ऑटो-पे सेट करें, आज कुछ नहीं देना है। कभी भी कैंसल करें। ट्रायल ख़त्म होने से पहले हम याद दिलाएँगे।"
+                  : "कार्ड की ज़रूरत नहीं।"),
             )}
           </p>
           <div
@@ -302,7 +308,7 @@ export default function Pricing({ item, hi }) {
               aria-pressed={!yearly}
               onClick={() => setYearly(false)}
             >
-              {t("Monthly", "मासिक")}
+              {t("28 days", "28 दिन")}
             </button>
             <button
               type="button"
@@ -333,8 +339,12 @@ export default function Pricing({ item, hi }) {
                   {i !== 2 && (
                     <span>
                       {i === 0
-                        ? t("/ month", "/ माह")
-                        : t("/ user / month", "/ यूज़र / माह")}
+                        ? yearly
+                          ? t("/ month", "/ माह")
+                          : t("/ 28 days", "/ 28 दिन")
+                        : yearly
+                          ? t("/ user / month", "/ यूज़र / माह")
+                          : t("/ user / 28 days", "/ यूज़र / 28 दिन")}
                     </span>
                   )}
                 </div>

@@ -1,10 +1,13 @@
-// Monthly prices in INR. yearly = the per-month price when a year is paid up front.
+// Prices in INR for one 28-day plan. yearly = the per-month price when a year is paid up front.
 // Keep these and teamBill in step with lib/plans.js in the CRM, which does the real billing.
 export const plans = Object.freeze({
   calling: 999,
   team: 1199,
   yearly: Object.freeze({ calling: 799, team: 999 }),
+  days: 28,
   trialDays: 5,
+  // Build with NEXT_PUBLIC_AUTOPAY=1 once the CRM runs with AUTOPAY=1: the trial then needs auto-pay, and the pages say so.
+  autopay: process.env.NEXT_PUBLIC_AUTOPAY === "1",
   percentOff: 10,
   discountAt: 6,
   minUsers: 2,
@@ -22,7 +25,7 @@ const precise = new Intl.NumberFormat("en-IN", {
 export function money(amount) {
   return "₹" + (Number.isInteger(amount) ? rupees : precise).format(amount);
 }
-// The bill for one month, or for a whole year. The saving is rounded to a rupee, as at checkout.
+// The bill for 28 days, or for a whole year. The saving is rounded to a rupee, as at checkout.
 export function teamBill(users, period = "month") {
   if (
     !Number.isInteger(users) ||

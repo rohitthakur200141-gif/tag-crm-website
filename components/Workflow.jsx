@@ -94,18 +94,24 @@ export function questions(item, hi) {
       t("How much does TAG CRM cost?", "TAG CRM की कीमत कितनी है?"),
       t(
         price[0] +
-          " a month for one person, or " +
+          " for 28 days for one person, or " +
           price[1] +
-          " per person per month for a team. Paying yearly costs less. The first " +
+          " per person for 28 days for a team. Paying yearly costs less. The first " +
           plans.trialDays +
-          " days are free with every Team feature, and you don’t need a card.",
+          " days are free with every Team feature. " +
+          (plans.autopay
+            ? "You set up auto-pay, pay nothing that day and can cancel anytime. We remind you before the trial ends."
+            : "You don’t need a card."),
         "एक व्यक्ति के लिए " +
           price[0] +
-          " प्रति माह, टीम के लिए " +
+          " (28 दिन), टीम के लिए " +
           price[1] +
-          " प्रति व्यक्ति प्रति माह। सालाना भुगतान सस्ता है। पहले " +
+          " प्रति व्यक्ति (28 दिन)। सालाना भुगतान सस्ता है। पहले " +
           plans.trialDays +
-          " दिन Team के सभी फ़ीचर मुफ़्त हैं और कार्ड नहीं चाहिए।",
+          " दिन Team के सभी फ़ीचर मुफ़्त हैं। " +
+          (plans.autopay
+            ? "ऑटो-पे सेट करें, उस दिन कुछ नहीं देना है और कभी भी कैंसल कर सकते हैं। ट्रायल ख़त्म होने से पहले हम याद दिलाएँगे।"
+            : "कार्ड नहीं चाहिए।"),
       ),
     ],
   ];

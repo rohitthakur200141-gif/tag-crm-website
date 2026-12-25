@@ -66,7 +66,7 @@ await writeFile(
 
 ## Price
 
-Every account starts with ${plans.trialDays} days free, with the Team features and no card. Calling costs ${money(plans.calling)} a month for one user, or ${money(plans.yearly.calling)} a month paid yearly. Team includes Calling and costs ${money(plans.team)} per user per month, or ${money(plans.yearly.team)} paid yearly, with 10% off for six or more users. Automation is not included: WhatsApp automation starts from ₹35,000 and Instagram automation starts from ₹35,000, both one-time. The Business plan is quoted on request.
+Every account starts with ${plans.trialDays} days free, with the Team features${plans.autopay ? ". Auto-pay is set up first, nothing is paid that day, and it can be cancelled anytime" : " and no card"}. Calling costs ${money(plans.calling)} for 28 days for one user, or ${money(plans.yearly.calling)} a month paid yearly. Team includes Calling and costs ${money(plans.team)} per user for 28 days, or ${money(plans.yearly.team)} a month paid yearly, with 10% off for six or more users. Automation is not included: WhatsApp automation starts from ₹35,000 and Instagram automation starts from ₹35,000, both one-time. The Business plan is quoted on request.
 
 Calls go through the user's own phone and SIM. In-CRM dialling, call recording with AI summaries, company caller ID and direct property portal connections are coming soon.
 

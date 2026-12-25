@@ -13,7 +13,9 @@ export function Trust({ item, hi }) {
   const facts = [
     [
       plans.trialDays + t(" days free", " दिन मुफ़्त"),
-      t("No card needed", "कार्ड नहीं चाहिए"),
+      plans.autopay
+        ? t("Pay nothing today. Cancel anytime", "आज कुछ नहीं देना। कभी भी कैंसल करें")
+        : t("No card needed", "कार्ड नहीं चाहिए"),
     ],
     [
       t("Your own SIM", "आपका अपना सिम"),

@@ -62,7 +62,7 @@ export function bindIndustry(hi) {
       ? amount +
         (period === "year"
           ? t(" / year", " / साल")
-          : t(" / month", " / माह")) +
+          : t(" / 28 days", " / 28 दिन")) +
         discount
       : "";
     estimate.hidden = !amount;

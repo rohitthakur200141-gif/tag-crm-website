@@ -26,20 +26,24 @@ export default function Terms() {
       <h2>Free trial and plans</h2>
       <ul>
         <li>
-          The trial lasts {plans.trialDays} days, includes the Team features and
-          needs no card.
+          The trial lasts {plans.trialDays} days, includes the Team features and{" "}
+          {plans.autopay
+            ? "begins when you set up auto-pay. Nothing is charged for the trial. Your bank may take ₹1 to check the account, which is refunded."
+            : "needs no card."}
         </li>
         <li>
-          Calling is for one user at {money(plans.calling)} a month. Team is{" "}
-          {money(plans.team)} per user per month for {plans.minUsers} to{" "}
+          Calling is for one user at {money(plans.calling)} for {plans.days} days. Team is{" "}
+          {money(plans.team)} per user for {plans.days} days, for {plans.minUsers} to{" "}
           {plans.maxUsers} users, with {plans.percentOff}% off for{" "}
           {plans.discountAt} or more users. Yearly prices are shown on the pricing
           section. The price shown is the full price: we don’t add GST at
           present. If that changes, we’ll tell you before your next payment.
         </li>
         <li>
-          You pay in advance for a month or a year. Plans don’t renew or charge
-          you by themselves.
+          You pay in advance for {plans.days} days or a year.{" "}
+          {plans.autopay
+            ? "With auto-pay, the price you agreed to is taken after the trial and then every 28 days, until you cancel. We email you about 2 days before each payment, and you can cancel anytime in Plan & billing."
+            : "Plans don’t renew or charge you by themselves."}
         </li>
         <li>
           When a trial or plan ends you can still see and download your leads, but
