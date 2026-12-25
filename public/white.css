@@ -507,6 +507,7 @@ html body #pricing {
 }
 #pricing .automation-item strong small {
   display: inline-block;
+  margin-left: 3px;
   white-space: nowrap;
   font-size: 13px;
   font-weight: 500;
