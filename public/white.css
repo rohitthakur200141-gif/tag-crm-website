@@ -449,7 +449,7 @@ html body #pricing {
 }
 #pricing .automation-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 13px;
   margin-top: 14px;
 }
@@ -502,6 +502,19 @@ html body #pricing {
   #pricing .automation-grid {
     grid-template-columns: 1fr;
   }
+}
+
+/* Day, time and wishes in the appointment form */
+dialog #booking:not([hidden]) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 12px;
+}
+dialog #booking .wide {
+  grid-column: 1 / -1;
+}
+dialog #booking :is(input, select, textarea) {
+  width: 100%;
 }
 
 /* Why a CRM: covers the particles while it passes, like the prices */

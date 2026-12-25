@@ -79,10 +79,19 @@ export function bindIndustry(hi) {
       else size.removeAttribute("max");
       size.readOnly = selected === "Calling";
       size.value = btn.dataset.users || "1";
+      const expert = btn.dataset.expert !== undefined;
+      const day = (n) =>
+        new Date(Date.now() + n * 864e5).toLocaleDateString("en-CA");
+      $("#booking").hidden = !expert;
+      for (const el of $("#booking").querySelectorAll("input,select,textarea"))
+        el.disabled = !expert;
+      form.elements.namedItem("day").min = day(1);
+      form.elements.namedItem("day").max = day(60);
+      $("#sizeField").hidden = expert && !selected;
       $("#subject").textContent = btn.dataset.subject
         ? btn.dataset.subject
-        : selected === "Business"
-          ? t("Business early access", "Business का अर्ली एक्सेस")
+        : selected === "Premium"
+          ? t("Schedule an appointment", "अपॉइंटमेंट लें")
           : selected
             ? t(selected + " plan enquiry", selected + " प्लान का अनुरोध")
             : btn.textContent.trim();
@@ -92,7 +101,7 @@ export function bindIndustry(hi) {
     };
   });
   $("#close").onclick = () => dialog.close();
-  // Sends the request to the "Website form" lead source in our own CRM, where it joins the call queue.
+  // Sends the request to our own CRM: a "Website form" lead source, or the appointment address, which emails us.
   async function sendLead(data) {
     send.disabled = true;
     say(t("Sending…", "भेज रहे हैं…"));
@@ -104,11 +113,15 @@ export function bindIndustry(hi) {
           name: data.get("name"),
           phone: data.get("phone"),
           email: data.get("email"),
-          Industry: form.dataset.sector,
-          Request: $("#subject").textContent,
-          "Team size": data.get("size"),
-          Estimate: estimate.textContent,
-          "Country / currency": data.get("region"),
+          service:
+            selected === "Premium" ? "Premium plan" : $("#subject").textContent,
+          industry: form.dataset.sector,
+          size: $("#sizeField").hidden ? "" : data.get("size"),
+          estimate: estimate.textContent,
+          region: data.get("region"),
+          day: data.get("day") || "",
+          time: data.get("time") || "",
+          message: data.get("message") || "",
           page: location.origin + location.pathname,
           consent: data.get("consent") === "on",
           _hp: data.get("_hp"),
@@ -119,7 +132,7 @@ export function bindIndustry(hi) {
         const wrong = response.status === 422;
         throw new Error(
           wrong
-            ? t("Check the mobile number.", "मोबाइल नंबर जाँचें।")
+            ? t("Check the mobile number and day.", "मोबाइल नंबर और दिन जाँचें।")
             : response.status === 429
               ? t(
                   "Too many tries. Please email us instead.",
@@ -165,6 +178,10 @@ export function bindIndustry(hi) {
       "Work email: " + data.get("email"),
       "Team size: " + data.get("size"),
       estimate.textContent,
+      data.get("day")
+        ? "Appointment: " + data.get("day") + ", " + data.get("time")
+        : "",
+      data.get("message") ? "Needs: " + data.get("message") : "",
       data.get("region") ? "Country / currency: " + data.get("region") : "",
     ]
       .filter(Boolean)

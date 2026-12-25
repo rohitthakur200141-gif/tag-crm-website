@@ -50,8 +50,10 @@ export default function Terms() {
           calling and importing pause until you choose a plan.
         </li>
         <li>
-          Features marked “Coming soon” aren’t part of any plan until they’re
-          released.
+          Premium features, automation, websites, apps, software and Meta ads
+          aren’t part of Calling, Team or the trial. We build them after we agree
+          with you on the work and its price. Prices marked “From” are starting
+          prices.
         </li>
       </ul>
       <h2>Using TAG CRM lawfully</h2>

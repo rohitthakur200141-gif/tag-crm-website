@@ -8,6 +8,8 @@ import Listen from "./Listen";
 import ThemePicker from "./ThemePicker";
 import { SUPPORT, APP_URL, LEAD_URL, signupUrl, loginUrl } from "../config";
 import Pricing from "./Pricing";
+// Requests go to our own CRM: a lead source if one is set, else its appointment address, which emails us.
+const REQUEST_URL = LEAD_URL || (APP_URL && APP_URL + "/api/expert");
 function Icon({ d = "M4 12H20M13 5L20 12L13 19" }) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -262,7 +264,7 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
           id="contact"
           data-sector={item.key}
           data-email={SUPPORT}
-          data-lead-url={LEAD_URL || undefined}
+          data-lead-url={REQUEST_URL || undefined}
         >
           <div className="row">
             <span className="label">{item.heading}</span>
@@ -273,7 +275,7 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
           <h2 id="subject">{label}</h2>
           <div id="estimate" aria-live="polite" hidden />
           <p>
-            {LEAD_URL
+            {REQUEST_URL
               ? t(
                   "Leave your number and we’ll call you back.",
                   "अपना नंबर दें, हम आपको कॉल करेंगे।",
@@ -315,7 +317,29 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
               required
             />
           </label>
-          <label>
+          {/* Only for "Schedule an appointment" and our services (bindIndustry.js). */}
+          <div id="booking" hidden>
+            <label>
+              {t("Day", "दिन")}
+              <input type="date" name="day" required disabled />
+            </label>
+            <label>
+              {t("Time", "समय")}
+              <select name="time" disabled>
+                <option value="Morning">{t("Morning", "सुबह")}</option>
+                <option value="Afternoon">{t("Afternoon", "दोपहर")}</option>
+                <option value="Evening">{t("Evening", "शाम")}</option>
+              </select>
+            </label>
+            <label className="wide">
+              {t(
+                "What should we build? (optional)",
+                "आपको क्या बनवाना है? (वैकल्पिक)",
+              )}
+              <textarea name="message" rows={3} maxLength={1500} disabled />
+            </label>
+          </div>
+          <label id="sizeField">
             {t("Team size", "टीम में सदस्य")}
             <input
               type="number"
@@ -354,7 +378,7 @@ export function IndustryFooter({ item, hi, paused, onMotion }) {
           />
           <p id="formStatus" role="status" aria-live="polite" hidden />
           <button className="gold" id="sendRequest">
-            {LEAD_URL
+            {REQUEST_URL
               ? t("Send request", "अनुरोध भेजें")
               : t("Open email draft", "ईमेल ड्राफ़्ट खोलें")}{" "}
             <Icon />

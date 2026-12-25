@@ -1,8 +1,15 @@
 import { useState } from "react";
-import { plans, automationFrom, money, teamBill } from "../pricing.mjs";
+import {
+  plans,
+  automationFrom,
+  websiteFrom,
+  adsFrom,
+  money,
+  teamBill,
+} from "../pricing.mjs";
 import { APP_URL, signupUrl } from "../config";
 
-const names = ["Calling", "Team", "Business"];
+const names = ["Calling", "Team", "Premium"];
 const ids = ["calling", "team", "business"];
 
 // Use each industry's own vocabulary for the lead handoff.
@@ -145,17 +152,18 @@ function TeamTotal({ users, setUsers, hi, yearly }) {
   );
 }
 
-// Automation isn't part of any plan: it's set up for each customer and priced separately.
-function AutomationPrices({ hi }) {
+// Work our team does for customers. It isn't part of any plan: each job is priced separately.
+function Services({ hi }) {
   const t = (en, hn) => (hi ? hn : en);
-  const from = t(
-    "From " + money(automationFrom),
-    money(automationFrom) + " से शुरू",
-  );
+  const from = (n) => t("From " + money(n), money(n) + " से शुरू");
+  const once = t("one-time", "एक बार"),
+    monthly = t("per month", "हर महीने"),
+    quote = t("Custom quote", "कस्टम कोटेशन");
   const options = [
     [
       t("WhatsApp automation", "WhatsApp ऑटोमेशन"),
-      from,
+      from(automationFrom),
+      once,
       t(
         "Welcome messages, follow-ups and reminders that go out by themselves.",
         "स्वागत संदेश, फ़ॉलो-अप और रिमाइंडर अपने आप जाएँ।",
@@ -163,7 +171,8 @@ function AutomationPrices({ hi }) {
     ],
     [
       t("Instagram automation", "Instagram ऑटोमेशन"),
-      from,
+      from(automationFrom),
+      once,
       t(
         "Automatic replies, with new enquiries sent into your CRM.",
         "अपने आप जवाब, और नई पूछताछ सीधे आपके CRM में।",
@@ -171,33 +180,75 @@ function AutomationPrices({ hi }) {
     ],
     [
       t("Any other automation", "कोई और ऑटोमेशन"),
-      t("Custom quote", "कस्टम कोटेशन"),
+      quote,
+      "",
       t(
-        "The price depends on what you want. Tell us and we’ll quote for it.",
-        "कीमत आपकी ज़रूरत पर निर्भर है। हमें बताएँ, हम कोटेशन देंगे।",
+        "Tell us what you want to happen by itself, and we’ll build it.",
+        "जो काम अपने आप होना चाहिए, हमें बताएँ। हम बना देंगे।",
+      ),
+    ],
+    [
+      t("Website development", "वेबसाइट डेवलपमेंट"),
+      from(websiteFrom),
+      once,
+      t(
+        "A website that works on phones and brings enquiries into your CRM.",
+        "फ़ोन पर अच्छी चलने वाली वेबसाइट, जिसकी पूछताछ आपके CRM में आए।",
+      ),
+    ],
+    [
+      t("App development", "ऐप डेवलपमेंट"),
+      quote,
+      "",
+      t(
+        "A mobile app for your customers or your team.",
+        "आपके ग्राहकों या टीम के लिए मोबाइल ऐप।",
+      ),
+    ],
+    [
+      t("Software development", "सॉफ़्टवेयर डेवलपमेंट"),
+      quote,
+      "",
+      t(
+        "Your own software for the way your business works.",
+        "आपके काम के तरीके के हिसाब से आपका अपना सॉफ़्टवेयर।",
+      ),
+    ],
+    [
+      t("Meta ads", "Meta विज्ञापन"),
+      from(adsFrom),
+      monthly,
+      t(
+        "We run your Facebook and Instagram ads and send the leads into your CRM.",
+        "हम आपके Facebook और Instagram विज्ञापन चलाते हैं और लीड आपके CRM में भेजते हैं।",
       ),
     ],
   ];
   return (
     <div className="automation-prices">
-      <h3>{t("Automation, set up for you", "ऑटोमेशन, हम सेट करके देंगे")}</h3>
+      <h3>{t("Built for you by our experts", "हमारे एक्सपर्ट आपके लिए बनाएँगे")}</h3>
       <p>
         {t(
-          "A one-time price, paid separately. Not included in Calling, Team or the free trial.",
-          "एक बार की कीमत, प्लान से अलग। Calling, Team या फ़्री ट्रायल में शामिल नहीं।",
+          "Starting prices, paid separately. Not included in any plan or the free trial.",
+          "शुरुआती कीमतें, प्लान से अलग। किसी प्लान या फ़्री ट्रायल में शामिल नहीं।",
         )}
       </p>
       <div className="automation-grid">
-        {options.map(([name, price, blurb]) => (
+        {options.map(([name, price, unit, blurb]) => (
           <div key={name} className="automation-item">
             <h4>{name}</h4>
             <strong>
               {price}
-              {price === from && <small> {t("one-time", "एक बार")}</small>}
+              {unit && <small> {unit}</small>}
             </strong>
             <p>{blurb}</p>
-            <button type="button" data-contact="" data-subject={name}>
-              {t("Get a quote", "कोटेशन माँगें")}
+            <button
+              type="button"
+              data-contact=""
+              data-subject={name}
+              data-expert=""
+            >
+              {t("Talk to an expert", "एक्सपर्ट से बात करें")}
             </button>
           </div>
         ))}
@@ -217,15 +268,15 @@ export default function Pricing({ item, hi }) {
   const badges = [
     "",
     t("Most popular", "सबसे लोकप्रिय"),
-    t("Coming soon", "जल्द उपलब्ध"),
+    t("Made for you", "आपके लिए बना"),
   ];
   const benefitLabels = t(
     [
       "For one caller",
       "Everything in Calling, plus",
-      "Everything in Team, plus",
+      "Everything in Team, plus we build",
     ],
-    ["एक कॉलर के लिए", "Calling के सभी फ़ीचर, साथ में", "Team के सभी फ़ीचर, साथ में"],
+    ["एक कॉलर के लिए", "Calling के सभी फ़ीचर, साथ में", "Team के सभी फ़ीचर, साथ में हम बनाएँगे"],
   );
   const additions = [
     [
@@ -246,6 +297,10 @@ export default function Pricing({ item, hi }) {
         "AI call summaries in Hindi and English",
         "हिंदी और अंग्रेज़ी में AI कॉल सारांश",
       ),
+      t(
+        "Additional features made for your business",
+        "आपके बिज़नेस के लिए अलग से बने फ़ीचर",
+      ),
       item.key === "real-estate"
         ? t("Connect property portals to TAG CRM", "प्रॉपर्टी पोर्टल जोड़ें")
         : t("Custom integrations for your team", "टीम के लिए कस्टम इंटीग्रेशन"),
@@ -253,10 +308,10 @@ export default function Pricing({ item, hi }) {
   ];
   const trial = t("Start free trial", "फ़्री ट्रायल शुरू करें");
   const actions = APP_URL
-    ? [trial, trial, t("Request early access", "अर्ली एक्सेस माँगें")]
+    ? [trial, trial, t("Schedule an appointment", "अपॉइंटमेंट लें")]
     : t(
-        ["Choose Calling", "Choose Team", "Request early access"],
-        ["Calling चुनें", "Team चुनें", "अर्ली एक्सेस माँगें"],
+        ["Choose Calling", "Choose Team", "Schedule an appointment"],
+        ["Calling चुनें", "Team चुनें", "अपॉइंटमेंट लें"],
       );
   return (
     <>
@@ -367,8 +422,8 @@ export default function Pricing({ item, hi }) {
                         "Calling से " + delta + " ज़्यादा प्रति यूज़र",
                       ),
                       t(
-                        "Built around your sales process",
-                        "आपकी ज़रूरतों के अनुसार",
+                        "What you need, we will create",
+                        "जो आपको चाहिए, हम बनाएँगे",
                       ),
                     ][i]
                   }
@@ -405,6 +460,7 @@ export default function Pricing({ item, hi }) {
                     type="button"
                     data-contact=""
                     data-plan={name}
+                    data-expert={i === 2 ? "" : undefined}
                     data-users={i === 1 ? users : 1}
                     data-period={yearly ? "year" : "month"}
                     className="plan-action"
@@ -415,7 +471,7 @@ export default function Pricing({ item, hi }) {
               </article>
             ))}
           </div>
-          <AutomationPrices hi={hi} />
+          <Services hi={hi} />
           <p className="plan-note">
             {t(
               "The price you see is the full price in INR. Plans don’t renew by themselves.",

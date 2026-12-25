@@ -2,7 +2,7 @@ import { copyFile, readFile, writeFile } from "node:fs/promises";
 import nextEnv from "@next/env";
 import { missing } from "../business.mjs";
 import { groups, guidePath } from "../content/groups.mjs";
-import { plans, money } from "../pricing.mjs";
+import { plans, money, websiteFrom, adsFrom } from "../pricing.mjs";
 // Same settings files as "next build" (.env.production.local), so the sitemap and the pages use one address.
 nextEnv.loadEnvConfig(process.cwd(), false, { info() {}, error: console.error });
 await copyFile("out/hi.html", "out/hi/index.html");
@@ -66,9 +66,9 @@ await writeFile(
 
 ## Price
 
-Every account starts with ${plans.trialDays} days free, with the Team features${plans.autopay ? ". Auto-pay is set up first, nothing is paid that day, and it can be cancelled anytime" : " and no card"}. Calling costs ${money(plans.calling)} for 28 days for one user, or ${money(plans.yearly.calling)} a month paid yearly. Team includes Calling and costs ${money(plans.team)} per user for 28 days, or ${money(plans.yearly.team)} a month paid yearly, with 10% off for six or more users. Automation is not included: WhatsApp automation starts from ₹35,000 and Instagram automation starts from ₹35,000, both one-time. The Business plan is quoted on request.
+Every account starts with ${plans.trialDays} days free, with the Team features${plans.autopay ? ". Auto-pay is set up first, nothing is paid that day, and it can be cancelled anytime" : " and no card"}. Calling costs ${money(plans.calling)} for 28 days for one user, or ${money(plans.yearly.calling)} a month paid yearly. Team includes Calling and costs ${money(plans.team)} per user for 28 days, or ${money(plans.yearly.team)} a month paid yearly, with 10% off for six or more users. Automation is not included: WhatsApp automation starts from ₹35,000 and Instagram automation starts from ₹35,000, both one-time. Website development starts from ${money(websiteFrom)} one-time and Meta ads from ${money(adsFrom)} per month. App and software development, and the Premium plan, are quoted after an appointment with an expert.
 
-Calls go through the user's own phone and SIM. In-CRM dialling, call recording with AI summaries, company caller ID and direct property portal connections are coming soon.
+Calls go through the user's own phone and SIM. In-CRM dialling, call recording with AI summaries, company caller ID and direct property portal connections are Premium features, built on request.
 
 ${groups
   .map(

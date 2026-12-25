@@ -173,7 +173,7 @@ for (const locale of ["en", "hi"]) {
       assert.equal((compare.match(/<canvas id="field"/g) || []).length, 1);
       assert.equal((compare.match(/<h1[ >]/g) || []).length, 1);
       assert.equal((compare.match(/<article id="plan-/g) || []).length, 3);
-      for (const key of ["Calling", "Team", "Business"])
+      for (const key of ["Calling", "Team", "Premium"])
         assert(compare.includes('data-plan="' + key + '"'));
       assert(
         compare.includes("₹999") &&
@@ -185,7 +185,9 @@ for (const locale of ["en", "hi"]) {
       for (const p of [page, compare])
         assert(
           p.includes('class="automation-prices"') &&
-            (p.match(/₹35,000/g) || []).length >= 2,
+            (p.match(/₹35,000/g) || []).length >= 2 &&
+            p.includes("₹41,000") &&
+            p.includes("₹21,000"),
           path,
         );
       assert(!compare.includes("₹1,299") && !compare.includes("₹1,999"));
@@ -198,10 +200,15 @@ for (const locale of ["en", "hi"]) {
       );
       assert(
         compare.includes(
-          locale === "hi" ? "Team के सभी फ़ीचर" : "Everything in Team, plus",
+          locale === "hi" ? "Team के सभी फ़ीचर" : "Everything in Team, plus we build",
         ),
       );
-      assert(compare.includes(locale === "hi" ? "जल्द उपलब्ध" : "Coming soon"));
+      assert(!/Coming soon|जल्द उपलब्ध/.test(compare), comparePath);
+      assert(
+        compare.includes(
+          locale === "hi" ? "अपॉइंटमेंट लें" : "Schedule an appointment",
+        ),
+      );
       const canonical = compare.match(/rel="canonical" href="([^"]+)"/)?.[1];
       assert(canonical?.endsWith(comparePath), comparePath);
       // The price pages stay out of search results: they are the same for every business.

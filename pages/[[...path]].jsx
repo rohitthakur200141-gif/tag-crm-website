@@ -62,7 +62,7 @@ function metadata(item, lang) {
         money(plans.calling) +
         " (28 दिन), Team " +
         money(plans.team) +
-        " प्रति यूज़र (28 दिन) और Business की कस्टम कीमत। " +
+        " प्रति यूज़र (28 दिन) और Premium की कस्टम कीमत। " +
         plans.discountAt +
         " या अधिक यूज़र पर " +
         plans.percentOff +
@@ -77,7 +77,7 @@ function metadata(item, lang) {
         plans.percentOff +
         "% off for " +
         plans.discountAt +
-        "+ users. Get a custom Business quote."
+        "+ users. Get a custom Premium quote."
     : item
       ? item.description
       : home.description;
