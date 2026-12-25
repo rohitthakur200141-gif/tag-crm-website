@@ -184,7 +184,8 @@ for (const locale of ["en", "hi"]) {
       );
       for (const p of [page, compare])
         assert(
-          p.includes('class="automation-prices"') &&
+          (p.match(/class="service-icon /g) || []).length === 7 &&
+            p.includes('class="automation-prices"') &&
             (p.match(/₹35,000/g) || []).length >= 2 &&
             p.includes("₹41,000") &&
             p.includes("₹21,000"),

@@ -461,9 +461,43 @@ html body #pricing {
   background: #f1f6ff;
 }
 #pricing .automation-item h4 {
+  display: flex;
+  align-items: center;
+  gap: 9px;
   margin: 0;
   font-size: 15px;
   line-height: 1.3;
+}
+#pricing .service-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: #2458cf;
+}
+#pricing .service-icon.whatsapp {
+  background: #1fae55;
+}
+#pricing .service-icon.instagram {
+  background: radial-gradient(circle at 28% 108%, #fdd35c 0 12%, #f9643b 38%, #d62e7f 62%, #6a45d1 100%);
+}
+#pricing .service-icon.meta {
+  background: #0866ff;
+}
+#pricing .service-icon svg {
+  width: 19px;
+  height: 19px;
+  fill: none;
+  stroke: #fff;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+#pricing .service-icon.solid svg {
+  fill: #fff;
+  stroke: none;
 }
 #pricing .automation-item strong {
   margin-top: 6px;
@@ -472,6 +506,8 @@ html body #pricing {
   letter-spacing: -0.035em;
 }
 #pricing .automation-item strong small {
+  display: inline-block;
+  white-space: nowrap;
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
