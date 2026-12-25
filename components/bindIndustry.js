@@ -106,7 +106,11 @@ export function bindIndustry(hi) {
     send.disabled = true;
     say(t("Sending…", "भेज रहे हैं…"));
     try {
-      const response = await fetch(form.dataset.leadUrl, {
+      // The site opens with and without "www"; the CRM only takes requests from the address the visitor is on.
+      const bare = (host) => host.replace(/^www\./, "");
+      const target = new URL(form.dataset.leadUrl, location.href);
+      if (bare(target.host) === bare(location.host)) target.host = location.host;
+      const response = await fetch(target, {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
