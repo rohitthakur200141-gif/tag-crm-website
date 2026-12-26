@@ -1,7 +1,7 @@
 /* Clear glass on soft white, the same as inside TAG CRM, on every page.
    Raised parts (cards, buttons) catch the light on their upper edge, carry a reflection and let light out at the bottom.
    Pressed-in parts (fields, tracks, an open question) are hollows. The main button of each part is blue glass.
-   Real blur (--frost) is only for what has something sharp behind it: the tray of links, windows, and the sheets that
+   Real blur (--frost) is only for what has something sharp behind it: the bar at the top, windows, and the sheets that
    slide over the ball. The light behind everything else is soft already, so paint is enough and scrolling stays quick.
    --spark recolours every accent (words, icons), --dot the bright bits (bars, dots), --blue-glass the main buttons. */
 
@@ -487,6 +487,8 @@
     border-radius: 99px !important;
   }
   .entry-lang,
+  .plans-link,
+  .language,
   .actions a,
   .actions .listen,
   .plan-note button {
@@ -495,7 +497,8 @@
   .actions .gold {
     padding-inline: 22px !important;
   }
-  .entry-lang {
+  .entry-lang,
+  .language {
     display: inline-flex;
     align-items: center;
     justify-content: center;
@@ -568,66 +571,45 @@
     box-shadow: var(--up-xs) !important;
   }
 
-  /* ---------- The hero: one thick plate of clear glass, with the logo and the links lying on it ----------
-     There is no bar of its own at the top. The plate is behind the ball, so the ball floats in front of it.
-     The links are raised keys in one hollow tray, and the row leaves with the hero when you scroll. */
-  .journey .hero::before,
-  .price-page::before {
-    content: "";
-    position: absolute;
-    z-index: 0;
-    inset: calc(var(--plate) - var(--bar)) max(var(--plate), 50% - 860px) 0;
-    border-radius: 46px;
-    background: var(--pane);
-    box-shadow: var(--up-lg);
-    pointer-events: none;
-  }
-  .price-page::before {
-    top: var(--plate);
-  }
+  /* ---------- The bar at the top: a sheet of frosted glass floating over the page ---------- */
   .industry header {
     border: 0 !important;
     background: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .industry header::before {
-    display: none !important;
+  .industry header::before,
+  .policy-head::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: -1;
+    border-radius: 28px;
+    background: var(--window) !important;
+    box-shadow: var(--up-card) !important;
+    pointer-events: none;
   }
-  .industry .utility,
-  .policy-head:not(.guide-head) nav {
-    border-radius: 99px;
-    background: var(--well);
-    box-shadow: var(--in);
+  .industry header::before {
+    inset: 8px calc((100% - min(85vw, 1420px)) / 2 - 26px) !important;
     -webkit-backdrop-filter: var(--frost);
     backdrop-filter: var(--frost);
   }
-  /* The logo stands on the glass. */
-  :is(.industry header, .policy-head) [data-brand] {
-    filter: drop-shadow(0 12px 9px rgb(var(--sh) / 0.22));
-  }
-  /* On the policy pages the tray is a switch: only the page you are on is raised. */
-  .policy-head:not(.guide-head) nav a:not([aria-current]) {
-    background: none !important;
-    box-shadow: none !important;
-  }
-  .policy-head nav a[aria-current] {
-    color: var(--spark) !important;
-  }
   .policy-head {
+    position: relative;
+    z-index: 1;
     border: 0 !important;
   }
-  /* The tray leans a little with the mouse, like the cards. */
-  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
-    .industry .utility {
-      transition:
-        --rx 0.22s ease-out,
-        --ry 0.22s ease-out,
-        transform 0.22s ease-out;
-    }
-    .industry .utility:hover {
-      transform: perspective(700px) rotateX(var(--rx)) rotateY(var(--ry));
-    }
+  .policy-head::before {
+    inset: 8px -22px !important;
+  }
+  .policy-head nav a {
+    padding: 0 15px;
+    border-radius: 99px;
+  }
+  .policy-head nav a[aria-current] {
+    background: var(--well) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--in-sm) !important;
   }
 
   /* ---------- Sheets of glass that slide over the ball ----------
@@ -943,23 +925,27 @@
     box-shadow: var(--up-blue) !important;
   }
 
-  /* ---------- Reading pages: the top row and the words lie on one sheet ---------- */
-  .policy-sheet {
+  /* ---------- Reading pages: the words lie on one sheet ---------- */
+  .policy:not(.guide) {
     display: flow-root;
     position: relative;
-    isolation: isolate;
   }
-  .policy-sheet::before {
+  .policy:not(.guide)::before {
     content: "";
     position: absolute;
     z-index: -1;
-    inset: 14px max(8px, 50% - 414px) -14px;
+    inset: 14px -34px -14px;
     border-radius: 40px;
     background: var(--pane);
     box-shadow: var(--up-card);
   }
 
   @media (max-width: 850px) {
+    .industry .utility {
+      gap: 9px !important;
+    }
+    .plans-link,
+    .language,
     .entry-lang {
       padding: 8px 11px !important;
       min-height: 38px !important;
@@ -970,20 +956,43 @@
     .plan-note button {
       margin: 8px 0 0 !important;
     }
-    .policy-sheet::before {
-      top: 8px;
-      border-radius: 30px;
+    .policy-head::before {
+      inset: 8px -12px !important;
+      border-radius: 24px;
+    }
+    .policy:not(.guide)::before {
+      inset: 8px -12px -12px;
+      border-radius: 28px;
     }
   }
   @media (max-width: 800px) {
-    .journey .hero::before,
-    .price-page::before {
-      border-radius: 32px;
+    .industry header::before {
+      inset: 5px 8px !important;
+      border-radius: 24px;
     }
   }
   @media (max-width: 460px) {
+    .industry .utility {
+      gap: 7px !important;
+    }
+    .plans-link,
+    .language {
+      padding: 7px 10px !important;
+      min-height: 36px !important;
+      font-size: 13px;
+    }
+    .industry header [data-brand="industry"] {
+      --mark-width: clamp(59px, 19vw, 82px) !important;
+    }
     #entryList {
       gap: 11px !important;
+    }
+    .policy-head nav {
+      gap: 7px;
+    }
+    .policy-head nav a {
+      padding: 0 11px;
+      font-size: 14px;
     }
   }
   /* Windows high contrast removes shadows: draw plain edges there. */
@@ -1003,8 +1012,6 @@
       .trust li,
       .why-pairs li,
       .early > div,
-      .industry .utility,
-      .policy-head nav,
       dialog,
       dialog input,
       dialog select,
@@ -1092,6 +1099,12 @@ html dialog #contact [hidden] {
   right: 0;
   bottom: max(6px, env(safe-area-inset-bottom));
   left: 0;
+}
+@media (max-width: 760px) {
+  /* The footer has the sign-in link on phones; the header has no room for it. */
+  .industry .utility .sign-in {
+    display: none;
+  }
 }
 html dialog .consent-line a {
   font-size: inherit;

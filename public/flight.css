@@ -28,7 +28,8 @@ html:not([data-flight="enter"]) #industryGate.gate-exit {
 html[data-flight] .gate-colour {
   visibility: visible;
 }
-html[data-flight] .journey {
+html[data-flight] .journey,
+html[data-flight] .motion-track .stage {
   overflow: visible;
 }
 html[data-flight] .motion-track .stage {
@@ -62,17 +63,28 @@ html[data-flight="back"][data-page="home"] body {
   background-position: left var(--from-top);
   background-repeat: no-repeat;
 }
-/* The hero's plate of glass */
-html[data-flight="enter"] :is(.journey .hero, .price-page)::before {
-  animation: plate-in 0.66s 0.23s both;
+html[data-flight="enter"] .industry header::before {
+  animation: header-rise 0.66s 0.23s both;
 }
-html[data-flight="back"] :is(.journey .hero, .price-page)::before {
+html[data-flight="enter"] .industry header {
+  animation: rim-rise 0.66s 0.23s both;
+}
+html[data-flight="back"] .industry header {
+  border-bottom-color: transparent;
+  transition: border-color 0.16s;
+}
+html[data-flight="back"] .industry header::before {
   opacity: 0;
   transition: opacity 0.16s;
 }
-@keyframes plate-in {
+@keyframes header-rise {
   from {
     opacity: 0;
+  }
+}
+@keyframes rim-rise {
+  from {
+    border-bottom-color: transparent;
   }
 }
 .journey .headline h1:focus {
