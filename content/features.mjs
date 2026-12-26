@@ -1,4 +1,4 @@
-// Every feature of each plan, for the "See all features" window (components/Features.jsx): [heading, icon, colour, lines].
+// Every feature of each plan, for the "See all features" window (components/Features.jsx): [heading, icon, lines].
 // Keep it in step with PLANS in the CRM's lib/plans.js, and list only what works today.
 import { plans } from "../pricing.mjs";
 
@@ -7,7 +7,6 @@ const off =
 const offHi =
   plans.discountAt + " या ज़्यादा यूज़र पर " + plans.percentOff + "% छूट";
 
-export const planTone = { calling: "teal", team: "blue", business: "gold" };
 // A line [text, plan] opens that plan's list.
 export const features = {
   en: {
@@ -15,7 +14,6 @@ export const features = {
       [
         "Main features",
         "star",
-        "teal",
         [
           "Tap-to-call queue using your own phone and SIM",
           "Import Excel, CSV, PDF, photos and contacts",
@@ -26,7 +24,6 @@ export const features = {
       [
         "Calling",
         "phone",
-        "green",
         [
           "Call from your laptop with Phone Link, or scan to dial",
           "Quick “How did it go?” after every call, with call time",
@@ -39,7 +36,6 @@ export const features = {
       [
         "Leads",
         "users",
-        "blue",
         [
           "Paste thousands of leads at once",
           "Leads from your website form, Facebook, Instagram and Google ads",
@@ -54,7 +50,6 @@ export const features = {
       [
         "Selling",
         "card",
-        "orange",
         [
           "Deals board with sales forecast",
           "Quotations, invoices and receipts",
@@ -68,7 +63,6 @@ export const features = {
       [
         "Reports and safety",
         "chart",
-        "violet",
         [
           "Call, lead and sales reports",
           "English and 9 Indian languages",
@@ -81,7 +75,6 @@ export const features = {
       [
         "Main features",
         "star",
-        "blue",
         [
           ["Everything in Calling", "calling"],
           "Add callers, managers and admins",
@@ -92,7 +85,6 @@ export const features = {
       [
         "Your people",
         "users",
-        "green",
         [
           "Make teams, each with its own manager",
           "Callers see only their own leads",
@@ -103,7 +95,6 @@ export const features = {
       [
         "Sharing leads",
         "share",
-        "pink",
         [
           "New leads shared in turns (round-robin)",
           "Rules, such as “City is Pune goes to Amit”",
@@ -113,7 +104,6 @@ export const features = {
       [
         "For managers",
         "chart",
-        "violet",
         [
           "Every lead and call in one place",
           "Reports for each person",
@@ -122,13 +112,12 @@ export const features = {
           "Record of important changes and who made them",
         ],
       ],
-      ["Saving", "tag", "orange", [off]],
+      ["Saving", "tag", [off]],
     ],
     business: [
       [
         "Main features",
         "star",
-        "gold",
         [
           ["Everything in Team", "team"],
           "Additional features made for your business",
@@ -139,7 +128,6 @@ export const features = {
       [
         "What we can build for you",
         "bolt",
-        "violet",
         [
           "Call recording and AI call summary in Hindi and English",
           "Your company number shown to every lead",
@@ -155,7 +143,6 @@ export const features = {
       [
         "मुख्य फ़ीचर",
         "star",
-        "teal",
         [
           "अपने फ़ोन और सिम से एक टैप में कॉल",
           "Excel, CSV, PDF, फ़ोटो और कॉन्टैक्ट से लीड जोड़ें",
@@ -166,7 +153,6 @@ export const features = {
       [
         "कॉलिंग",
         "phone",
-        "green",
         [
           "Phone Link से लैपटॉप से कॉल करें, या स्कैन करके डायल करें",
           "हर कॉल के बाद तुरंत लिखें कि बात कैसी रही, कॉल के समय के साथ",
@@ -179,7 +165,6 @@ export const features = {
       [
         "लीड",
         "users",
-        "blue",
         [
           "हज़ारों लीड एक साथ पेस्ट करें",
           "वेबसाइट फ़ॉर्म, Facebook, Instagram और Google विज्ञापन से लीड",
@@ -194,7 +179,6 @@ export const features = {
       [
         "बिक्री",
         "card",
-        "orange",
         [
           "डील बोर्ड, बिक्री के अनुमान के साथ",
           "कोटेशन, इनवॉइस और रसीदें",
@@ -208,7 +192,6 @@ export const features = {
       [
         "रिपोर्ट और सुरक्षा",
         "chart",
-        "violet",
         [
           "कॉल, लीड और बिक्री की रिपोर्ट",
           "अंग्रेज़ी और 9 भारतीय भाषाएँ",
@@ -221,7 +204,6 @@ export const features = {
       [
         "मुख्य फ़ीचर",
         "star",
-        "blue",
         [
           ["Calling के सभी फ़ीचर", "calling"],
           "कॉलर, मैनेजर और एडमिन जोड़ें",
@@ -232,7 +214,6 @@ export const features = {
       [
         "आपकी टीम",
         "users",
-        "green",
         [
           "टीम बनाएँ, हर टीम का अपना मैनेजर",
           "कॉलर को सिर्फ़ अपनी लीड दिखें",
@@ -243,7 +224,6 @@ export const features = {
       [
         "लीड बाँटना",
         "share",
-        "pink",
         [
           "नई लीड बारी-बारी से सबको मिलें",
           "नियम बनाएँ, जैसे “शहर पुणे हो तो अमित को”",
@@ -253,7 +233,6 @@ export const features = {
       [
         "मैनेजर के लिए",
         "chart",
-        "violet",
         [
           "हर लीड और कॉल एक ही जगह",
           "हर व्यक्ति की रिपोर्ट",
@@ -262,13 +241,12 @@ export const features = {
           "ज़रूरी बदलाव किसने किए, इसका रिकॉर्ड",
         ],
       ],
-      ["बचत", "tag", "orange", [offHi]],
+      ["बचत", "tag", [offHi]],
     ],
     business: [
       [
         "मुख्य फ़ीचर",
         "star",
-        "gold",
         [
           ["Team के सभी फ़ीचर", "team"],
           "आपके बिज़नेस के लिए अलग से बने फ़ीचर",
@@ -279,7 +257,6 @@ export const features = {
       [
         "हम आपके लिए क्या बना सकते हैं",
         "bolt",
-        "violet",
         [
           "कॉल रिकॉर्डिंग और हिंदी व अंग्रेज़ी में AI कॉल सारांश",
           "हर लीड को आपकी कंपनी का नंबर दिखे",

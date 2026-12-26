@@ -45,17 +45,9 @@ function Glyph({ d, ...attrs }) {
   );
 }
 
-// Every business keeps its own colour, in the list and once it is chosen (the classes t-… in public/glass.css).
-const TONES = ["blue", "green", "violet", "pink", "red", "orange", "teal"];
-const toneOf = ({ key }) =>
-  TONES[en.findIndex((i) => i.key === key) % TONES.length];
-
 function Jewel({ industry }) {
   return (
-    <span
-      className={"jewel" + (industry ? " t-" + toneOf(industry) : "")}
-      aria-hidden="true"
-    >
+    <span className="jewel" aria-hidden="true">
       {industry ? (
         <Glyph d={industry.icon} />
       ) : (
@@ -331,6 +323,7 @@ export default function IndustryGate({
               <button
                 type="button"
                 id="entryGo"
+                className={picked ? "" : "waiting"}
                 // Nothing chosen yet: it opens the list, so it is never a dead button.
                 onClick={() => (picked ? onEnter(picked) : browse())}
               >

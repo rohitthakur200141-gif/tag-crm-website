@@ -3,6 +3,7 @@ import { strict as assert } from "node:assert";
 import { createHash } from "node:crypto";
 import { groups, guidePath } from "../content/groups.mjs";
 import { reviews, logos } from "../content/proof.mjs";
+import { features } from "../content/features.mjs";
 import { plans, teamBill, money, pricingPath } from "../pricing.mjs";
 assert.equal(money(plans.calling), "₹999");
 assert.equal(money(plans.team), "₹1,199");
@@ -286,6 +287,30 @@ for (const locale of ["en", "hi"]) {
 assert.equal(paths.size, 62);
 assert(read("out/colours.html").includes("0;url=/"));
 assert(read("out/white.css").includes(".plan-card"));
+
+// The "See all features" window: every group is [heading, icon, lines], and Hindi has the same groups and lines as English.
+// A wrong shape stops the whole page when someone opens the window.
+const drawn = [
+  ...read("components/Features.jsx")
+    .match(/const ICONS = \{([\s\S]*?)\n\};/)[1]
+    .matchAll(/^ {2}(\w+):/gm),
+].map((m) => m[1]);
+for (const plan of ["calling", "team", "business"]) {
+  const shape = (lang) =>
+    features[lang][plan].map(([, icon, lines]) => [icon, lines.length]);
+  for (const lang of ["en", "hi"])
+    for (const group of features[lang][plan]) {
+      assert.equal(group.length, 3, plan + " " + group[0]);
+      const [heading, icon, lines] = group;
+      assert(heading && drawn.includes(icon) && lines.length, plan + heading);
+      for (const line of lines)
+        assert(
+          typeof line === "string" || features[lang][line[1]],
+          plan + " " + heading,
+        );
+    }
+  assert.deepEqual(shape("en"), shape("hi"), plan);
+}
 console.log(
   "Verified English and Hindi selectors, 60 inline pricing sections, 60 price pages, motion anchors and Team totals.",
 );

@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { features, planTone } from "../content/features.mjs";
+import { features } from "../content/features.mjs";
 
 const NAMES = { calling: "Calling", team: "Team", business: "Premium" };
 const ICONS = {
@@ -54,7 +54,7 @@ export default function Features({ start, hi, prices, onClose }) {
       <div className="feat-box" tabIndex={-1}>
         <button
           type="button"
-          className="feat-close t-red"
+          className="feat-close"
           aria-label={t("Close", "बंद करें")}
           onClick={() => box.current.close()}
         >
@@ -71,7 +71,6 @@ export default function Features({ start, hi, prices, onClose }) {
               <button
                 key={p}
                 type="button"
-                className={"t-" + planTone[p] + (p === id ? " full" : "")}
                 aria-pressed={p === id}
                 onClick={() => show(p)}
               >
@@ -88,11 +87,10 @@ export default function Features({ start, hi, prices, onClose }) {
           role="group"
           aria-label={t("Kind of feature", "फ़ीचर का प्रकार")}
         >
-          {groups.map(([title, icon, tone], i) => (
+          {groups.map(([title, icon], i) => (
             <button
               key={title}
               type="button"
-              className={"t-" + tone + (i === open ? " full" : "")}
               aria-pressed={i === open}
               onClick={() => setOpen(i)}
             >
@@ -106,10 +104,10 @@ export default function Features({ start, hi, prices, onClose }) {
           key={id}
           style={{ "--cols": Math.min(3, groups.length) }}
         >
-          {groups.map(([title, icon, tone, lines], i) => (
+          {groups.map(([title, icon, lines], i) => (
             <section
               key={title}
-              className={"feat-group t-" + tone + (i === open ? " open" : "")}
+              className={"feat-group" + (i === open ? " open" : "")}
             >
               <h3>
                 <span className="feat-orb">

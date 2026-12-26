@@ -82,7 +82,7 @@ After changing the wording in `content/en-industries.json`, run `scripts/voice.p
 
 ## Glass look
 
-`public/glass.css` is the look of every page, the same as inside the CRM: clear glass on soft white (`--soft`). Cards and buttons are raised and catch the light, fields are pressed in, and every button has the colour of its job, the same as in the CRM (the section "Colour: every job has its own"; classes `t-blue`, `t-green` … choose another colour). Change `--spark` (words, icons), `--dot` (bars, rings) and `--blue-1` … `--gold-2` (buttons) there to recolour the accents. It is in a CSS layer, because `white.css` uses `!important` too and a layer wins over it. Real blur is only used where something sharp is behind the glass, so scrolling stays quick.
+`public/glass.css` is the look of every page, the same as inside the CRM: clear glass on soft white (`--soft`). Cards and buttons are raised and catch the light, fields are pressed in, and the main button of each part is blue glass. Change `--spark` (words, icons), `--dot` (bars, rings) and `--blue-glass` (main buttons) there to recolour the accents. It is in a CSS layer, because `white.css` uses `!important` too and a layer wins over it. Real blur is only used where something sharp is behind the glass, so scrolling stays quick. Blue is the only accent: a colour for every kind of button was tried on 26 December 2026, and the owner found it too colourful.
 
 `components/glass.js` moves the light under the mouse, tilts the cards and draws the ring where a button is pressed. It also marks the page (`data-still`) when motion is paused or not wanted.
 
