@@ -89,7 +89,8 @@ for (const locale of ["en", "hi"]) {
   ])
     assert.equal(new Set(data.map((i) => i[field])).size, 30, field);
   assert.equal((home.match(/id="choice-/g) || []).length, 30);
-  assert(/id="entryGo"[^>]*disabled/.test(home));
+  // Never a dead button: with nothing chosen it opens the list.
+  assert(/id="entryGo"/.test(home) && !/id="entryGo"[^>]*disabled/.test(home));
   assert(!home.includes('class="motion-track"'));
   assert(home.includes('class="gate-layer"'));
   assert(home.includes('id="industryMenu"') && !home.includes('id="crm"'));

@@ -49,7 +49,7 @@ A plan lasts 28 days (yearly: a year). Build with `NEXT_PUBLIC_AUTOPAY=1` once t
 
 Automation is priced separately (`automationFrom` in `pricing.mjs`, wording in `AutomationPrices` in `components/Pricing.jsx`, and `scripts/finish.mjs`); keep it in step with `AUTOMATION` in the CRM.
 
-Edit monthly rates and calculator rules in `pricing.mjs`. Update the displayed features in `components/Pricing.jsx` and styles in `public/pricing.css`. If changing rates also update the price checks in `scripts/check.mjs`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
+Edit monthly rates and calculator rules in `pricing.mjs`. Update the short lists on the plan cards in `components/Pricing.jsx`, the full lists (the "See all features" window, `components/Features.jsx`) in `content/features.mjs`, and styles in `public/pricing.css`. The full lists must match `more` in the CRM's `lib/plans.js`. If changing rates also update the price checks in `scripts/check.mjs`. Visitors can switch between monthly and yearly prices. Totals round the discount to a rupee, the same as checkout in the CRM (`lib/plans.js` there does the real billing). No payment is processed by the site.
 
 ## Continuous zoom
 
@@ -82,7 +82,7 @@ After changing the wording in `content/en-industries.json`, run `scripts/voice.p
 
 ## Glass look
 
-`public/glass.css` is the look of every page, the same as inside the CRM: clear glass on soft white (`--soft`). Cards and buttons are raised and catch the light, fields are pressed in, and the main button of each part is blue glass. Change `--spark` (words, icons), `--dot` (bars, rings) and `--blue-glass` (main buttons) there to recolour the accents. It is in a CSS layer, because `white.css` uses `!important` too and a layer wins over it. Real blur is only used where something sharp is behind the glass, so scrolling stays quick.
+`public/glass.css` is the look of every page, the same as inside the CRM: clear glass on soft white (`--soft`). Cards and buttons are raised and catch the light, fields are pressed in, and every button has the colour of its job, the same as in the CRM (the section "Colour: every job has its own"; classes `t-blue`, `t-green` … choose another colour). Change `--spark` (words, icons), `--dot` (bars, rings) and `--blue-1` … `--gold-2` (buttons) there to recolour the accents. It is in a CSS layer, because `white.css` uses `!important` too and a layer wins over it. Real blur is only used where something sharp is behind the glass, so scrolling stays quick.
 
 `components/glass.js` moves the light under the mouse, tilts the cards and draws the ring where a button is pressed. It also marks the page (`data-still`) when motion is paused or not wanted.
 
