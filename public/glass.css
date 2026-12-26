@@ -1,133 +1,450 @@
-@property --wave-radius {
+/* Clear glass on soft white, the same as inside TAG CRM, on every page.
+   Raised parts (cards, buttons) catch the light on their upper edge, carry a reflection and let light out at the bottom.
+   Pressed-in parts (fields, tracks, an open question) are hollows. The main button of each part is blue glass.
+   Real blur (--frost) is only for what has something sharp behind it: the bar at the top, windows, and the sheets that
+   slide over the ball. The light behind everything else is soft already, so paint is enough and scrolling stays quick.
+   --spark recolours every accent (words, icons), --dot the bright bits (bars, dots), --blue-glass the main buttons. */
+
+/* The light under the mouse, the ring from where a button is pressed, the tilt of a card (components/glass.js) */
+@property --gx {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -300px;
+}
+@property --gy {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: -300px;
+}
+@property --wave {
   syntax: "<length>";
   inherits: false;
   initial-value: 0px;
 }
-@property --wave-alpha {
+@property --wave-a {
   syntax: "<number>";
   inherits: false;
   initial-value: 0;
 }
+@property --rx {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
+@property --ry {
+  syntax: "<angle>";
+  inherits: false;
+  initial-value: 0deg;
+}
 
-/* The glass layer owns the shared surface. Existing components own layout,
-   dimensions, visibility, navigation and the continuous 3D camera. */
-@layer glass {
-  :is(
-    button,
-    summary,
-    a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
-  ) {
-    --surface: linear-gradient(
-      165deg,
-      #ffffffb8 0%,
-      #eff8ff85 36%,
-      #e3effc7a 62%,
-      #ffffffbd 100%
+:root {
+  --soft: #eae8e7;
+  --soft-hi: #f8f8f9;
+  --hi: #fff;
+  --sh: 56 70 108;
+  --ink: #232220;
+  --muted: #4f4c49;
+  --line: rgb(var(--sh) / 0.16);
+  --spark: #1a49b4;
+  --dot: #2f6fee;
+  --green: #0e6437;
+  --rose: #a01c2a;
+
+  /* The light behind the glass */
+  --sky:
+    radial-gradient(
+      40vmax 34vmax at 96% -6%,
+      rgb(56 134 255 / 0.52),
+      transparent 68%
+    ),
+    radial-gradient(
+      30vmax 30vmax at 18% 8%,
+      rgb(112 192 255 / 0.48),
+      transparent 70%
+    ),
+    radial-gradient(
+      34vmax 30vmax at 46% 62%,
+      rgb(120 172 255 / 0.26),
+      transparent 70%
+    ),
+    radial-gradient(
+      46vmax 36vmax at 78% 106%,
+      rgb(64 144 255 / 0.42),
+      transparent 70%
+    ),
+    radial-gradient(
+      34vmax 28vmax at 10% 104%,
+      rgb(244 196 120 / 0.42),
+      transparent 70%
+    ),
+    linear-gradient(155deg, #f3f3f4, #e8e9ed 55%, #dfe5f0);
+  --frost: blur(20px) saturate(1.7);
+
+  /* Panes: clear in the middle, bright towards the edge, like thick glass */
+  --sheen: linear-gradient(
+    118deg,
+    rgb(255 255 255 / 0.9),
+    rgb(255 255 255 / 0.2) 92px,
+    transparent 93px 118px,
+    rgb(255 255 255 / 0.34) 119px,
+    rgb(255 255 255 / 0.08) 146px,
+    transparent 147px
+  );
+  --pane:
+    var(--sheen),
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.46),
+      rgb(255 255 255 / 0.24) 36%,
+      rgb(255 255 255 / 0.2) 64%,
+      rgb(255 255 255 / 0.38)
     );
-    --edge-light: #fff;
-    --edge-dark: #819dc96b;
-    --lens: #98caff34;
-    --lens-glint: #ffffffed;
-    --wave-alpha: 0;
-    --wave-radius: 0px;
-    --polish: radial-gradient(
-      ellipse 82% 66% at var(--gx, 32%) -11%,
-      #ffffffeb 0%,
-      #ffffff47 85%,
-      #ffffff92 97%,
-      transparent 100%
+  --window:
+    var(--sheen),
+    linear-gradient(
+      135deg,
+      rgb(255 255 255 / 0.8),
+      rgb(250 251 255 / 0.6) 40%,
+      rgb(246 248 254 / 0.62) 70%,
+      rgb(255 255 255 / 0.76)
     );
-    --glow: 47 133 255;
-    --shade: 46 88 151;
-    --depth: 2px;
-    --reflection: radial-gradient(
-      ellipse 54% 95% at var(--gx, 24%) var(--gy, 0%),
-      var(--lens-glint),
-      transparent 85%
+  /* Buttons: a curved reflection above, light coming out below */
+  --pill:
+    radial-gradient(
+      ellipse 74% 78% at 50% -34%,
+      #fff 0 56%,
+      rgb(255 255 255 / 0.5) 82%,
+      transparent 84%
+    ),
+    radial-gradient(ellipse 60% 46% at 50% 112%, #fff, transparent),
+    linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.62),
+      rgb(224 231 246 / 0.56) 52%,
+      rgb(238 243 252 / 0.74)
     );
-    --ridge: linear-gradient(
-      var(--gleam-angle, 115deg),
-      transparent 6%,
-      #ffffff75 19%,
-      #ffffff08 29%,
-      transparent 65%,
-      #fff5 87%,
-      transparent 94%
+  --tile: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.88),
+    rgb(255 255 255 / 0.46) 42%,
+    rgb(240 244 253 / 0.64)
+  );
+  --blue-glass:
+    radial-gradient(
+      ellipse 74% 78% at 50% -37%,
+      rgb(255 255 255 / 0.86) 0 46%,
+      rgb(255 255 255 / 0.28) 82%,
+      transparent 84%
+    ),
+    radial-gradient(
+      ellipse 62% 52% at 50% 114%,
+      rgb(150 210 255 / 0.95),
+      transparent
+    ),
+    linear-gradient(180deg, #4484f6, #2462dd 44%, #1d53c6 72%, #2f6ff0);
+  --well: linear-gradient(
+    180deg,
+    rgb(196 205 226 / 0.44),
+    rgb(232 237 247 / 0.5)
+  );
+  /* A small ball of glass in the colour of its icon */
+  --orb:
+    radial-gradient(
+      ellipse 62% 44% at 50% 10%,
+      #fff,
+      rgb(255 255 255 / 0.2) 80%,
+      transparent 82%
+    ),
+    radial-gradient(
+      ellipse 70% 52% at 50% 104%,
+      rgb(255 255 255 / 0.95),
+      transparent
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, currentColor 13%, rgb(255 255 255 / 0.9)),
+      color-mix(in srgb, currentColor 34%, rgb(255 255 255 / 0.75))
     );
-    --wave: radial-gradient(
-      circle at var(--tap-x, 50%) var(--tap-y, 50%),
-      rgb(var(--glow) / calc(var(--wave-alpha) * 0.23))
-        max(0px, calc(var(--wave-radius) - 23px)),
-      rgb(var(--glow) / var(--wave-alpha)) var(--wave-radius),
-      rgb(255 255 255 / var(--wave-alpha)) calc(var(--wave-radius) + 2px),
-      transparent calc(var(--wave-radius) + 13px)
-    );
-    background:
-      var(--wave), var(--polish), var(--reflection), var(--ridge),
-      radial-gradient(ellipse 92% 38% at 48% 108%, var(--lens), transparent),
-      var(--surface) !important;
-    background-clip: padding-box !important;
-    border: 1px solid var(--edge-dark) !important;
-    border-top-color: var(--edge-light) !important;
-    border-left-color: #dceaf9cc !important;
-    -webkit-backdrop-filter: blur(14px) saturate(160%) !important;
-    backdrop-filter: blur(14px) saturate(160%) !important;
-    box-shadow:
-      inset 0 1px 1px #fff,
-      inset 1px 0 2px #ffffffe6,
-      inset 0 -2px 3px #fff9,
-      inset 0 -5px 8px rgb(var(--shade) / 0.105),
-      0 0 0 1px rgb(var(--shade) / 0.105),
-      0 var(--depth) 1px rgb(var(--shade) / 0.19),
-      0 5px 11px rgb(var(--shade) / 0.105) !important;
-    text-decoration: none !important;
-    transition:
-      translate 0.23s ease,
-      scale 0.24s ease,
-      box-shadow 0.24s ease,
-      border-color 0.2s ease,
-      transform 0.24s ease !important;
-    -webkit-tap-highlight-color: transparent;
+
+  /* Edges and shadows. Raised */
+  --rim:
+    inset 0 0 0 1px rgb(255 255 255 / 0.55), inset 2px 2px 1px -0.5px #fff,
+    inset -1.5px -1.5px 1px -0.5px rgb(255 255 255 / 0.95),
+    inset 0 0 0 5px rgb(255 255 255 / 0.16),
+    inset 0 0 30px rgb(255 255 255 / 0.9);
+  --up-lg:
+    var(--rim), 0 0 0 0.5px rgb(var(--sh) / 0.18),
+    0 2px 4px rgb(var(--sh) / 0.1), 0 18px 34px -12px rgb(var(--sh) / 0.26),
+    0 44px 80px -30px rgb(var(--sh) / 0.42);
+  --up-card:
+    var(--rim), 0 0 0 0.5px rgb(var(--sh) / 0.16),
+    0 1px 2px rgb(var(--sh) / 0.1), 0 10px 18px -9px rgb(var(--sh) / 0.2),
+    0 26px 44px -22px rgb(var(--sh) / 0.34);
+  --up:
+    inset 0 1px 1px #fff, inset 0 0 0 1px rgb(255 255 255 / 0.75),
+    inset 0 -2px 3px rgb(var(--sh) / 0.13), 0 0 0 0.75px rgb(var(--sh) / 0.2),
+    0 1.5px 1px rgb(var(--sh) / 0.18), 0 5px 9px -1px rgb(var(--sh) / 0.18),
+    0 14px 24px -8px rgb(var(--sh) / 0.34);
+  --up-sm:
+    inset 0 1px 1px #fff, inset 0 0 0 1px rgb(255 255 255 / 0.7),
+    inset 0 -2px 3px rgb(var(--sh) / 0.12), 0 0 0 0.75px rgb(var(--sh) / 0.18),
+    0 1.5px 1px rgb(var(--sh) / 0.16), 0 5px 10px -3px rgb(var(--sh) / 0.26);
+  --up-over:
+    inset 0 1px 1px #fff, inset 0 0 0 1px rgb(255 255 255 / 0.9),
+    inset 0 -2px 3px rgb(var(--sh) / 0.1), 0 0 0 0.75px rgb(var(--sh) / 0.22),
+    0 2px 2px rgb(var(--sh) / 0.16), 0 12px 20px -5px rgb(var(--sh) / 0.36);
+  --up-xs:
+    inset 0 1px 0 #fff, 0 0 0 0.75px rgb(var(--sh) / 0.16),
+    0 1px 2px rgb(var(--sh) / 0.2);
+  --up-blue:
+    inset 0 1px 1px rgb(255 255 255 / 0.85),
+    inset 0 0 0 1px rgb(255 255 255 / 0.2), inset 0 -2px 3px rgb(8 28 96 / 0.3),
+    0 0 0 0.75px rgb(20 54 150 / 0.55), 0 1.5px 1px rgb(20 48 130 / 0.4),
+    0 5px 9px -1px rgb(26 73 184 / 0.32), 0 14px 24px -8px rgb(26 73 184 / 0.55);
+  --up-orb:
+    inset 0 1px 1px #fff, inset 0 0 0 1px rgb(255 255 255 / 0.6),
+    inset 0 -3px 6px color-mix(in srgb, currentColor 24%, transparent),
+    0 0 0 0.75px color-mix(in srgb, currentColor 32%, transparent),
+    0 2px 3px rgb(var(--sh) / 0.16),
+    0 8px 14px -5px color-mix(in srgb, currentColor 46%, transparent);
+  /* Pressed in */
+  --in:
+    inset 0 3px 8px rgb(var(--sh) / 0.26),
+    inset 0 1px 2px rgb(var(--sh) / 0.16),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    inset 0 -2px 1.5px rgb(255 255 255 / 0.95), 0 1px 0 rgb(255 255 255 / 0.9);
+  --in-sm:
+    inset 0 2px 5px rgb(var(--sh) / 0.25),
+    inset 1px 1px 2px rgb(var(--sh) / 0.12),
+    inset 0 0 0 1px rgb(255 255 255 / 0.28),
+    inset 0 -1.5px 1px rgb(255 255 255 / 0.95), 0 1px 0 rgb(255 255 255 / 0.85);
+  --in-xs:
+    inset 0 1px 2px rgb(var(--sh) / 0.24), inset 0 -1px 0 rgb(255 255 255 / 0.9);
+  /* Floating over the page */
+  --float:
+    var(--rim), 0 0 0 0.5px rgb(var(--sh) / 0.24),
+    0 6px 16px rgb(var(--sh) / 0.14), 0 34px 70px -20px rgb(var(--sh) / 0.55);
+}
+/* For people whose device asks for less see-through, and for old browsers that can't blur what is behind */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --sky: linear-gradient(var(--soft), var(--soft));
+    --pane: linear-gradient(#f4f4f6, #f4f4f6);
+    --window: linear-gradient(#f8f8fa, #f8f8fa);
+    --frost: none;
   }
-  :is(.gold, #entryGo, .team .plan-action) {
-    --surface: linear-gradient(
-      166deg,
-      #5297ffeb 0%,
-      #286beeef 35%,
-      #1644bbea 83%,
-      #3269edee
-    );
-    --ridge: linear-gradient(
-      var(--gleam-angle, 115deg),
-      transparent 3%,
-      #ffffff21 21%,
-      transparent 36%,
-      transparent 62%,
-      #ffffff19 87%,
+}
+@supports not (
+  (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+) {
+  :root {
+    --window: linear-gradient(#f8f8fa, #f8f8fa);
+  }
+}
+
+/* Defined on the parts themselves: on :root it would keep the numbers :root has. */
+:is(button, summary, a) {
+  --shine:
+    radial-gradient(
+      circle at var(--tap-x, 50%) var(--tap-y, 50%),
+      rgb(255 255 255 / calc(var(--wave-a) * 0.6)) calc(var(--wave) - 26px),
+      rgb(130 180 255 / var(--wave-a)) var(--wave),
+      transparent calc(var(--wave) + 18px)
+    ),
+    radial-gradient(
+      circle 78px at var(--gx) var(--gy),
+      rgb(255 255 255 / 0.9),
+      rgb(150 194 255 / 0.24) 55%,
       transparent
     );
-    --polish: radial-gradient(
-      ellipse 76% 56% at var(--gx, 33%) -14%,
-      #ffffff68,
-      #ffffff15 96%,
-      transparent 100%
+}
+:is(.gold, #entryGo:enabled, .team .plan-action, .guide-button) {
+  --shine:
+    radial-gradient(
+      circle at var(--tap-x, 50%) var(--tap-y, 50%),
+      transparent calc(var(--wave) - 26px),
+      rgb(190 220 255 / var(--wave-a)) var(--wave),
+      transparent calc(var(--wave) + 18px)
+    ),
+    radial-gradient(
+      circle 78px at var(--gx) var(--gy),
+      rgb(150 200 255 / 0.38),
+      transparent
     );
-    --lens-glint: #ffffff38;
-    --lens: #78efffa8;
-    --edge-light: #bfe4ff;
-    --edge-dark: #1a55cc;
-    --glow: 255 255 255;
-    --shade: 23 75 186;
-    --depth: 3px;
-    border-left-color: #7cb6ff !important;
-    color: white !important;
+}
+:is(.trust li, .why-pairs li, .plan-card, .guide-cards > div) {
+  --shine: radial-gradient(
+    circle 190px at var(--gx) var(--gy),
+    rgb(255 255 255 / 0.5),
+    transparent
+  );
+}
+
+/* In a layer, because white.css uses !important as well and a layer wins over it.
+   Existing sheets own layout, sizes, visibility and movement; this one owns the surfaces. */
+@layer glass {
+  /* ---------- Page ---------- */
+  html {
+    background: var(--soft) !important;
+  }
+  html body {
+    background: none !important;
+  }
+  html body::before {
+    content: "" !important;
+    display: block !important;
+    position: fixed !important;
+    z-index: -4 !important;
+    inset: 0 !important;
+    height: 100lvh !important;
+    background: var(--sky) !important;
+    pointer-events: none !important;
+    will-change: transform;
+  }
+
+  /* ---------- Raised: everything you can press ----------
+     :where() adds no weight, so every rule further down can change one thing.
+     --face is what it is made of and --raise how high it stands. */
+  :where(
+    button,
+    summary,
+    .plan-action,
+    .guide-button,
+    .related a,
+    .guide-group a,
+    .foot-social a,
+    .policy-head nav a,
+    .back,
+    .entry-lang,
+    .language,
+    .plans-link,
+    .gold,
+    .actions a
+  ) {
+    border: 0 !important;
+    background: var(--shine), var(--face, var(--pill)) !important;
+    color: var(--ink) !important;
+    box-shadow: var(--raise, var(--up)) !important;
+    text-decoration: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+    filter: none !important;
+    transition:
+      box-shadow 0.2s ease,
+      color 0.18s ease,
+      transform 0.35s ease,
+      translate 0.2s ease !important;
+    -webkit-tap-highlight-color: transparent;
+  }
+  :is(
+    .plans-link,
+    .language,
+    .entry-lang,
+    .back,
+    .policy-head nav a,
+    .foot-social a,
+    .plan-note button,
+    #pause,
+    .controls button,
+    .automation-item button,
+    .seat-stepper button
+  ) {
+    --raise: var(--up-sm);
+  }
+  /* Wide ones carry words over their whole height: glass without the curved reflection */
+  :is(summary, #entryList button, #entrySelect) {
+    --face: var(--tile);
+    --raise: var(--up-sm);
+  }
+  @media (hover: hover) {
+    :where(
+      button:enabled,
+      summary,
+      .plan-action,
+      .guide-button,
+      .related a,
+      .guide-group a,
+      .foot-social a,
+      .policy-head nav a,
+      .back,
+      .entry-lang,
+      .language,
+      .plans-link,
+      .gold,
+      .actions a
+    ):hover {
+      color: var(--spark) !important;
+      box-shadow: var(--up-over) !important;
+      translate: 0 -1px;
+    }
+  }
+  /* Pressing one pushes it into the page. */
+  :where(
+    button:enabled,
+    summary,
+    .plan-action,
+    .guide-button,
+    .related a,
+    .guide-group a,
+    .foot-social a,
+    .policy-head nav a,
+    .back,
+    .entry-lang,
+    .language,
+    .plans-link,
+    .gold,
+    .actions a
+  ):active {
+    background: var(--shine), var(--well) !important;
+    box-shadow: var(--in-sm) !important;
+    translate: 0 0.5px;
   }
   button:disabled {
     cursor: default;
+    opacity: 0.55 !important;
+    box-shadow: var(--up-xs) !important;
   }
-  #entryGo:disabled {
-    opacity: 0.74 !important;
+  :is(button, summary, a):focus-visible {
+    outline: 2px solid var(--dot) !important;
+    outline-offset: 3px !important;
   }
+  .plan-note button {
+    color: var(--spark) !important;
+  }
+
+  /* ---------- The main button of each part: blue glass ---------- */
+  :is(.gold, #entryGo:enabled, .team .plan-action, .guide-button) {
+    --face: var(--blue-glass);
+    --raise: var(--up-blue);
+    position: relative;
+    color: #fff !important;
+    font-weight: 650 !important;
+    text-shadow: 0 1px 1px rgb(10 30 90 / 0.32) !important;
+  }
+  @media (hover: hover) {
+    :is(.gold, #entryGo:enabled, .team .plan-action, .guide-button):hover {
+      color: #fff !important;
+      filter: brightness(1.05) saturate(1.05) !important;
+      box-shadow:
+        var(--up-blue),
+        0 10px 22px -6px rgb(47 111 238 / 0.5) !important;
+    }
+  }
+  :is(.gold, #entryGo:enabled, .team .plan-action, .guide-button):active {
+    background:
+      var(--shine), linear-gradient(180deg, #163f9e, #2a61d6) !important;
+    box-shadow:
+      inset 0 3px 7px rgb(6 20 74 / 0.55),
+      inset 0 -1px 1px rgb(150 196 255 / 0.6),
+      0 1px 0 #fff !important;
+    filter: none !important;
+  }
+  :is(.gold, .guide-button)::before,
+  :is(.gold, .guide-button)::after {
+    display: none !important;
+  }
+
+  /* ---------- Shapes ---------- */
   :is(
     .entry-lang,
     .plans-link,
@@ -135,6 +452,8 @@
     .actions a,
     .actions .listen,
     .plan-note button,
+    .gold,
+    .guide-button,
     #pause,
     #close,
     .controls button
@@ -147,7 +466,10 @@
   .actions a,
   .actions .listen,
   .plan-note button {
-    padding: 9px 15px !important;
+    padding: 9px 16px !important;
+  }
+  .actions .gold {
+    padding-inline: 22px !important;
   }
   .entry-lang,
   .language {
@@ -162,163 +484,438 @@
   }
   .controls button:not(#previous),
   #pause {
-    padding-inline: 15px !important;
+    padding-inline: 16px !important;
   }
-  .workflow summary {
-    padding: 10px 16px !important;
-    border-radius: 14px;
-    margin: 7px 2px !important;
+
+  /* ---------- Pressed in: fields, tracks, small signs ---------- */
+  :where(
+    dialog input,
+    dialog textarea,
+    dialog select,
+    .industry-search,
+    .seat-stepper,
+    .billing-period,
+    #estimate,
+    .automation-item,
+    .why-bad,
+    .guide-signs li
+  ) {
+    border: 0 !important;
+    background: var(--well) !important;
+    box-shadow: var(--in-sm) !important;
   }
-  .workflow details {
+  .automation-item {
+    box-shadow: var(--in) !important;
+  }
+  dialog :is(input, textarea, select) {
+    border-radius: 16px !important;
+  }
+  dialog #booking :is(input, select) {
+    height: 50px;
+    margin-top: 4px;
+  }
+  dialog :is(input, textarea, select):focus,
+  .industry-search:focus-within {
+    outline: 0 !important;
+    box-shadow:
+      var(--in-sm),
+      0 0 0 2px color-mix(in srgb, var(--dot) 66%, transparent) !important;
+  }
+  /* The box round these two is the hollow; the field inside it is bare. */
+  :is(.industry-search, .seat-stepper) input:is(input, :focus) {
+    border: 0 !important;
+    outline: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  /* A small sign is a bead of glass. */
+  .plan-flag {
+    border: 0 !important;
+    background: linear-gradient(
+      180deg,
+      rgb(255 255 255 / 0.9),
+      color-mix(in srgb, var(--dot) 20%, rgb(255 255 255 / 0.7))
+    ) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--up-xs) !important;
+  }
+
+  /* ---------- The bar at the top: a sheet of frosted glass floating over the page ---------- */
+  .industry header {
+    border: 0 !important;
+    background: none !important;
+    -webkit-backdrop-filter: none !important;
+    backdrop-filter: none !important;
+  }
+  .industry header::before,
+  .policy-head::before {
+    content: "" !important;
+    display: block !important;
+    position: absolute !important;
+    z-index: -1;
+    border-radius: 28px;
+    background: var(--window) !important;
+    box-shadow: var(--up-card) !important;
+    pointer-events: none;
+  }
+  .industry header::before {
+    inset: 8px calc((100% - min(85vw, 1420px)) / 2 - 26px) !important;
+    -webkit-backdrop-filter: var(--frost);
+    backdrop-filter: var(--frost);
+  }
+  .policy-head {
+    position: relative;
+    z-index: 1;
     border: 0 !important;
   }
-  .workflow details p {
-    padding: 0 16px;
+  .policy-head::before {
+    inset: 8px -22px !important;
   }
-  .seat-stepper {
-    border: none !important;
-    box-shadow: none !important;
-    gap: 3px;
+  .policy-head nav a {
+    padding: 0 15px;
+    border-radius: 99px;
   }
-  .seat-stepper input {
-    box-shadow: none !important;
+  .policy-head nav a[aria-current] {
+    background: var(--well) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--in-sm) !important;
   }
-  .seat-stepper button {
+
+  /* ---------- Sheets of glass that slide over the ball ----------
+     On phones the ball stays at the top of a business page, so nothing passes over it there. */
+  @media (min-width: 801px) {
+    .journey :is(.trust, .why, .screens, .reviews, #pricing, .related)::before {
+      content: "" !important;
+      display: block !important;
+      position: absolute !important;
+      z-index: -1;
+      inset: 6px calc(-1 * clamp(14px, 2.7vw, 36px)) !important;
+      border-radius: 46px;
+      background: var(--sheen), rgb(246 248 253 / 0.5) !important;
+      box-shadow: var(--up-card) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+      backdrop-filter: blur(22px) saturate(1.5);
+      pointer-events: none;
+    }
+    .journey .early > div {
+      background: var(--sheen), rgb(246 248 253 / 0.5) !important;
+      -webkit-backdrop-filter: blur(22px) saturate(1.5);
+      backdrop-filter: blur(22px) saturate(1.5);
+    }
+  }
+  /* The price page has the ball behind its last card. There is no room for it on a phone. */
+  .price-motion .orb {
+    left: 93% !important;
+  }
+  @media (min-width: 801px) {
+    .price-page :is(.plan-card, .automation-prices) {
+      -webkit-backdrop-filter: blur(18px) saturate(1.5);
+      backdrop-filter: blur(18px) saturate(1.5);
+    }
+  }
+  @media (max-width: 800px) {
+    html:not([data-flight]) .price-motion .orb {
+      opacity: 0 !important;
+    }
+  }
+  .chapter:is(.benefits, .workflow) {
+    border-color: transparent !important;
+  }
+
+  /* ---------- Cards ---------- */
+  :is(
+    .trust li,
+    .why-pairs li,
+    .plan-card,
+    .automation-prices,
+    .reviews blockquote,
+    .early > div,
+    .guide-cards > div,
+    .guide-end,
+    .guide-table
+  ) {
+    border: 0 !important;
+    background: var(--pane) !important;
+    box-shadow: var(--up-card) !important;
+  }
+  :is(.trust li, .why-pairs li, .plan-card, .guide-cards > div) {
+    background: var(--shine), var(--pane) !important;
+  }
+  .sample,
+  .close {
+    border: 0 !important;
+    background: var(--pane) !important;
+    box-shadow: var(--up-lg) !important;
+  }
+  .close {
+    margin-top: 20px !important;
+    border-radius: 40px !important;
+  }
+  /* The ball is right behind this one. */
+  .sample {
+    background: var(--sheen), rgb(250 251 255 / 0.42) !important;
+    -webkit-backdrop-filter: blur(11px) saturate(1.6) !important;
+    backdrop-filter: blur(11px) saturate(1.6) !important;
+  }
+  .plan-card.team {
+    background:
+      var(--shine),
+      linear-gradient(180deg, rgb(120 176 255 / 0.3), transparent 46%),
+      var(--pane) !important;
+    box-shadow:
+      var(--up-lg),
+      0 0 0 1.5px var(--dot),
+      0 30px 56px -26px rgb(47 111 238 / 0.6) !important;
+  }
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    :is(.trust li, .why-pairs li, .plan-card, .guide-cards > div) {
+      transition:
+        --rx 0.22s ease-out,
+        --ry 0.22s ease-out,
+        transform 0.22s ease-out !important;
+    }
+    :is(.trust li, .why-pairs li, .plan-card, .guide-cards > div):hover {
+      transform: perspective(900px) rotateX(var(--rx)) rotateY(var(--ry))
+        translateY(-2px) !important;
+    }
+  }
+
+  /* ---------- Choose your industry ---------- */
+  /* The plate that holds the two buttons. It leans with the mouse. */
+  .crystal::before {
+    display: block !important;
+    border: 0 !important;
+    background: var(--sheen), rgb(250 251 255 / 0.36) !important;
+    box-shadow: var(--up-lg) !important;
+    -webkit-backdrop-filter: blur(9px) saturate(1.6);
+    backdrop-filter: blur(9px) saturate(1.6);
+  }
+  .chooser :is(#entrySelect, #entryGo) {
+    border-radius: 99px !important;
+  }
+  #entrySelect {
+    --raise: var(--up);
+  }
+  #entryGo:disabled {
+    color: var(--muted) !important;
+    opacity: 1 !important;
+  }
+  .jewel {
+    border: 0 !important;
     border-radius: 50% !important;
-    --depth: 1px;
+    background: var(--orb) !important;
+    box-shadow: var(--up-orb) !important;
+    color: var(--spark) !important;
+  }
+  .jewel :is(svg, path) {
+    color: inherit !important;
+    filter: none !important;
+  }
+  .jewel-grid {
+    transform: none !important;
+  }
+  .jewel-grid i {
+    width: 9px;
+    height: 9px;
+    border-radius: 3px;
+    background: linear-gradient(145deg, #7fb0ff, var(--spark)) !important;
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.7),
+      0 1px 2px rgb(var(--sh) / 0.4) !important;
+    transform: none !important;
+  }
+  .chevron {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: var(--pill) !important;
+    box-shadow: var(--up-sm) !important;
+    color: var(--spark) !important;
   }
   #industryMenu,
   dialog:has(#contact) {
-    border: 1px solid #fff !important;
-    background:
-      radial-gradient(ellipse at 5% 0%, #ffffffeb, transparent 51%),
-      radial-gradient(ellipse at 97% 86%, #cdeeff54, transparent 49%),
-      linear-gradient(134deg, #ecf6ffba, #f9fcffcf 61%, #e4f1ffbf) !important;
-    backdrop-filter: blur(32px) saturate(165%);
-    -webkit-backdrop-filter: blur(32px) saturate(165%);
-    box-shadow:
-      inset 0 2px 4px #fff,
-      inset 0 -3px 8px #fff9,
-      0 2px 0 #94b1cf94,
-      0 28px 88px #274a7530 !important;
+    border: 0 !important;
+    background: var(--window) !important;
+    box-shadow: var(--float) !important;
   }
   dialog::backdrop {
-    background: #284b8029 !important;
-    backdrop-filter: blur(10px) !important;
+    background: rgb(226 231 242 / 0.42) !important;
+    -webkit-backdrop-filter: blur(16px) saturate(1.4) !important;
+    backdrop-filter: blur(16px) saturate(1.4) !important;
   }
   #industryMenu .menu-surface,
   #entryList {
+    border: 0 !important;
     background: transparent !important;
     box-shadow: none !important;
-    border: none !important;
   }
   #industryMenu .menu-surface {
     gap: 15px;
   }
+  /* Room round the list, so no shadow is cut where it scrolls. */
   #entryList {
     gap: 13px !important;
-    padding: 5px 6px 10px !important;
+    padding: 8px 10px 16px !important;
   }
   #entryList button {
-    --surface: linear-gradient(
-      155deg,
-      #ffffffb3 1%,
-      #f5faff61 40%,
-      #c9e2ff5e 73%,
-      #ffffffa1
-    );
+    border-radius: 20px !important;
     font-weight: 500;
     transform: none !important;
-    border-radius: 17px !important;
   }
-  .jewel,
-  .chevron {
-    background: linear-gradient(
-      150deg,
-      #ffffffed,
-      #daecff94 64%,
-      #ffffffd6
-    ) !important;
-    box-shadow:
-      inset 0 1px 2px white,
-      inset 0 -2px 3px #a5c7e766,
-      0 2px 3px #19488322 !important;
-    border: 1px solid #ffffffdb !important;
-    color: #1a55b2 !important;
+  #entryList [aria-pressed="true"] {
+    background: var(--well) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--in-sm) !important;
   }
-  .jewel svg {
-    filter: drop-shadow(0 1px 0 #fff) !important;
-    color: inherit !important;
+
+  /* ---------- Questions: a raised bar, pressed in while it is open ---------- */
+  :is(.workflow, .guide) details {
+    border: 0 !important;
   }
-  .industry-search {
-    background: #fff9 !important;
-    box-shadow:
-      inset 0 2px 5px #264f8721,
-      0 1px 1px #fff !important;
-    border-color: #759dd457 !important;
+  :is(.workflow, .guide) summary {
+    margin: 10px 2px !important;
+    padding: 11px 18px !important;
+    border-radius: 20px;
   }
-  .industry-search input {
+  :is(.workflow, .guide) details[open] summary {
+    background: var(--shine), var(--well) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--in-sm) !important;
+  }
+  :is(.workflow, .guide) details p {
+    padding: 0 18px;
+  }
+
+  /* ---------- 28 days / yearly: a raised thumb in a track ---------- */
+  .billing-period button {
+    border-radius: 99px !important;
     background: none !important;
     box-shadow: none !important;
-    border: none !important;
-    outline: none !important;
   }
-  .industry-search:focus-within {
-    outline: 2px solid #558ae5;
-    outline-offset: 1px;
+  .billing-period button[aria-pressed="true"] {
+    color: var(--spark) !important;
+    font-weight: 650;
+    background: var(--shine), var(--pill) !important;
+    box-shadow: var(--up-sm) !important;
   }
-  #entryList [aria-pressed="true"],
-  details[open] summary {
-    --surface: linear-gradient(155deg, #ffffffd6, #c8e4ffba 62%, #edf8ffba);
-    border-color: #7cb6f4 !important;
+  .seat-stepper {
+    gap: 3px;
   }
-  @media (hover: hover) {
-    :is(
-      button:enabled,
-      summary,
-      a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
-    ):hover {
-      --lens: #86d2ff8c;
-      translate: 0 -1.5px;
-      border-color: #79acf0 !important;
-      border-top-color: #fff !important;
-      box-shadow:
-        inset 0 1px 2px #fff,
-        inset 0 -2px 4px #fff9,
-        inset 0 -6px 10px rgb(var(--shade) / 0.12),
-        0 0 0 1px #75b4fe85,
-        0 3px 1px rgb(var(--shade) / 0.21),
-        0 8px 16px rgb(var(--shade) / 0.17) !important;
-    }
-    #entryList button:hover .jewel {
-      color: #103fc2 !important;
-    }
+  .seat-stepper button {
+    border-radius: 50% !important;
   }
-  :is(
-    button:enabled,
-    summary,
-    a:is(.back, .entry-lang, .language, .plans-link, .gold, .actions a)
-  ):active {
-    translate: 0 1px;
-    scale: 0.98;
-    transition-duration: 65ms !important;
+
+  /* ---------- Small signs ---------- */
+  .progress b {
+    background: var(--well) !important;
+    box-shadow: var(--in-xs) !important;
+  }
+  .progress .lit,
+  .pulse {
+    background: linear-gradient(180deg, #7fb0ff, var(--dot) 60%) !important;
+    box-shadow: 0 1px 3px rgb(47 111 238 / 0.5) !important;
+  }
+  .workflow .gold {
+    margin-block: 14px 16px !important;
+  }
+  .workflow ol li b,
+  .problems article > span,
+  .plan-card li svg,
+  .service-icon {
+    border: 0 !important;
+    border-radius: 50% !important;
+    background: var(--orb) !important;
+    color: var(--spark) !important;
+    box-shadow: var(--up-orb) !important;
+  }
+  .plan-card li svg {
+    stroke: currentColor !important;
+  }
+  .problems article {
+    grid-template-columns: 34px minmax(0, 1fr) !important;
+    align-items: start !important;
+    column-gap: 15px !important;
+  }
+  .problems article > span {
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin-top: -5px;
+    font-size: 12.5px !important;
+    font-weight: 600;
+  }
+  .why-bad b {
+    color: var(--rose) !important;
+  }
+  .why-good b {
+    color: var(--green) !important;
+  }
+  /* The real logos, in their own colour. */
+  .service-icon.whatsapp {
+    color: #0f7436 !important;
+  }
+  .service-icon.instagram {
+    color: #b9215f !important;
+  }
+  .service-icon.meta {
+    color: #0a5fe0 !important;
+  }
+  .service-icon svg {
+    stroke: currentColor !important;
+  }
+  .service-icon.solid svg {
+    fill: currentColor !important;
+    stroke: none !important;
+  }
+  #siteFooter img {
+    filter: none !important;
+  }
+  /* The phones: a rim of clear glass. */
+  .screen-row img {
+    border-color: rgb(255 255 255 / 0.55) !important;
+    background: none !important;
     box-shadow:
-      inset 0 2px 6px rgb(var(--shade) / 0.26),
-      inset 0 -1px 2px #fff9,
-      0 1px 2px rgb(var(--shade) / 0.15) !important;
+      0 0 0 1px #fff,
+      0 0 0 1.75px rgb(var(--sh) / 0.26),
+      0 3px 6px rgb(var(--sh) / 0.16),
+      0 22px 36px -14px rgb(var(--sh) / 0.42) !important;
   }
-  :is(button, summary, a):focus-visible {
-    outline: 2px solid #165ad7 !important;
-    outline-offset: 2px !important;
+  .consent-line input {
+    appearance: none;
+    border-radius: 7px !important;
+    cursor: pointer;
   }
+  .consent-line input:checked {
+    background:
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23fff' stroke-width='2.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4.5 10.4l3.7 3.6 7.3-8'/%3E%3C/svg%3E")
+        center / 80% no-repeat,
+      linear-gradient(180deg, #4484f6, #1d53c6) !important;
+    box-shadow: var(--up-blue) !important;
+  }
+
+  /* ---------- Reading pages: the words lie on one sheet ---------- */
+  .policy:not(.guide) {
+    display: flow-root;
+    position: relative;
+  }
+  .policy:not(.guide)::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    inset: 14px -34px -14px;
+    border-radius: 40px;
+    background: var(--pane);
+    box-shadow: var(--up-card);
+  }
+
   @media (max-width: 850px) {
     .industry .utility {
-      gap: 8px !important;
+      gap: 9px !important;
     }
     .plans-link,
     .language,
     .entry-lang {
-      padding: 8px 10px !important;
+      padding: 8px 11px !important;
       min-height: 38px !important;
     }
     .actions {
@@ -327,14 +924,28 @@
     .plan-note button {
       margin: 8px 0 0 !important;
     }
+    .policy-head::before {
+      inset: 8px -12px !important;
+      border-radius: 24px;
+    }
+    .policy:not(.guide)::before {
+      inset: 8px -12px -12px;
+      border-radius: 28px;
+    }
+  }
+  @media (max-width: 800px) {
+    .industry header::before {
+      inset: 5px 8px !important;
+      border-radius: 24px;
+    }
   }
   @media (max-width: 460px) {
     .industry .utility {
-      gap: 6px !important;
+      gap: 7px !important;
     }
     .plans-link,
     .language {
-      padding: 7px 6px !important;
+      padding: 7px 10px !important;
       min-height: 36px !important;
       font-size: 13px;
     }
@@ -342,56 +953,60 @@
       --mark-width: clamp(59px, 19vw, 82px) !important;
     }
     #entryList {
-      gap: 10px !important;
+      gap: 11px !important;
+    }
+    .policy-head nav {
+      gap: 7px;
+    }
+    .policy-head nav a {
+      padding: 0 11px;
+      font-size: 14px;
     }
   }
-  [data-still-glass] :is(button, summary, a) {
-    transition: none !important;
-    translate: none !important;
-    scale: none !important;
-    transform: none !important;
-  }
-  @media (prefers-reduced-motion: reduce) {
-    :is(button, summary, a) {
-      transition: none !important;
-      translate: none !important;
-      scale: none !important;
-      transform: none !important;
+  /* Windows high contrast removes shadows: draw plain edges there. */
+  @media (forced-colors: active) {
+    :is(
+      button,
+      summary,
+      .plan-action,
+      .gold,
+      .guide-button,
+      .related a,
+      .guide-group a,
+      .sample,
+      .plan-card,
+      .automation-prices,
+      .automation-item,
+      .trust li,
+      .why-pairs li,
+      .early > div,
+      dialog,
+      dialog input,
+      dialog select,
+      dialog textarea
+    ) {
+      border: 1px solid ButtonBorder !important;
     }
   }
 }
 
 /* Links to the CRM, the billing switch, the request form and the policy links. */
-html #pricing a.plan-action {
-  text-decoration: none;
-}
 .trial-line {
   margin: 8px 0 0;
   font-size: 15px;
-  color: #485a74;
+  color: var(--muted);
 }
 .billing-period {
   display: inline-flex;
   gap: 4px;
-  margin-top: 14px;
-  padding: 4px;
-  border: 1px solid #d2deed;
-  border-radius: 14px;
+  margin-top: 16px;
+  padding: 5px;
+  border-radius: 99px;
 }
 .billing-period button {
   min-height: 40px;
-  padding: 6px 14px;
-  border-radius: 10px;
+  padding: 6px 18px;
   font-size: 14px;
-  color: #2056c4;
-}
-/* Inside the layer: its !important rules win over any outside it. */
-@layer glass {
-  .billing-period button[aria-pressed="true"] {
-    background: #2056c4 !important;
-    color: #fff !important;
-    font-weight: 600;
-  }
 }
 html dialog .consent-line {
   display: flex;
@@ -403,12 +1018,11 @@ html dialog .consent-line {
 }
 html dialog .consent-line input {
   flex: none;
-  width: 20px;
-  height: 20px;
+  width: 22px;
+  height: 22px;
   min-height: 0;
   margin: 0;
   padding: 0;
-  box-shadow: none !important;
 }
 html dialog .extra-field {
   position: absolute;
@@ -418,11 +1032,11 @@ html dialog .extra-field {
 }
 html dialog #formStatus {
   margin: 14px 0 0;
-  color: #17693c !important;
+  color: var(--green) !important;
   font-weight: 600;
 }
 html dialog #formStatus[data-bad="true"] {
-  color: #b42318 !important;
+  color: var(--rose) !important;
 }
 html dialog #contact [hidden] {
   display: none !important;
@@ -440,11 +1054,11 @@ html dialog #contact [hidden] {
   align-items: center;
   min-height: 44px;
   font-size: 14px;
-  color: #41557a;
+  color: var(--muted);
 }
 .legal-links a:hover,
 .entry-links a:hover {
-  color: #1c54c0;
+  color: var(--spark);
   text-decoration: underline;
 }
 .entry-links {

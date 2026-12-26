@@ -4,8 +4,7 @@
 }
 body {
   margin: 0;
-  background: #fff;
-  color: #14284a;
+  color: var(--ink);
   font:
     17px/1.65 -apple-system,
     BlinkMacSystemFont,
@@ -16,7 +15,7 @@ body {
     sans-serif;
 }
 a {
-  color: #1c54c0;
+  color: var(--spark);
   overflow-wrap: anywhere;
 }
 .policy-head,
@@ -31,23 +30,21 @@ a {
   flex-wrap: wrap;
   gap: 10px 24px;
   padding: 18px 0;
-  border-bottom: 1px solid #d9e3f2;
+  border-bottom: 1px solid var(--line);
 }
 .policy-head nav {
   display: flex;
   flex-wrap: wrap;
-  gap: 2px 18px;
+  gap: 10px 12px;
 }
 .policy-head nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: 40px;
   font-size: 15px;
 }
 .policy-head [aria-current] {
-  color: #14284a;
   font-weight: 600;
-  text-decoration: none;
 }
 .policy h1 {
   font-size: clamp(30px, 6vw, 42px);
@@ -70,7 +67,7 @@ a {
   margin: 7px 0;
 }
 .policy-date {
-  color: #566781;
+  color: var(--muted);
   font-size: 15px;
 }
 .policy dt {

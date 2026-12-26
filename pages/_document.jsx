@@ -1,3 +1,5 @@
+import { createHash } from "node:crypto";
+import { readFileSync } from "node:fs";
 import { Html, Head, Main, NextScript } from "next/document";
 import { THEMES, DEFAULT_THEME } from "../config";
 
@@ -22,6 +24,16 @@ const tokens =
       "}",
   ).join("");
 
+// The address changes with the file, so a returning visitor never sees a new page with an old design.
+const sheetUrl = (sheet) =>
+  "/" +
+  sheet +
+  ".css?v=" +
+  createHash("sha256")
+    .update(readFileSync("public/" + sheet + ".css"))
+    .digest("hex")
+    .slice(0, 8);
+
 // Runs before paint so both returning and direct visitors see the right colour.
 const bootstrap = `(function(){
   const colours=${JSON.stringify(Object.fromEntries(THEMES.map((t) => [t.id, t.shades[0]])))};
@@ -32,7 +44,7 @@ const bootstrap = `(function(){
     if(Object.hasOwn(colours,id)) root.dataset.theme=id;
     else delete root.dataset.theme;
     const base=root.dataset.page==='industry'?'amethyst':'${DEFAULT_THEME}';
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#ffffff');
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content','#eef5fd');
     window.dispatchEvent(new Event('themechange'));
   };
   window.setTagTheme(new URLSearchParams(location.search).get("theme"));
@@ -66,23 +78,22 @@ export default function Document(props) {
       data-sector={item?.key}
     >
       <Head>
-        <meta name="theme-color" content={"#ffffff"} />
+        <meta name="theme-color" content="#eef5fd" />
         <style
           dangerouslySetInnerHTML={{
-            __html:
-              tokens + "html{background:" + "#ffffff" + ";color-scheme:light}",
+            __html: tokens + "html{background:#eae8e7;color-scheme:light}",
           }}
         />
         {!compare && !policy && !guide && (
           <script dangerouslySetInnerHTML={{ __html: bootstrap }} />
         )}
         {(guide
-          ? ["policy", "guide", "footer"]
+          ? ["policy", "guide", "footer", "glass"]
           : policy
-            ? ["policy", "footer"]
+            ? ["policy", "footer", "glass"]
             : [...css, "white", "footer", "glass", "compact"]
         ).map((sheet) => (
-          <link key={sheet} rel="stylesheet" href={"/" + sheet + ".css"} />
+          <link key={sheet} rel="stylesheet" href={sheetUrl(sheet)} />
         ))}
         <link rel="icon" href="/tag-crm.webp" />
       </Head>

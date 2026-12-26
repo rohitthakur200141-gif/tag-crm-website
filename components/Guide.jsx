@@ -1,6 +1,8 @@
 import Head from "next/head";
+import { useEffect } from "react";
 import Brand from "./Brand";
 import Footer from "./Footer";
+import { bindGlass } from "./glass";
 import { Study } from "./Why";
 import { ORIGIN, APP_URL } from "../config";
 import { plans, money } from "../pricing.mjs";
@@ -117,7 +119,9 @@ const copy = {
           " for 28 days for one person, or " +
           price[1] +
           " per person for 28 days for a team. Paying yearly is cheaper. The first 5 days are free" +
-          (plans.autopay ? ", with auto-pay you can cancel anytime." : " and need no card."),
+          (plans.autopay
+            ? ", with auto-pay you can cancel anytime."
+            : " and need no card."),
       ],
       [
         "Is there a free CRM for small business?",
@@ -264,6 +268,7 @@ const copy = {
 };
 
 export default function Guide({ lang }) {
+  useEffect(() => bindGlass(), []);
   const hi = lang === "hi",
     c = copy[lang],
     items = hi ? hiItems : enItems;
@@ -372,26 +377,28 @@ export default function Guide({ lang }) {
         </div>
 
         <h2>{c.versus[0]}</h2>
-        <table>
-          <thead>
-            <tr>
-              {c.versus[1].map((h, i) => (
-                <th key={i} scope="col">
-                  {h}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {c.versus[2].map(([name, a, b]) => (
-              <tr key={name}>
-                <th scope="row">{name}</th>
-                <td>{a}</td>
-                <td>{b}</td>
+        <div className="guide-table">
+          <table>
+            <thead>
+              <tr>
+                {c.versus[1].map((h, i) => (
+                  <th key={i} scope="col">
+                    {h}
+                  </th>
+                ))}
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {c.versus[2].map(([name, a, b]) => (
+                <tr key={name}>
+                  <th scope="row">{name}</th>
+                  <td>{a}</td>
+                  <td>{b}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
         <p>{c.versus[3]}</p>
 
         <h2>{c.fast[0]}</h2>

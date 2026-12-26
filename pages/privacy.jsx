@@ -8,15 +8,16 @@ export default function Privacy() {
       description="What TAG CRM collects, why, who it is shared with and how to see, correct or erase your data."
     >
       <p>
-        TAG CRM is run by <Fact name="legalName" label="registered business name" />{" "}
-        (“we”). This policy covers this website and the TAG CRM app, and is
-        written with India’s Digital Personal Data Protection Act, 2023 in mind.
+        TAG CRM is run by{" "}
+        <Fact name="legalName" label="registered business name" /> (“we”). This
+        policy covers this website and the TAG CRM app, and is written with
+        India’s Digital Personal Data Protection Act, 2023 in mind.
       </p>
       <h2>Two kinds of data</h2>
       <ul>
         <li>
-          <b>Your data.</b> When you visit this website, ask for a demo or have a
-          TAG CRM login, we decide how your details are used.
+          <b>Your data.</b> When you visit this website, ask for a demo or have
+          a TAG CRM login, we decide how your details are used.
         </li>
         <li>
           <b>Your customers’ data.</b> Leads, notes, calls, deals and documents
@@ -46,8 +47,8 @@ export default function Privacy() {
           you in the background.
         </li>
         <li>
-          <b>Payments:</b> plan, amount and payment reference. Card, bank and UPI
-          details go directly to Razorpay. We never see or store them.
+          <b>Payments:</b> plan, amount and payment reference. Card, bank and
+          UPI details go directly to Cashfree. We never see or store them.
         </li>
       </ul>
       <h2>Why we use it</h2>
@@ -57,13 +58,19 @@ export default function Privacy() {
         personal data.
       </p>
       <h2>Who we share it with</h2>
-      <p>Only with services that help us run TAG CRM, and only what they need:</p>
+      <p>
+        Only with services that help us run TAG CRM, and only what they need:
+      </p>
       <ul>
         <li>
-          Hosting and database: <Fact name="hosting" label="hosting company and location" />
+          Hosting and database:{" "}
+          <Fact name="hosting" label="hosting company and location" />
         </li>
-        <li>Razorpay, for payments</li>
-        <li>Resend, for emails such as sign-in codes and password resets</li>
+        <li>Cashfree, for payments</li>
+        <li>
+          Our email service, for emails such as sign-in codes and password
+          resets
+        </li>
         <li>
           Anthropic, for Ask TAG’s AI answers. The question and the lead details
           needed to answer it are sent
@@ -75,8 +82,8 @@ export default function Privacy() {
         </li>
       </ul>
       <p>
-        Some of these companies may process data outside India. We also share data
-        when the law requires it.
+        Some of these companies may process data outside India. We also share
+        data when the law requires it.
       </p>
       <h2>Cookies</h2>
       <p>
@@ -87,15 +94,15 @@ export default function Privacy() {
       <h2>How long we keep it</h2>
       <p>
         Account data stays while the account is open. After an account is closed
-        we keep it for <Fact name="retention" label="how long" />, then delete it,
-        except records such as invoices that the law requires us to keep.
+        we keep it for <Fact name="retention" label="how long" />, then delete
+        it, except records such as invoices that the law requires us to keep.
         Companies can set their own clean-up of old leads inside TAG CRM.
       </p>
       <h2>Your rights</h2>
       <p>
-        You can ask to see, correct or erase your data, withdraw your consent, or
-        name someone to act for you. Write to <Mail />. Withdrawing consent is as
-        easy as giving it, and doesn’t affect what was done before.
+        You can ask to see, correct or erase your data, withdraw your consent,
+        or name someone to act for you. Write to <Mail />. Withdrawing consent
+        is as easy as giving it, and doesn’t affect what was done before.
       </p>
       <h2>Children</h2>
       <p>TAG CRM is for businesses. It isn’t meant for anyone under 18.</p>

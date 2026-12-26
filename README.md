@@ -39,7 +39,7 @@ After uploading, add the site in Google Search Console and submit `/sitemap.xml`
 
 `content/proof.mjs` holds customer reviews and logos. Both lists are empty, so those sections stay hidden. Add only real customers who agreed in writing, with the date they agreed; the build check refuses entries without it. The early customer offer is in the same file.
 
-The pictures in `public/screens` are real CRM screens filled with invented customers, and the page says so.
+The pictures in `public/screens` are real CRM screens (phone size, 640 × 1247) filled with invented customers, and the page says so. Take new ones when the look of the CRM changes.
 
 ## Plans and pricing
 
@@ -80,17 +80,17 @@ Each English industry page has a **Listen** button that reads the page aloud. Th
 
 After changing the wording in `content/en-industries.json`, run `scripts/voice.py` again (the steps are at the top of that file). `npm run check` fails if a page and its sound no longer match. Hindi pages have no button yet.
 
-## Glass controls
+## Glass look
 
-The shared finish in `public/glass.css` uses clear and sapphire surfaces. `components/glass.js` tracks the light and animates a ripple from the press location. Keyboard activation uses the centre of each button. Motion settings disable animated feedback.
+`public/glass.css` is the look of every page, the same as inside the CRM: clear glass on soft white (`--soft`). Cards and buttons are raised and catch the light, fields are pressed in, and the main button of each part is blue glass. Change `--spark` (words, icons), `--dot` (bars, rings) and `--blue-glass` (main buttons) there to recolour the accents. It is in a CSS layer, because `white.css` uses `!important` too and a layer wins over it. Real blur is only used where something sharp is behind the glass, so scrolling stays quick.
+
+`components/glass.js` moves the light under the mouse, tilts the cards and draws the ring where a button is pressed. It also marks the page (`data-still`) when motion is paused or not wanted.
 
 ## Edit
 
 - `components/Brand.jsx` and `components/Brand.module.css` control the shared header and footer identity. The full company logo is in `public/taskaura-global.webp`, the custom CRM lettering in `public/crm-lettering.svg`. The monogram alone is used as the browser icon.
 
-- Edit the white theme in public/white.css and the particle colours in components/particles.js.
-
-
+- Edit colours, buttons and shadows in public/glass.css, the layout of the light theme in public/white.css and the particle colours in components/particles.js.
 
 - Edit both language files in `content/` for industry content, walkthroughs and homepage metadata. The entry and industry views are in `components/IndustryGate.jsx`, `components/Industry.jsx` and `components/Workflow.jsx`. Gate styles are in `public/welcome.css`.
 - `pages/[[...path]].jsx` builds the marketing pages and metadata. `scripts/finish.mjs` writes the sitemap and llms.txt.
@@ -111,3 +111,8 @@ Copy `.env.example` to `.env.production.local` to set these.
 `/privacy`, `/terms`, `/refund` and `/contact` (English) read their business details from `business.mjs`. Until every value there is filled in, the pages show marked gaps, stay out of the sitemap and ask search engines not to list them. `npm run build` prints what’s missing. Have them checked by a lawyer before launch.
 
 Lead storage, sign-in and payments all happen in the CRM, which is a separate project.
+
+## Files that browsers keep
+
+The design files in `public/*.css` get a `?v=` address that changes by itself with the file, so a returning visitor
+always gets the new design. For the CRM pictures in `public/screens`, raise the number in `components/Proof.jsx`.

@@ -134,8 +134,8 @@ export function startFlight({ back, paused, commit, finish }) {
       );
     }
     const retiring = back
-      ? ".utility,.headline,.showcase,.chapter,.pricing-layout,footer"
-      : ".entry-group,.entry-head>div,.entry-signature,.entry-head .theme-picker";
+      ? ".utility,.headline,.showcase,.why,.proof,.related,.chapter,.pricing-layout,footer"
+      : ".entry-group,.entry-head>div,.entry-links,.entry-signature,.entry-head .theme-picker";
     for (const node of document.querySelectorAll(retiring)) {
       play(
         node,
@@ -207,7 +207,7 @@ export function startFlight({ back, paused, commit, finish }) {
     if (back) {
       fade(".entry-sky", 420, 200, "scale(1.12)");
       fade(".entry-group", 400, 240, "scale(.955)");
-      fade(".entry-head>div,.entry-signature", 320, 200);
+      fade(".entry-head>div,.entry-links,.entry-signature", 320, 200);
     } else {
       play(find(".orbit-trace"), [{ opacity: 0 }, { opacity: 1 }], 560, 215);
       // Keep the newly arriving headline legible while the bright side
@@ -250,7 +250,7 @@ export function startFlight({ back, paused, commit, finish }) {
         475,
         445,
       );
-      fade(".chapter,footer", 440, 365);
+      fade(".trust,.chapter,footer", 440, 365);
     }
     await landing.finished.catch(() => {});
     if (stopped) return;

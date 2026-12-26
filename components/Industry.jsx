@@ -221,7 +221,7 @@ export default function Industry({ item, hi }) {
     </>
   );
 }
-// Policy pages are in English for now. Razorpay and visitors look for them on every page.
+// Policy pages are in English for now. The payment company and visitors look for them on every page.
 export function LegalLinks({ hi, className = "legal-links" }) {
   const t = (en, hn) => (hi ? hn : en);
   return (

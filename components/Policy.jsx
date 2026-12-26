@@ -1,6 +1,8 @@
 import Head from "next/head";
+import { useEffect } from "react";
 import Brand from "./Brand";
 import Footer from "./Footer";
+import { bindGlass } from "./glass";
 import { ORIGIN, SUPPORT } from "../config";
 import { business, missing } from "../business.mjs";
 
@@ -18,6 +20,7 @@ const pages = [
 ];
 
 export default function Policy({ path, title, description, children }) {
+  useEffect(() => bindGlass(), []);
   return (
     <>
       <Head>

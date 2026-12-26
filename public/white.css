@@ -1,23 +1,22 @@
-/* Porcelain surfaces, sapphire and lagoon accents */
+/* The light theme: soft white and sapphire. The glass itself, its colours and its shadows are in glass.css. */
 html:root,
 html body,
 html #industryGate,
 html .industry :is(.benefits, .workflow, .close, footer),
 html dialog {
-  --base: white !important;
-  --panel: white !important;
-  --ink: #101d38 !important;
-  --muted: #475972 !important;
-  --spark: #2756c0 !important;
-  --accent: #2359cd !important;
-  --light: #192c50 !important;
-  --cream: #244daf !important;
-  --gold: #225bd7 !important;
-  --edge: #cad7eb !important;
-  --line: #dee6f2 !important;
+  --base: var(--soft) !important;
+  --panel: var(--soft) !important;
+  --ink: #232220 !important;
+  --muted: #4f4c49 !important;
+  --spark: #1a49b4 !important;
+  --accent: #1a49b4 !important;
+  --light: #232220 !important;
+  --cream: #1a49b4 !important;
+  --gold: #1a49b4 !important;
+  --edge: rgb(var(--sh) / 0.3) !important;
+  --line: rgb(var(--sh) / 0.16) !important;
   --echo: #087d94 !important;
-  --glaze: white !important;
-  --metal: linear-gradient(125deg, #295fee, #1346b2) !important;
+  --glaze: var(--soft) !important;
   color-scheme: light;
 }
 html:root,
@@ -35,12 +34,12 @@ html #entryList,
 html .sample,
 html .journey,
 html .price-page {
-  background: #fff !important;
-  color: #101d38 !important;
+  background: none !important;
+  color: var(--ink) !important;
 }
 html body * {
   text-shadow: none !important;
-  border-color: #dbe3ef;
+  border-color: var(--line);
 }
 html
   body
@@ -68,7 +67,7 @@ html
     .menu-close,
     .entry-lang
   ) {
-  color: #11213f !important;
+  color: var(--ink) !important;
 }
 html
   body
@@ -83,7 +82,7 @@ html
     .sample-title,
     .plan-rate span
   ) {
-  color: #485a74 !important;
+  color: var(--muted) !important;
 }
 html
   body
@@ -103,7 +102,7 @@ html
     .tick
   ) {
   background: none !important;
-  color: #2056c4 !important;
+  color: var(--spark) !important;
   -webkit-text-fill-color: currentColor !important;
 }
 html .theme-picker,
@@ -117,7 +116,6 @@ html .theme-picker,
 .motion-track .stage:before,
 .flight-shade,
 .journey:before,
-body:before,
 body:after {
   display: none !important;
 }
@@ -128,9 +126,9 @@ html [data-brand] img {
 html .entry-shadow {
   background: radial-gradient(
     ellipse,
-    #fff 27%,
-    #ffffffed 47%,
-    #ffffff00 71%
+    rgb(240 243 249 / 0.96) 27%,
+    rgb(240 243 249 / 0.88) 47%,
+    transparent 71%
   ) !important;
   opacity: 1 !important;
 }
@@ -150,82 +148,15 @@ html .entry-actions {
   background: none !important;
   box-shadow: none !important;
 }
-html
-  body
-  :is(
-    #entrySelect,
-    #entryMotion,
-    .entry-lang,
-    .back,
-    .chevron,
-    .jewel,
-    .industry-search,
-    .menu-close,
-    .controls button,
-    dialog input,
-    dialog textarea,
-    dialog select,
-    #close,
-    .seat-stepper,
-    #estimate,
-    .plan-action,
-    #pause
-  ) {
-  background: white !important;
-  border: 1px solid #d2deed !important;
-  box-shadow: 0 4px 14px #122f6710 !important;
-  filter: none !important;
-}
-html #industryGate #entrySelect,
-html .sample,
-html dialog,
-html .menu-surface {
-  border: 1px solid #c5d5ed !important;
-  box-shadow:
-    0 14px 46px #183e8514,
-    0 3px 6px #14377608 !important;
-}
-html #entryList button {
-  background: white !important;
-  border-color: #e0e7ef !important;
-}
-html #entryList button:is(:hover, :focus, [aria-checked="true"]),
-html .plan-action:hover {
-  background: #eff6ff !important;
-}
 html body :is(input, textarea)::placeholder {
-  color: #63728c !important;
-}
-html body :is(.gold, #entryGo, .team .plan-action) {
-  background: linear-gradient(150deg, #3476f4, #1844b5) !important;
-  color: white !important;
-  box-shadow:
-    inset 0 1px 1px #ffffff69,
-    0 7px 19px #2458c630 !important;
-  border: 1px solid #275bcc !important;
-  filter: none !important;
-}
-html #entryGo:disabled {
-  opacity: 0.77;
-}
-html dialog::backdrop {
-  background: #172d5140 !important;
-}
-html .progress b {
-  background: #d5dfed !important;
-}
-html .progress .lit,
-html .pulse {
-  background: #215ece !important;
-  box-shadow: none !important;
+  color: #5f5b57 !important;
 }
 html :focus-visible {
-  outline: 2px solid #1d5bd2 !important;
+  outline: 2px solid var(--dot) !important;
 }
 html body #pricing {
   position: relative;
   z-index: 5;
-  background: white;
   width: min(92%, 1060px);
   margin: auto;
   padding: 36px 0;
@@ -247,24 +178,17 @@ html body #pricing {
 #pricing .plan-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 15px;
+  gap: 24px;
 }
 #pricing .plan-card {
   display: flex;
-  background: #fff;
-  padding: 19px;
-  border: 1px solid #dae3f0;
-  border-radius: 19px;
-  box-shadow: 0 8px 28px #1b34660d;
+  padding: 22px;
+  border-radius: 28px;
   min-height: 0;
   gap: 0;
   --tone: #245ccb;
   --deep: #1749ba;
   --tint: #add9ff;
-}
-#pricing .team {
-  border-color: #447cff;
-  box-shadow: 0 8px 28px #2968dc19;
 }
 #pricing .plan-top {
   gap: 8px;
@@ -277,11 +201,8 @@ html body #pricing {
   letter-spacing: -0.035em;
 }
 #pricing .plan-flag {
-  background: #edf4ff;
-  border: none;
-  color: #1949ad;
   font-size: 11px;
-  padding: 5px 8px;
+  padding: 5px 9px;
 }
 #pricing .plan-rate {
   margin: 14px 0 0;
@@ -305,7 +226,7 @@ html body #pricing {
 }
 #pricing .included {
   margin: 13px 0 8px;
-  border-top: 1px solid #e0e7f0;
+  border-top: 1px solid var(--line);
   padding: 12px 0 0;
   font-size: 14px;
   line-height: 1.3;
@@ -322,11 +243,9 @@ html body #pricing {
   gap: 7px;
 }
 #pricing li svg {
-  background: #eaf5ff;
-  color: #2155bd;
-  stroke: currentColor;
-  width: 16px;
-  height: 16px;
+  width: 18px;
+  height: 18px;
+  padding: 2px;
 }
 #pricing .team-estimate {
   margin: 0;
@@ -339,9 +258,7 @@ html body #pricing {
   width: 32px;
   min-width: 0;
   padding: 0;
-  background: white;
   font-size: 14px;
-  border-radius: 12px;
 }
 #pricing .saving {
   margin: 4px 0 0;
@@ -350,9 +267,9 @@ html body #pricing {
   margin-top: auto;
   padding: 10px;
   height: auto;
-  min-height: 42px;
+  min-height: 46px;
   font-size: 14px;
-  border-radius: 12px;
+  border-radius: 99px;
 }
 #pricing .plan-note {
   margin-top: 16px;
@@ -373,7 +290,7 @@ html body #pricing {
 }
 html:root,
 html body * {
-  scrollbar-color: #bbc9de white !important;
+  scrollbar-color: rgb(var(--sh) / 0.4) transparent !important;
 }
 html .entry-sky,
 html .journey .hero,
@@ -381,7 +298,6 @@ html .industry .chapter,
 html .chooser .entry-sky {
   background: transparent !important;
 }
-html .industry header:before,
 html .entry-sky:before,
 html .entry-sky:after {
   display: none !important;
@@ -390,50 +306,28 @@ html .chooser .entry-shadow {
   box-shadow: none !important;
   background: radial-gradient(
     ellipse closest-side,
-    #fff 28%,
-    #ffffffed 63%,
-    #ffffff00 100%
+    rgb(240 243 249 / 0.95) 28%,
+    rgb(240 243 249 / 0.82) 60%,
+    transparent 100%
   ) !important;
-}
-html .entry-lang {
-  border: none !important;
-  box-shadow: none !important;
 }
 html .total-line span,
 html .entry-value small,
 html .entry-signature span {
-  color: #465a74 !important;
-}
-html #entryList button {
-  box-shadow: 0 2px 7px #184b9012 !important;
-}
-html #entryList button:is(:hover, :focus-visible) {
-  border-color: #4985ef !important;
-}
-html #pricing .plan-card li svg {
-  stroke: #1554bd;
-}
-html .team-estimate .seat-stepper button:hover {
-  background: #eaf3ff !important;
+  color: var(--muted) !important;
 }
 html .entry-group #entryQuestion {
-  filter: drop-shadow(0 0 8px white);
+  filter: drop-shadow(0 0 8px #f1f4f9);
 }
 html .entry-group #entryHelp {
-  filter: drop-shadow(0 0 4px white);
-}
-html body #pricing {
-  box-shadow: 0 0 0 100vmax white;
-  clip-path: inset(0 -100vmax);
+  filter: drop-shadow(0 0 4px #f1f4f9);
 }
 /* Automation prices, under the plans */
 #pricing .automation-prices {
-  margin-top: 18px;
-  padding: 19px;
-  border: 1px solid #dae3f0;
-  border-radius: 19px;
-  background: #fff;
-  color: #14294d;
+  margin-top: 26px;
+  padding: 24px;
+  border-radius: 28px;
+  color: var(--ink);
 }
 #pricing .automation-prices h3 {
   margin: 0;
@@ -445,20 +339,19 @@ html body #pricing {
   margin: 4px 0 0;
   font-size: 14px;
   line-height: 1.45;
-  color: #4d5d7a;
+  color: var(--muted);
 }
 #pricing .automation-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 13px;
-  margin-top: 14px;
+  gap: 18px;
+  margin-top: 16px;
 }
 #pricing .automation-item {
   display: flex;
   flex-direction: column;
-  padding: 15px;
-  border-radius: 14px;
-  background: #f1f6ff;
+  padding: 17px;
+  border-radius: 22px;
 }
 #pricing .automation-item h4 {
   display: flex;
@@ -472,32 +365,17 @@ html body #pricing {
   display: grid;
   place-items: center;
   flex: none;
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: #2458cf;
-}
-#pricing .service-icon.whatsapp {
-  background: #1fae55;
-}
-#pricing .service-icon.instagram {
-  background: radial-gradient(circle at 28% 108%, #fdd35c 0 12%, #f9643b 38%, #d62e7f 62%, #6a45d1 100%);
-}
-#pricing .service-icon.meta {
-  background: #0866ff;
+  width: 38px;
+  height: 38px;
 }
 #pricing .service-icon svg {
   width: 19px;
   height: 19px;
   fill: none;
-  stroke: #fff;
+  stroke: currentColor;
   stroke-width: 1.9;
   stroke-linecap: round;
   stroke-linejoin: round;
-}
-#pricing .service-icon.solid svg {
-  fill: #fff;
-  stroke: none;
 }
 #pricing .automation-item strong {
   margin-top: 6px;
@@ -512,7 +390,7 @@ html body #pricing {
   font-size: 13px;
   font-weight: 500;
   letter-spacing: 0;
-  color: #4d5d7a;
+  color: var(--muted);
 }
 #pricing .automation-item p {
   margin-bottom: 12px;
@@ -521,15 +399,9 @@ html body #pricing {
   margin-top: auto;
   min-height: 44px;
   padding: 8px 12px;
-  border: 1px solid #b9cdf0;
-  border-radius: 12px;
-  background: #fff;
-  color: #1949ad;
+  border-radius: 99px;
   font-size: 14px;
   font-weight: 500;
-}
-#pricing .automation-item button:hover {
-  border-color: #447cff;
 }
 @media (max-width: 900px) {
   #pricing .automation-prices {
@@ -554,16 +426,13 @@ dialog #booking :is(input, select, textarea) {
   width: 100%;
 }
 
-/* Why a CRM: covers the particles while it passes, like the prices */
+/* Why a CRM */
 html body .why {
   position: relative;
   z-index: 5;
   width: min(92%, 1060px);
   margin: auto;
   padding: 56px 0;
-  background: #fff;
-  box-shadow: 0 0 0 100vmax #fff;
-  clip-path: inset(0 -100vmax);
 }
 .why h2 {
   max-width: 20ch;
@@ -580,14 +449,14 @@ html body .why {
 html body .why .why-cost {
   max-width: 62ch;
   margin: 20px 0 28px;
-  color: #24385a !important;
+  color: #3d3a37 !important;
   font-size: clamp(18px, 1.5vw, 21px);
   line-height: 1.6;
 }
 .why-pairs {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 22px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -595,14 +464,13 @@ html body .why .why-cost {
 .why-pairs li {
   display: grid;
   grid-template-rows: 1fr 1fr;
-  overflow: hidden;
-  border: 1px solid #dae3f0;
-  border-radius: 19px;
+  padding: 8px;
+  border-radius: 26px;
 }
 html body .why-pairs p {
   margin: 0;
   padding: 16px 18px;
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 17px;
   line-height: 1.45;
 }
@@ -612,16 +480,7 @@ html body .why-pairs p {
   font-size: 13px;
 }
 .why-bad {
-  background: #fff3f2;
-}
-html body .why-bad b {
-  color: #b42318 !important;
-}
-.why-good {
-  background: #eef9f2;
-}
-html body .why-good b {
-  color: #17693c !important;
+  border-radius: 19px;
 }
 html body .why-study {
   max-width: 70ch;
@@ -630,7 +489,7 @@ html body .why-study {
   line-height: 1.55;
 }
 html body .why-study a {
-  color: #1c54c0 !important;
+  color: var(--spark) !important;
   text-decoration: underline;
 }
 .why .gold {
@@ -646,9 +505,6 @@ html body .related {
   width: min(92%, 1060px);
   margin: auto;
   padding: 34px 0 44px;
-  background: #fff;
-  box-shadow: 0 0 0 100vmax #fff;
-  clip-path: inset(0 -100vmax);
 }
 .related h2 {
   margin: 0 0 14px;
@@ -657,19 +513,15 @@ html body .related {
 .related > div {
   display: flex;
   flex-wrap: wrap;
-  gap: 8px;
+  gap: 14px;
 }
 html body .related a {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
   padding: 0 16px;
-  border: 1px solid #cad7eb;
   border-radius: 99px;
   font-size: 15px;
-}
-html body .related a:hover {
-  background: #eef4ff;
 }
 @media (max-width: 800px) {
   html body .why {
@@ -694,9 +546,6 @@ html body .proof {
   width: min(92%, 1060px);
   margin: auto;
   padding: 28px 0;
-  background: #fff;
-  box-shadow: 0 0 0 100vmax #fff;
-  clip-path: inset(0 -100vmax);
 }
 .proof h2 {
   margin: 0;
@@ -713,37 +562,33 @@ html body .proof > p,
 html body .early p {
   max-width: 60ch;
   margin: 14px 0 0;
-  color: #24385a !important;
+  color: #3d3a37 !important;
   font-size: 17px;
   line-height: 1.55;
 }
 .trust ul {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1px;
+  gap: 16px 20px;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  border: 1px solid #dae3f0;
-  border-radius: 19px;
-  background: #dae3f0;
   list-style: none;
 }
 .trust li {
   padding: 16px 18px;
-  background: #f7faff;
+  border-radius: 20px;
 }
 .trust :is(b, span) {
   display: block;
 }
 html body .trust b {
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 18px;
   line-height: 1.3;
 }
 html body .trust li span {
   margin-top: 3px;
-  color: #465a7c !important;
+  color: var(--muted) !important;
   font-size: 14px;
   line-height: 1.4;
 }
@@ -783,19 +628,18 @@ html body .trust li span {
   display: block;
   width: 100%;
   height: auto;
-  border: 7px solid #14213d;
+  border: 7px solid;
   border-radius: 34px;
-  background: #eef3fb;
 }
 html body .screen-row figcaption {
   margin-top: 14px;
-  color: #465a7c !important;
+  color: var(--muted) !important;
   font-size: 15px;
   line-height: 1.5;
 }
 html body .screen-row b {
   display: block;
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 18px;
 }
 .reviews > div {
@@ -807,12 +651,11 @@ html body .screen-row b {
 .reviews blockquote {
   margin: 0;
   padding: 22px;
-  border: 1px solid #dae3f0;
-  border-radius: 19px;
+  border-radius: 26px;
 }
 html body .reviews p {
   margin: 0;
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 17px;
   line-height: 1.55;
 }
@@ -822,19 +665,18 @@ html body .reviews footer {
   min-height: 0;
   margin: 16px 0 0;
   padding: 0;
-  color: #465a7c !important;
+  color: var(--muted) !important;
   font-size: 14px;
   line-height: 1.5;
 }
 html body .reviews b {
   display: block;
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 16px;
 }
 .early > div {
   padding: clamp(24px, 4vw, 48px);
-  border-radius: 24px;
-  background: #eef4ff;
+  border-radius: 32px;
 }
 .early ul {
   margin: 20px 0 26px;
@@ -845,7 +687,7 @@ html body .early li {
   position: relative;
   margin: 10px 0;
   padding-left: 30px;
-  color: #11213f !important;
+  color: var(--ink) !important;
   font-size: 17px;
   line-height: 1.45;
 }
@@ -853,7 +695,7 @@ html body .early li {
   content: "✓";
   position: absolute;
   left: 4px;
-  color: #17693c;
+  color: var(--green);
   font-weight: 700;
 }
 .early-actions {

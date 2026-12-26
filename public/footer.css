@@ -1,6 +1,7 @@
-/* The TaskAura Global footer: black and gold, on every page but the industry selector. Kept short on purpose.
-   The #siteFooter id with !important is needed to win over white.css, which paints the rest white. */
+/* The TaskAura Global footer: gold lettering on a sheet of glass, on every page but the industry selector. Kept short
+   on purpose. The #siteFooter id with !important is needed to win over white.css. */
 #siteFooter {
+  --foot-gold: #7a4c06;
   display: block;
   position: relative;
   z-index: 5;
@@ -9,10 +10,19 @@
   margin: 40px 0 0;
   padding: 0;
   overflow: hidden;
-  border-top: 2px solid #b48a3c !important;
-  background: #0a0a0b
-    radial-gradient(ellipse 70% 90% at 50% 0, #d4a8531c, transparent) !important;
-  color: #b9b9b9 !important;
+  border-top: 2px solid #cfa85c !important;
+  border-radius: 40px 40px 0 0;
+  background: linear-gradient(
+    118deg,
+    rgb(255 255 255 / 0.74),
+    rgb(255 255 255 / 0.3) 46%,
+    rgb(255 255 255 / 0.5)
+  ) !important;
+  box-shadow:
+    inset 0 2px 1px -0.5px #fff,
+    inset 0 0 34px rgb(255 255 255 / 0.8),
+    0 -14px 34px -18px rgb(var(--sh) / 0.34);
+  color: var(--muted) !important;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -41,7 +51,7 @@
   list-style: none;
 }
 html body #siteFooter :is(p, a, li, i) {
-  color: #b9b9b9 !important;
+  color: var(--muted) !important;
   font-size: 14px;
   line-height: 1.45;
 }
@@ -49,10 +59,10 @@ html body #siteFooter :is(p, a, li, i) {
   text-decoration: none;
 }
 html body #siteFooter a:is(:hover, :focus-visible) {
-  color: #f0cd84 !important;
+  color: var(--foot-gold) !important;
 }
 #siteFooter a:focus-visible {
-  outline: 2px solid #d4a853;
+  outline: 2px solid var(--foot-gold);
   outline-offset: 3px;
 }
 /* Logo beside the slogan, then the social links beside their line. */
@@ -75,14 +85,14 @@ html body #siteFooter a:is(:hover, :focus-visible) {
 }
 html body #siteFooter .foot-headline {
   align-self: end;
-  color: #fff !important;
+  color: var(--ink) !important;
   font-size: 19px;
   font-weight: 700;
   letter-spacing: -0.02em;
   line-height: 1.25;
 }
 #siteFooter .foot-headline span {
-  color: #dcb161;
+  color: var(--foot-gold);
 }
 html body #siteFooter .foot-headline + p {
   align-self: start;
@@ -99,13 +109,7 @@ html body #siteFooter .foot-social a {
   place-items: center;
   width: 38px;
   height: 38px;
-  border: 1px solid #5b4a26;
-  border-radius: 10px;
-  color: #dcb161 !important;
-}
-#siteFooter .foot-social a:hover {
-  border-color: #dcb161;
-  background: #d4a8531f;
+  border-radius: 50%;
 }
 #siteFooter .foot-social svg {
   fill: currentColor;
@@ -116,12 +120,12 @@ html body #siteFooter .foot-social a {
 html body #siteFooter .foot-small {
   grid-column: 1 / -1;
   margin-top: 8px;
-  color: #949494 !important;
+  color: var(--muted) !important;
   font-size: 13px;
 }
 html body #siteFooter h2 {
   margin-bottom: 4px;
-  color: #dcb161 !important;
+  color: var(--foot-gold) !important;
   font-size: 12px;
   font-weight: 700;
   letter-spacing: 0.12em;
@@ -159,7 +163,7 @@ html body #siteFooter h2:lang(hi) {
   height: 16px;
   margin-top: 2px;
   fill: none;
-  stroke: #dcb161;
+  stroke: var(--foot-gold);
   stroke-width: 1.8;
 }
 html body #siteFooter .foot-find i {
@@ -168,7 +172,7 @@ html body #siteFooter .foot-find i {
 }
 html body #siteFooter .foot-find b {
   display: block;
-  color: #e4e4e4 !important;
+  color: var(--ink) !important;
   font-size: 13px;
   font-weight: 600;
 }
@@ -179,17 +183,17 @@ html body #siteFooter .foot-find b {
   gap: 4px 12px;
   margin-top: 20px;
   padding-top: 8px;
-  border-top: 1px solid #2b2618;
-  color: #949494;
+  border-top: 1px solid var(--line);
+  color: var(--muted);
   font-size: 13px;
 }
 #siteFooter .foot-end > :last-child:not(.foot-banner) {
   justify-self: end;
 }
-/* The glowing line from taskauraglobal.com. Pointing at it lights the words and runs a shine through AURA.
-   Glow sizes are in em, so they follow the text size. */
+/* The big line from taskauraglobal.com, pressed into the page, with AURA in shining gold. Pointing at it brings the words
+   up and runs a shine through AURA. Glow sizes are in em, so they follow the text size. */
 html body #siteFooter .foot-banner {
-  color: #4b4b5b !important;
+  color: #c3cad9 !important;
   font-size: clamp(30px, 3.5vw, 48px);
   font-weight: 900;
   letter-spacing: -0.03em;
@@ -200,26 +204,28 @@ html body #siteFooter .foot-banner {
 }
 #siteFooter .foot-banner span {
   display: inline-block;
-  text-shadow: 0 2px 4px #000000b3 !important;
+  text-shadow:
+    1px 1px 1px var(--hi),
+    -1px -1px 1px #7f889c !important;
   transition: 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 #siteFooter .foot-banner .foot-aura {
   position: relative;
   background: linear-gradient(
       110deg,
-      #9a6a14,
-      #c8951c 22%,
-      #ebc472 45%,
-      #8a5a10 68%,
-      #d79c2a 85%,
-      #9a6a14
+      #94640f,
+      #bd8a1b 22%,
+      #e2b04a 45%,
+      #85550d 68%,
+      #c98f22 85%,
+      #94640f
     )
     0 0 / 250% auto;
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
   text-shadow: none !important;
-  filter: drop-shadow(0 0 0.2em #b8860bcc) drop-shadow(0 0 0.42em #7a4f0a99);
+  filter: drop-shadow(0 0 0.16em #e8bd6280) drop-shadow(0 0 0.4em #e8bd6266);
 }
 /* The light on the floor under AURA, and its bright edge. */
 #siteFooter .foot-aura::before,
@@ -237,8 +243,8 @@ html body #siteFooter .foot-banner {
   height: 0.24em;
   background: radial-gradient(
     at 50% 100%,
-    #d4a853,
-    #b8860bd9 38%,
+    #d4a853cc,
+    #d9ae5a80 38%,
     transparent 75%
   );
   filter: blur(0.05em);
@@ -246,7 +252,7 @@ html body #siteFooter .foot-banner {
 #siteFooter .foot-aura::after {
   width: 150%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, #fff0b4e6, transparent);
+  background: linear-gradient(90deg, transparent, #d9a63ce6, transparent);
 }
 @keyframes foot-shine {
   to {
@@ -255,32 +261,32 @@ html body #siteFooter .foot-banner {
 }
 @media (hover: hover) {
   #siteFooter .foot-banner:hover span {
-    color: #8e8ea2;
+    color: #9ea7ba;
     text-shadow:
-      0 0 0.3em #ffffff38,
-      0 0 0.6em #d4a85333 !important;
+      1px 1px 1px var(--hi),
+      -1px -1px 1px #6d768a !important;
   }
   #siteFooter .foot-banner span:not(.foot-aura):hover {
-    color: #e0e0ee;
+    color: var(--soft-hi);
     translate: 0 -2px;
     text-shadow:
-      0 0 0.4em #ffffff80,
-      0 0 0.7em #d4a85359 !important;
+      -1px -1px 1px var(--hi),
+      2px 3px 5px #7f889c !important;
   }
   #siteFooter .foot-banner:hover .foot-aura {
     color: transparent;
     text-shadow: none !important;
-    filter: drop-shadow(0 0 0.3em #b8860bb3) drop-shadow(0 0 0.7em #b8860b80);
+    filter: drop-shadow(0 0 0.24em #e8bd62b3) drop-shadow(0 0 0.6em #e8bd6280);
     scale: 1.035;
     translate: 0 -2px;
     background-image: linear-gradient(
       110deg,
-      #c8951c,
-      #f0c766 22%,
-      #fff0c2 45%,
-      #c08a1e 68%,
-      #f0c766 85%,
-      #c8951c
+      #a87413,
+      #dba83a 22%,
+      #f6d98f 45%,
+      #a06c10 68%,
+      #dba83a 85%,
+      #a87413
     );
     animation: foot-shine 3.5s linear infinite;
   }
@@ -289,9 +295,9 @@ html body #siteFooter .foot-banner {
     height: 0.24em;
     background: radial-gradient(
       at 50% 100%,
-      #fff,
-      #ffe082 30%,
-      #d4a853d9 55%,
+      #f6d98f,
+      #e2b04acc 30%,
+      #d9ae5a80 55%,
       transparent 80%
     );
   }
@@ -307,7 +313,7 @@ html body #siteFooter .foot-banner {
   }
 }
 /* "Pause motion", and people who asked their device for less movement. */
-[data-still-glass] #siteFooter .foot-banner .foot-aura {
+[data-still] #siteFooter .foot-banner .foot-aura {
   animation: none;
 }
 @media (prefers-reduced-motion: reduce) {
@@ -315,27 +321,10 @@ html body #siteFooter .foot-banner {
     animation: none !important;
   }
 }
-/* glass.css styles buttons in a layer, and an !important in the first layer wins. So this sheet loads first. */
-@layer footer {
-  #siteFooter button {
-    min-height: 36px;
-    padding: 0 14px;
-    border: 1px solid #5b4a26 !important;
-    border-radius: 99px;
-    background: #0d0d0d !important;
-    -webkit-backdrop-filter: none !important;
-    backdrop-filter: none !important;
-    box-shadow: none !important;
-    cursor: pointer;
-  }
-  #siteFooter button::before,
-  #siteFooter button::after {
-    display: none !important;
-  }
-}
 html body #siteFooter button {
-  color: #d8d8d8 !important;
+  min-height: 36px;
   font-size: 13px;
+  cursor: pointer;
 }
 @media (max-width: 1180px) {
   #siteFooter .foot-grid {

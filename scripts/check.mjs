@@ -48,8 +48,11 @@ const paths = new Set();
 // Only real customers who agreed. See content/proof.mjs.
 for (const x of [...reviews, ...logos])
   assert(
-    x.name && (x.file || (x.company && x.text)) && /^\d{4}-\d\d-\d\d$/.test(x.permission),
-    "Review or logo without a name, text or permission date: " + (x.company || x.name),
+    x.name &&
+      (x.file || (x.company && x.text)) &&
+      /^\d{4}-\d\d-\d\d$/.test(x.permission),
+    "Review or logo without a name, text or permission date: " +
+      (x.company || x.name),
   );
 for (const l of logos) assert(existsSync("out" + l.file), l.file);
 for (const locale of ["en", "hi"]) {
@@ -57,17 +60,33 @@ for (const locale of ["en", "hi"]) {
   const main = locale === "hi" ? "/hi/" : "/";
   const home = read("out" + main + "index.html");
   const guide = read("out" + guidePath(locale === "hi") + ".html");
-  assert(guide.includes('<html lang="' + locale + '"') && guide.includes('id="siteFooter"'));
+  assert(
+    guide.includes('<html lang="' + locale + '"') &&
+      guide.includes('id="siteFooter"'),
+  );
   assert.equal((guide.match(/<h1[ >]/g) || []).length, 1);
-  assert(guide.includes("FAQPage") && sitemap.includes(guidePath(locale === "hi") + "</loc>"));
-  assert(home.includes('href="' + guidePath(locale === "hi") + '"'), "the first page links to the guide");
+  assert(
+    guide.includes("FAQPage") &&
+      sitemap.includes(guidePath(locale === "hi") + "</loc>"),
+  );
+  assert(
+    home.includes('href="' + guidePath(locale === "hi") + '"'),
+    "the first page links to the guide",
+  );
   assert.equal(data.length, 30);
   assert.deepEqual(
     data.map((i) => i.key).sort(),
     groups.flatMap((g) => g[2]).sort(),
   );
   // Search engines dislike pages that repeat each other, so the main words must differ on every page.
-  for (const field of ["title", "description", "path", "summary", "cost", "what"])
+  for (const field of [
+    "title",
+    "description",
+    "path",
+    "summary",
+    "cost",
+    "what",
+  ])
     assert.equal(new Set(data.map((i) => i[field])).size, 30, field);
   assert.equal((home.match(/id="choice-/g) || []).length, 30);
   assert(/id="entryGo"[^>]*disabled/.test(home));
@@ -101,7 +120,7 @@ for (const locale of ["en", "hi"]) {
     assert(!page.includes("₹1,299"));
     assert.equal((page.match(/<canvas id="field"/g) || []).length, 1, path);
     assert(
-      page.includes('href="/flight.css"') &&
+      page.includes('href="/flight.css?v=') &&
         page.includes('class="gate-colour"'),
       path,
     );
@@ -124,16 +143,14 @@ for (const locale of ["en", "hi"]) {
         ["sphere", "cube", "growth", "clock", "phone"],
         path,
       );
-      assert(
-        page.includes('id="workflow"') &&
-          page.includes("data-sector="),
-      );
+      assert(page.includes('id="workflow"') && page.includes("data-sector="));
       assert.equal((page.match(/<details[ >]/g) || []).length, 9);
       assert(!page.includes("choice-"));
       assert(page.includes("₹1,199") && page.includes("₹999"));
       const comparePath = pricingPath(path);
       const { key } = data.find((d) => d.path === path);
-      const shows = (list) => list.some((x) => !x.only?.length || x.only.includes(key));
+      const shows = (list) =>
+        list.some((x) => !x.only?.length || x.only.includes(key));
       assert.equal(page.includes('class="listen"'), locale === "en", path);
       if (locale === "en") {
         const i = data.find((d) => d.path === path);
@@ -148,7 +165,10 @@ for (const locale of ["en", "hi"]) {
           i.review,
           "Start your free trial, or request a demo.",
         ].join("\n");
-        const mark = createHash("sha256").update(text).digest("hex").slice(0, 12);
+        const mark = createHash("sha256")
+          .update(text)
+          .digest("hex")
+          .slice(0, 12);
         assert.equal(
           voice[i.key]?.text,
           mark,
@@ -158,13 +178,13 @@ for (const locale of ["en", "hi"]) {
       }
       assert(page.includes('href="#pricing"') && !page.includes("data-plans="));
       assert.equal((page.match(/<article id="plan-/g) || []).length, 3);
-      assert(page.includes('href="/white.css"'));
+      assert(page.includes('href="/white.css?v='));
       const compare = read("out" + comparePath + ".html");
       assert(
         compare.includes('href="' + path + '" data-overview'),
         comparePath,
       );
-      assert(compare.includes('href="/pricing.css"'));
+      assert(compare.includes('href="/pricing.css?v='));
       assert(compare.includes('lang="' + locale + '"'));
       assert(
         compare.includes('class="price-page"') &&
@@ -201,7 +221,9 @@ for (const locale of ["en", "hi"]) {
       );
       assert(
         compare.includes(
-          locale === "hi" ? "Team के सभी फ़ीचर" : "Everything in Team, plus we build",
+          locale === "hi"
+            ? "Team के सभी फ़ीचर"
+            : "Everything in Team, plus we build",
         ),
       );
       assert(!/Coming soon|जल्द उपलब्ध/.test(compare), comparePath);
@@ -215,15 +237,30 @@ for (const locale of ["en", "hi"]) {
       // The price pages stay out of search results: they are the same for every business.
       assert(!sitemap.includes(comparePath + "</loc>"));
       assert(compare.includes('content="noindex,follow"'), comparePath);
-      assert(page.includes('class="proof trust"') && page.includes('class="proof screens"'), path);
-      assert.equal(page.includes('class="proof reviews"'), shows(reviews), path);
+      assert(
+        page.includes('class="proof trust"') &&
+          page.includes('class="proof screens"'),
+        path,
+      );
+      assert.equal(
+        page.includes('class="proof reviews"'),
+        shows(reviews),
+        path,
+      );
       assert.equal(page.includes('class="logos"'), shows(logos), path);
-      for (const [, shot] of page.matchAll(/src="(\/screens\/[^"]+)"/g)) assert(existsSync("out" + shot), shot);
-      assert(page.includes('id="why"') && page.includes('class="related"'), path);
+      for (const [, shot] of page.matchAll(/src="(\/screens\/[^"?]+)\?v=\d+"/g))
+        assert(existsSync("out" + shot), shot);
+      assert(
+        page.includes('id="why"') && page.includes('class="related"'),
+        path,
+      );
       const facts = JSON.parse(
         page.match(/<script type="application\/ld\+json"[^>]*>([^<]+)</)[1],
       )["@graph"];
-      assert.equal(facts.find((f) => f["@type"] === "FAQPage").mainEntity.length, 9);
+      assert.equal(
+        facts.find((f) => f["@type"] === "FAQPage").mainEntity.length,
+        9,
+      );
       assert(facts.some((f) => f["@type"] === "SoftwareApplication"));
       assert(guide.includes('href="' + path + '"'), "guide links to " + path);
       assert(
@@ -237,10 +274,12 @@ for (const locale of ["en", "hi"]) {
       assert(page.includes('href="' + main + '#industryGate"'));
     }
     for (const [, asset] of page.matchAll(
-      /(?:src|href)="(\/[^"]+\.(?:js|css|webp|svg))"/g,
+      /(?:src|href)="(\/[^"?]+\.(?:js|css|webp|svg))(?:\?v=\w+)?"/g,
     ))
       assert(existsSync("out" + decodeURIComponent(asset)), asset);
-    assert(sitemap.includes(path + "</loc>") && page.includes("index,follow,max"));
+    assert(
+      sitemap.includes(path + "</loc>") && page.includes("index,follow,max"),
+    );
   }
 }
 assert.equal(paths.size, 62);
@@ -251,6 +290,10 @@ console.log(
 );
 
 // The white theme must not recolour either half of the brand.
-assert(/html \[data-brand\] img\s*\{\s*filter: none !important;/.test(read("out/white.css")));
+assert(
+  /html \[data-brand\] img\s*\{\s*filter: none !important;/.test(
+    read("out/white.css"),
+  ),
+);
 assert(!read("out/white.css").includes("[data-brand] img:last-child"));
 assert(read("out/crm-lettering.svg").includes('fill="#f0b533"'));

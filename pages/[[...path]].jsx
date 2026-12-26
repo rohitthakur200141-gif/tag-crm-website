@@ -201,12 +201,6 @@ function setLayout(item) {
     document.body.removeAttribute("id");
   }
   document.body.classList.toggle("industry", !!item);
-  document.querySelector('meta[name="theme-color"]')?.setAttribute(
-    "content",
-    getComputedStyle(root)
-      .getPropertyValue(item ? "--middle0" : "--entry0")
-      .trim(),
-  );
 }
 
 function confirmSelection(item) {
