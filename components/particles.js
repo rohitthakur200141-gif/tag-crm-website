@@ -274,7 +274,7 @@ export function createParticles() {
       const origin =
         (narrow
           ? $(".headline .sector-name").getBoundingClientRect().bottom
-          : first.top) - journey.getBoundingClientRect().top;
+          : first.top) - header.getBoundingClientRect().bottom;
       journey.style.setProperty("--origin-y", origin + "px");
       const h = stage.clientHeight;
       const side = orb.clientWidth;

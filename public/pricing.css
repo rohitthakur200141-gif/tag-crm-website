@@ -242,6 +242,18 @@ html[data-flight] .price-page .gate-colour {
   pointer-events: none;
   z-index: 1;
 }
+/* The same as on the business pages: the page starts behind the top row, so the ball keeps its top. */
+@media (min-width: 801px) {
+  .price-page {
+    margin-top: calc(-1 * var(--bar));
+    padding-top: var(--bar);
+    min-height: calc(100svh - 90px);
+  }
+  .price-motion {
+    top: var(--bar);
+    height: auto;
+  }
+}
 .price-motion .orb {
   width: min(72vw, 860px);
   left: 76%;

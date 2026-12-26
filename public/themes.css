@@ -155,21 +155,6 @@ body.industry {
   backdrop-filter: none;
   border-bottom-color: var(--line);
 }
-.industry header::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  backdrop-filter: blur(20px);
-  background:
-    linear-gradient(
-      105deg,
-      color-mix(in srgb, var(--entry0) 42%, transparent),
-      color-mix(in srgb, var(--middle0) 44%, transparent)
-    ),
-    #04030d66;
-}
 .industry .hero {
   background: radial-gradient(
     ellipse 41% 69% at 77% 40%,

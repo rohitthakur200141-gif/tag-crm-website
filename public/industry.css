@@ -19,8 +19,7 @@ body {
   margin: auto;
 }
 header {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   height: var(--bar);
   background: #030303ed;
@@ -194,6 +193,19 @@ h1 i {
   height: var(--stage-h);
   overflow: clip;
   pointer-events: none;
+}
+/* On a computer the ball reaches up to the top row, so the page starts behind that row. */
+@media (min-width: 801px) {
+  .journey {
+    margin-top: calc(-1 * var(--bar));
+    padding-top: var(--bar);
+  }
+  .motion-track {
+    top: var(--bar);
+  }
+  .motion-track .stage {
+    overflow: visible;
+  }
 }
 .motion-track .orb {
   left: 0;

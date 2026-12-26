@@ -571,14 +571,13 @@
     box-shadow: var(--up-xs) !important;
   }
 
-  /* ---------- The bar at the top: a sheet of frosted glass floating over the page ---------- */
+  /* ---------- The top of a business page: no bar, the logo and the links lie on the page itself ---------- */
   .industry header {
     border: 0 !important;
     background: none !important;
     -webkit-backdrop-filter: none !important;
     backdrop-filter: none !important;
   }
-  .industry header::before,
   .policy-head::before {
     content: "" !important;
     display: block !important;
@@ -588,11 +587,6 @@
     background: var(--window) !important;
     box-shadow: var(--up-card) !important;
     pointer-events: none;
-  }
-  .industry header::before {
-    inset: 8px calc((100% - min(85vw, 1420px)) / 2 - 26px) !important;
-    -webkit-backdrop-filter: var(--frost);
-    backdrop-filter: var(--frost);
   }
   .policy-head {
     position: relative;
@@ -963,12 +957,6 @@
     .policy:not(.guide)::before {
       inset: 8px -12px -12px;
       border-radius: 28px;
-    }
-  }
-  @media (max-width: 800px) {
-    .industry header::before {
-      inset: 5px 8px !important;
-      border-radius: 24px;
     }
   }
   @media (max-width: 460px) {
