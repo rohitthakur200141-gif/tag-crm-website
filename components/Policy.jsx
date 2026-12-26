@@ -33,25 +33,27 @@ export default function Policy({ path, title, description, children }) {
         />
         <link rel="canonical" href={ORIGIN + "/" + path} />
       </Head>
-      <header className="policy-head">
-        <Brand placement="policy" href="/" />
-        <nav aria-label="Policies">
-          {pages.map(([p, name]) => (
-            <a
-              key={p}
-              href={"/" + p}
-              aria-current={p === path ? "page" : undefined}
-            >
-              {name}
-            </a>
-          ))}
-        </nav>
-      </header>
-      <main className="policy">
-        <h1>{title}</h1>
-        <p className="policy-date">Last updated: {business.updated}</p>
-        {children}
-      </main>
+      <div className="policy-sheet">
+        <header className="policy-head">
+          <Brand placement="policy" href="/" />
+          <nav aria-label="Policies">
+            {pages.map(([p, name]) => (
+              <a
+                key={p}
+                href={"/" + p}
+                aria-current={p === path ? "page" : undefined}
+              >
+                {name}
+              </a>
+            ))}
+          </nav>
+        </header>
+        <main className="policy">
+          <h1>{title}</h1>
+          <p className="policy-date">Last updated: {business.updated}</p>
+          {children}
+        </main>
+      </div>
       <Footer />
     </>
   );

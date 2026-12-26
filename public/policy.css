@@ -29,22 +29,39 @@ a {
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 10px 24px;
-  padding: 18px 0;
+  padding: 36px 0 18px;
   border-bottom: 1px solid var(--line);
 }
 .policy-head nav {
   display: flex;
-  flex-wrap: wrap;
-  gap: 10px 12px;
+  gap: 6px;
+  padding: 6px;
 }
 .policy-head nav a {
   display: inline-flex;
   align-items: center;
-  min-height: 40px;
-  font-size: 15px;
-}
-.policy-head [aria-current] {
+  justify-content: center;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: 99px;
+  font-size: 14px;
   font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.guide-head nav {
+  padding: 0;
+}
+@media (max-width: 600px) {
+  .policy-head:not(.guide-head) nav {
+    flex: 1 0 100%;
+    gap: 2px;
+    padding: 4px;
+  }
+  .policy-head:not(.guide-head) nav a {
+    flex: 1 0 auto;
+    padding: 0 8px;
+  }
 }
 .policy h1 {
   font-size: clamp(30px, 6vw, 42px);

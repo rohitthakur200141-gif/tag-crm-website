@@ -577,9 +577,6 @@ dialog::backdrop {
   .industry .scene {
     padding-top: 30px;
   }
-  .industry .utility {
-    gap: 10px;
-  }
 }
 @media (max-width: 600px) and (orientation: portrait) {
   .entry-sky {
@@ -587,14 +584,6 @@ dialog::backdrop {
   }
 }
 
-@media (max-width: 352px) {
-  .industry .utility {
-    gap: 7px;
-  }
-  .industry header .back {
-    padding: 0 8px;
-  }
-}
 @media (max-height: 605px) {
   .entry-signature {
     display: none;

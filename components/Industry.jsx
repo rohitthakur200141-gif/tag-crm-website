@@ -28,7 +28,6 @@ function Back({ hi }) {
     >
       <Icon />
       <span>{t("Back to industries", "क्षेत्र बदलें")}</span>
-      <span className="short-back">{t("Back", "वापस")}</span>
     </a>
   );
 }
@@ -67,7 +66,6 @@ export function IndustryHeader({ item, hi }) {
             >
               <Icon />
               <span>{t("Back to overview", "विवरण देखें")}</span>
-              <span className="short-back">{t("Back", "वापस")}</span>
             </a>
           ) : (
             <Back hi={hi} />

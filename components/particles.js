@@ -270,16 +270,16 @@ export function createParticles() {
       journey.style.setProperty("--nav-h", bar + "px");
       const narrow = layout.matches;
       const first = example.getBoundingClientRect();
+      const topOf = (el) =>
+        el.getBoundingClientRect().top + window.scrollY - bar;
       // On a phone the picture starts right under the business name.
-      const origin =
-        (narrow
-          ? $(".headline .sector-name").getBoundingClientRect().bottom
-          : first.top) - journey.getBoundingClientRect().top;
+      const origin = narrow
+        ? $(".headline .sector-name").getBoundingClientRect().bottom -
+          journey.getBoundingClientRect().top
+        : topOf(example);
       journey.style.setProperty("--origin-y", origin + "px");
       const h = stage.clientHeight;
       const side = orb.clientWidth;
-      const topOf = (el) =>
-        el.getBoundingClientRect().top + window.scrollY - bar;
       const edge = topOf(benefits);
       const headline = $(".headline");
       const clearTop = Math.max(

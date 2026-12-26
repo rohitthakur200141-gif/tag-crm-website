@@ -4,7 +4,8 @@
 // <html data-still> also stops the moving bits in the styles.
 const LIT =
   "button, summary, a:is(.back, .entry-lang, .language, .plans-link, .gold, .plan-action, .guide-button, .actions a, .related a, .guide-group a, .foot-social a, .policy-head nav a)";
-const TILT = ".trust li, .why-pairs li, .plan-card, .guide-cards > div";
+const TILT =
+  ".utility, .trust li, .why-pairs li, .plan-card, .guide-cards > div";
 
 export function bindGlass(paused = false) {
   const root = document.documentElement;

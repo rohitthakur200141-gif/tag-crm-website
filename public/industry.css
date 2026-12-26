@@ -1,6 +1,9 @@
 :root {
-  --bar: clamp(88px, 7.2vw, 100px);
-  scroll-padding-top: var(--bar);
+  /* --bar: the row with the logo and the links, the first row of the hero.
+     --plate: from the edge of the window to the hero's plate of glass (glass.css). */
+  --bar: clamp(110px, 8.8vw, 126px);
+  --plate: 14px;
+  scroll-padding-top: 14px;
   --cream: #ffcd68;
 }
 :focus-visible {
@@ -19,10 +22,10 @@ body {
   margin: auto;
 }
 header {
-  position: sticky;
-  top: 0;
+  position: relative;
   width: 100%;
   height: var(--bar);
+  padding-top: calc(var(--plate) + 8px);
   background: #030303ed;
   backdrop-filter: blur(20px);
   border-bottom: 1px solid #ffffff14;
@@ -30,7 +33,6 @@ header {
 }
 .bar,
 .utility,
-.back,
 .actions,
 .sector-name,
 .sample-title,
@@ -43,29 +45,9 @@ header {
   justify-content: space-between;
   height: 100%;
 }
-.utility {
-  gap: 28px;
-  font-size: 14px;
-}
-.back {
-  min-height: 44px;
-  gap: 10px;
-}
 .back svg,
 #previous svg {
   transform: rotate(180deg);
-}
-header .back {
-  border: 1px solid #ffffff38;
-  border-radius: 30px;
-  padding: 0 18px;
-}
-header .back:hover {
-  border-color: var(--gold);
-}
-.language {
-  color: var(--cream);
-  padding: 12px 0;
 }
 img {
   height: auto;
@@ -175,7 +157,9 @@ h1 i {
    The motion track has no intrinsic height and never intercepts a click. */
 .journey {
   position: relative;
-  padding-bottom: 56px;
+  /* It starts at the top of the page, behind the row with the logo, so the hero's glass can lie under that row. */
+  margin-top: calc(-1 * var(--bar));
+  padding: var(--bar) 0 56px;
   isolation: isolate;
   overflow: clip;
   --nav-h: var(--bar);
@@ -183,7 +167,7 @@ h1 i {
 }
 .motion-track {
   position: absolute;
-  inset: 0;
+  inset: var(--bar) 0 0;
   z-index: 1;
   pointer-events: none;
 }
@@ -192,7 +176,7 @@ h1 i {
   top: var(--nav-h);
   width: 100%;
   height: var(--stage-h);
-  overflow: clip;
+  overflow: visible; /* the ball may rise behind the top row */
   pointer-events: none;
 }
 .motion-track .orb {
@@ -470,7 +454,8 @@ h1:lang(hi) {
 }
 @media (max-width: 800px) {
   :root {
-    --bar: 78px;
+    --bar: 88px;
+    --plate: 6px;
   }
   .scene {
     grid-template-columns: 100%;
@@ -557,14 +542,6 @@ h1:lang(hi) {
   .moment p {
     font-size: 16px;
   }
-  .utility {
-    gap: 14px;
-    font-size: 13px;
-  }
-  header .back {
-    padding: 0 13px;
-    gap: 6px;
-  }
   .actions a,
   .actions .listen,
   .gold {
@@ -617,39 +594,8 @@ h1:lang(hi) {
     font-size: 13px;
     gap: 6px;
   }
-  .utility {
-    gap: 10px;
-    font-size: 12px;
-  }
-  header .back {
-    padding: 0 10px;
-  }
   .sample {
     padding: 14px 14px 6px;
-  }
-}
-
-/* Keep the return control and full brand visible together. */
-@media (max-width: 490px) {
-  .industry header .back {
-    width: 44px;
-    justify-content: center;
-    padding: 0;
-  }
-  header .back span {
-    display: none;
-  }
-}
-.short-back {
-  display: none;
-}
-@media (min-width: 378px) and (max-width: 490px) {
-  .industry header .back {
-    width: auto;
-    padding: 0 10px;
-  }
-  .industry header .back .short-back {
-    display: inline;
   }
 }
 .workflow {

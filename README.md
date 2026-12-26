@@ -90,6 +90,8 @@ After changing the wording in `content/en-industries.json`, run `scripts/voice.p
 
 - `components/Brand.jsx` and `components/Brand.module.css` control the shared header and footer identity. The full company logo is in `public/taskaura-global.webp`, the custom CRM lettering in `public/crm-lettering.svg`. The monogram alone is used as the browser icon.
 
+- The logo and the links at the top are the first row of the hero and lie on its plate of glass. There is no bar of its own, and the row leaves with the hero when you scroll. Its height (`--bar`) and the gap around the plate (`--plate`) are in `public/industry.css`, the sizes of the links at the top of `public/pricing.css`, the plate and the tray under "The hero" in `public/glass.css`. The page body starts behind this row: Safari cuts off glass that sticks out of it.
+
 - Edit colours, buttons and shadows in public/glass.css, the layout of the light theme in public/white.css and the particle colours in components/particles.js.
 
 - Edit both language files in `content/` for industry content, walkthroughs and homepage metadata. The entry and industry views are in `components/IndustryGate.jsx`, `components/Industry.jsx` and `components/Workflow.jsx`. Gate styles are in `public/welcome.css`.
