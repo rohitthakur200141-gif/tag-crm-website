@@ -78,10 +78,13 @@ html body #siteFooter a:is(:hover, :focus-visible) {
   grid-row: 1 / 3;
   width: 92px;
 }
+/* As in the header: the shadow lies outside the letters and takes no room. */
 #siteFooter .foot-brand img {
   display: block;
-  width: 100%;
+  max-width: none;
+  width: 124.44%;
   height: auto;
+  margin: -7.5% -12.22% -18.06%;
 }
 html body #siteFooter .foot-headline {
   align-self: end;

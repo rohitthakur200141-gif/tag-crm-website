@@ -80,9 +80,9 @@ export default function Footer({ item, hi, children }) {
           <div className="foot-brand">
             <a href={COMPANY}>
               <img
-                src="/taskaura-global.webp"
-                width="650"
-                height="386"
+                src="/tag-logo.webp"
+                width="448"
+                height="306"
                 alt="TAG — TaskAura Global"
                 loading="lazy"
               />

@@ -1,26 +1,18 @@
 import styles from "./Brand.module.css";
 
-// Keep the supplied company logo intact. The separate CRM lettering scales
-// with it, so neither wordmark depends on fonts installed on the device.
+// The whole logo is one picture, the same on every page and in the CRM: the
+// supplied letters with a dark body and a shadow behind them, so they stand
+// out on the pale pages. scripts/logo.html in the CRM project makes it.
 export default function Brand({ href, placement = "header" }) {
   const Element = href ? "a" : "span";
   return (
     <Element className={styles.lockup} data-brand={placement} href={href}>
       <img
-        className={styles.company}
-        src="/taskaura-global.webp"
-        width="650"
-        height="386"
-        alt="TAG — TaskAura Global"
+        src="/tag-crm-logo.webp"
+        alt="TAG CRM — TaskAura Global"
+        width="817"
+        height="306"
         loading={placement === "footer" ? "lazy" : "eager"}
-      />
-      <span aria-hidden="true" className={styles.divider} />
-      <img
-        className={styles.letters}
-        src="/crm-lettering.svg"
-        alt="CRM"
-        width="336"
-        height="120"
       />
     </Element>
   );

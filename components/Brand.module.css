@@ -3,7 +3,6 @@
   display: inline-flex;
   align-items: center;
   flex: none;
-  column-gap: calc(0.108 * var(--mark-width));
   vertical-align: middle;
   line-height: 1;
 }
@@ -17,42 +16,16 @@
 .lockup[data-brand="footer"] {
   --mark-width: 145px;
 }
-.lockup .company,
-.lockup .letters {
+/* The shadow lies outside the letters. The margins take it out of the layout. */
+.lockup img {
   display: block;
-  height: auto;
   flex: none;
-  object-fit: contain;
-}
-.lockup .company {
-  width: var(--mark-width);
-}
-.lockup .letters {
-  width: calc(0.8 * var(--mark-width));
-}
-.divider {
-  display: block;
-  width: 1px;
-  height: calc(0.398 * var(--mark-width));
-  background: linear-gradient(
-    transparent,
-    #f0b533 44%,
-    transparent 45% 55%,
-    #f0b533 56%,
-    transparent
-  );
-  position: relative;
-}
-.divider::after {
-  content: "";
-  position: absolute;
-  width: calc(0.035 * var(--mark-width));
-  height: calc(0.035 * var(--mark-width));
-  top: 50%;
-  left: 50%;
-  transform: translate(-50%, -50%) rotate(45deg);
-  background: #f0b533;
-  box-shadow: 0 0 7px #f0b53366;
+  max-width: none;
+  width: calc(2.2694 * var(--mark-width));
+  height: auto;
+  margin: calc(-0.075 * var(--mark-width))
+    calc(1px - 0.1312 * var(--mark-width)) calc(-0.18114 * var(--mark-width))
+    calc(-0.1222 * var(--mark-width));
 }
 @media (max-width: 1050px) {
   .lockup[data-brand="header"] {

@@ -31,15 +31,12 @@ const voice = JSON.parse(read("content/voice.json"));
 function checkBrand(page, placements) {
   for (const placement of placements)
     assert(page.includes('data-brand="' + placement + '"'), placement);
-  for (const asset of ["taskaura-global.webp", "crm-lettering.svg"]) {
-    assert.equal(
-      page.split('src="/' + asset + '"').length - 1,
-      // The footer shows the company logo once more.
-      placements.length +
-        (asset === "taskaura-global.webp" && page.includes('id="siteFooter"')
-          ? 1
-          : 0),
-    );
+  // One picture for the logo everywhere. The footer shows the company logo.
+  for (const [asset, times] of [
+    ["tag-crm-logo.webp", placements.length],
+    ["tag-logo.webp", page.includes('id="siteFooter"') ? 1 : 0],
+  ]) {
+    assert.equal(page.split('src="/' + asset + '"').length - 1, times, asset);
     assert(existsSync("out/" + asset));
   }
   assert(!page.includes('src="/tag-crm.webp"'));

@@ -88,7 +88,7 @@ After changing the wording in `content/en-industries.json`, run `scripts/voice.p
 
 ## Edit
 
-- `components/Brand.jsx` and `components/Brand.module.css` control the shared header and footer identity. The full company logo is in `public/taskaura-global.webp`, the custom CRM lettering in `public/crm-lettering.svg`. The monogram alone is used as the browser icon.
+- `components/Brand.jsx` and `components/Brand.module.css` control the logo at the top of every page. It is one picture, `public/tag-crm-logo.webp`, the same as in the CRM; the footer shows the company logo alone, `public/tag-logo.webp`. `scripts/logo.html` in the CRM project makes both from the supplied artwork (`public/taskaura-global.webp` and `public/crm-lettering.svg`): the silver and gold letters are unchanged and have a dark body and a shadow behind them, so they stand out on the pale pages. The phone pictures in `public/screens` show the same logo. The monogram alone is used as the browser icon.
 
 - Edit colours, buttons and shadows in public/glass.css, the layout of the light theme in public/white.css and the particle colours in components/particles.js.
 

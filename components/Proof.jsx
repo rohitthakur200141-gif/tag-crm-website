@@ -126,7 +126,7 @@ export function Screens({ item, hi }) {
         {screens.map(([file, title, text]) => (
           <figure key={file}>
             <img
-              src={"/screens/" + file + "-" + set + ".webp?v=2"} // raise the number when the pictures change
+              src={"/screens/" + file + "-" + set + ".webp?v=3"} // raise the number when the pictures change
               width="640"
               height="1247"
               loading="lazy"
